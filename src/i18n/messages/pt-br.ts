@@ -4,7 +4,7 @@ const ptBr: Dictionary = {
   meta: {
     title: "Mion — Servidor de podcasts auto-hospedado",
     description:
-      "Um servidor de podcasts auto-hospedado simples e completo, feito com Rust (Laravel for Rust), SvelteKit e Docker. Suporta 11 idiomas, reprodução offline, estatísticas de escuta, OPML e gerenciamento de chaves de API.",
+      "Um servidor de podcasts auto-hospedado simples e completo, feito com Rust (Laravel for Rust), SvelteKit e Docker. Suporta 11 idiomas, reprodução offline, estatísticas de escuta, transcrição e busca em texto completo, armazenamento S3, OIDC/MFA, sincronização gPodder e servidor MCP integrado.",
   },
   nav: {
     features: "Recursos",
@@ -54,13 +54,13 @@ const ptBr: Dictionary = {
       {
         title: "Descobrir e assinar",
         description:
-          "Assine diretamente por URL RSS ou descubra programas em diretórios e rankings por país e idioma. Organize com categorias, tags e favoritos, e importe/exporte OPML.",
-        tags: ["RSS", "Rankings", "OPML"],
+          "Assine diretamente por URL RSS ou descubra programas em diretórios e rankings por país e idioma. Organize com categorias, tags, favoritos e buscas salvas, e importe/exporte OPML.",
+        tags: ["RSS", "Rankings", "OPML", "Buscas salvas"],
       },
       {
         title: "Reprodução confortável",
         description:
-          "Velocidade variável, pular introdução/encerramento, voltar automaticamente ao retomar, capítulos, timer de sono (incluindo parar após este episódio), reforço de voz e atalhos de teclado.",
+          "Velocidade variável, pular introdução/encerramento e anúncios, voltar automaticamente ao retomar, capítulos, timer de sono (incluindo parar após este episódio), reforço de voz, rolagem suave para títulos longos e atalhos de teclado.",
         tags: ["Velocidade", "Pular", "Capítulos"],
       },
       {
@@ -72,8 +72,8 @@ const ptBr: Dictionary = {
       {
         title: "Offline e automação",
         description:
-          "Salve episódios offline no dispositivo e sincronize o progresso. A manutenção periódica no servidor cuida de atualizar feeds, baixar automaticamente novos episódios e limpar o armazenamento.",
-        tags: ["Service Worker", "Download automático"],
+          "Salve episódios offline e sincronize o progresso, com armazenamento compatível com S3, transcrição e busca em texto completo. A manutenção periódica atualiza feeds, baixa novos episódios e limpa o armazenamento.",
+        tags: ["Service Worker", "S3", "Busca completa"],
       },
       {
         title: "Estatísticas e retrospectiva anual",
@@ -84,8 +84,8 @@ const ptBr: Dictionary = {
       {
         title: "Multi-dispositivo e 11 idiomas",
         description:
-          "Gerenciamento de chaves de API que mostra a chave em texto puro apenas na criação, além de especificação OpenAPI para clientes externos e móveis. Alterne entre 11 idiomas da interface (japonês, inglês e mais) e temas claro/escuro.",
-        tags: ["Chaves de API", "11 idiomas", "OpenAPI"],
+          "OIDC (PKCE S256) SSO, MFA TOTP, chaves de API, sincronização gPodder API v2, servidor MCP integrado e especificação OpenAPI para clientes externos, IA e móveis. Alterne entre 11 idiomas e temas claro/escuro.",
+        tags: ["OIDC / MFA", "gPodder", "MCP"],
       },
     ],
     shortcutsTitle: "Atalhos de teclado",
@@ -106,9 +106,9 @@ const ptBr: Dictionary = {
     description:
       "O repositório separa de forma clara o backend, o frontend web e a configuração do Docker.",
     details: [
-      "Um backend Rust leve e rápido com autenticação, busca de RSS, downloads, estatísticas e especificação OpenAPI.",
-      "Uma SPA rápida compilada com adapter-static. Suporta salvamento offline e temas que reagem à arte.",
-      "Build multiestágio e volumes persistentes (mion-db / mion-media) para auto-hospedar sem complicação.",
+      "Um backend Rust leve e rápido com autenticação (OIDC/MFA), RSS, transcrição/busca completa, armazenamento S3, sincronização gPodder, servidor MCP e especificação OpenAPI.",
+      "Uma SPA rápida compilada com adapter-static. Suporta salvamento offline, temas que reagem à arte e rolagem suave de títulos longos.",
+      "Imagens Docker multiarquitetura linux/amd64 e linux/arm64 publicadas no GHCR para auto-hospedagem leve em Macs Apple Silicon e Raspberry Pi 5.",
     ],
   },
   quickstart: {

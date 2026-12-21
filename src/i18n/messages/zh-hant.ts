@@ -4,7 +4,7 @@ const zhHant: Dictionary = {
   meta: {
     title: "Mion — 自架 Podcast 伺服器",
     description:
-      "一個簡單、功能完整的自架 Podcast 伺服器，以 Rust（Laravel for Rust）、SvelteKit 與 Docker 打造。支援 11 種語言、離線播放、收聽統計、OPML 與 API 金鑰管理。",
+      "一個簡單、功能完整的自架 Podcast 伺服器，以 Rust（Laravel for Rust）、SvelteKit 與 Docker 打造。支援 11 種語言、離線播放、收聽統計、轉寫與全文搜尋、S3 相容儲存空間、OIDC/MFA、gPodder 同步與內建 MCP 伺服器。",
   },
   nav: {
     features: "功能",
@@ -54,13 +54,13 @@ const zhHant: Dictionary = {
       {
         title: "探索與訂閱",
         description:
-          "除了直接輸入 RSS 網址訂閱，還可以透過依國家、語言分類的目錄搜尋與排行榜發掘節目。支援以分類、標籤、最愛整理，以及 OPML 匯入／匯出。",
-        tags: ["RSS", "排行榜", "OPML"],
+          "除了直接輸入 RSS 網址訂閱，還可以透過依國家、語言分類的目錄搜尋與排行榜發掘節目。支援分類、標籤、最愛與已儲存搜尋，以及 OPML 匯入／匯出。",
+        tags: ["RSS", "排行榜", "OPML", "已儲存搜尋"],
       },
       {
         title: "舒適的播放體驗",
         description:
-          "支援變速播放、片頭／片尾跳過、恢復時自動倒轉、章節、睡眠計時器（可本集結束後停止）、人聲增強與鍵盤快速鍵。",
+          "支援變速播放、片頭／片尾與廣告跳過、恢復時自動倒轉、章節、睡眠計時器（可本集結束後停止）、人聲增強、長標題自動捲動與鍵盤快速鍵。",
         tags: ["變速", "跳過", "章節"],
       },
       {
@@ -72,8 +72,8 @@ const zhHant: Dictionary = {
       {
         title: "離線與自動管理",
         description:
-          "支援儲存到裝置離線收聽並同步播放進度。伺服器端定期維護功能負責更新訂閱來源、自動下載新單集與清理儲存空間。",
-        tags: ["Service Worker", "自動下載"],
+          "支援離線儲存與播放進度同步，並提供 S3 相容儲存空間以及轉寫與全文搜尋。定期維護功能負責更新訂閱來源、自動下載新單集與清理儲存空間。",
+        tags: ["Service Worker", "S3", "全文搜尋"],
       },
       {
         title: "收聽統計與年度回顧",
@@ -84,8 +84,8 @@ const zhHant: Dictionary = {
       {
         title: "多裝置與 11 種語言",
         description:
-          "提供僅在產生時以明文顯示一次的 API 金鑰管理，以及供外部與行動用戶端使用的 OpenAPI 規格。可切換 11 種介面語言（日語、英語等）與淺色／深色主題。",
-        tags: ["API 金鑰", "11 種語言", "OpenAPI"],
+          "提供 OIDC（PKCE S256）SSO、TOTP MFA、API 金鑰管理、gPodder API v2 同步、內建 MCP 伺服器與 OpenAPI 規格，方便連接外部、AI 與行動用戶端。可切換 11 種介面語言與淺色／深色主題。",
+        tags: ["OIDC / MFA", "gPodder", "MCP"],
       },
     ],
     shortcutsTitle: "鍵盤快速鍵",
@@ -99,9 +99,9 @@ const zhHant: Dictionary = {
     heading: "結構簡單，便於長期維護。",
     description: "儲存庫清楚分離了後端、Web 前端與 Docker 設定。",
     details: [
-      "輕量高速的 Rust 後端，提供驗證、RSS 取得、下載、統計與 OpenAPI 規格。",
-      "以 adapter-static 建置的高速 SPA，支援離線儲存與隨封面連動的主題表現。",
-      "多階段建置與持久化磁碟區（mion-db / mion-media），可直接自架。",
+      "輕量高速的 Rust 後端，提供驗證（OIDC/MFA）、RSS 取得、轉寫／全文搜尋、S3 相容儲存空間、gPodder 同步、MCP 伺服器與 OpenAPI 規格。",
+      "以 adapter-static 建置的高速 SPA，支援離線儲存、隨封面連動的主題表現與長標題跑馬燈捲動。",
+      "發佈於 GHCR 的 linux/amd64 與 linux/arm64 多架構 Docker 映像檔，可在 Apple Silicon Mac 與 Raspberry Pi 5 上輕量自架。",
     ],
   },
   quickstart: {

@@ -4,7 +4,7 @@ const ko: Dictionary = {
   meta: {
     title: "Mion — 셀프 호스팅 팟캐스트 서버",
     description:
-      "Rust(Laravel for Rust), SvelteKit, Docker로 만든 간단하고 기능이 풍부한 셀프 호스팅 팟캐스트 서버입니다. 11개 언어, 오프라인 재생, 청취 통계, OPML, API 키 관리를 지원합니다.",
+      "Rust(Laravel for Rust), SvelteKit, Docker로 만든 간단하고 기능이 풍부한 셀프 호스팅 팟캐스트 서버입니다. 11개 언어, 오프라인 재생, 청취 통계, 자막/전사 및 전문 검색, S3 호환 스토리지, OIDC/MFA, gPodder 동기화, 내장 MCP 서버를 지원합니다.",
   },
   nav: {
     features: "기능",
@@ -54,13 +54,13 @@ const ko: Dictionary = {
       {
         title: "탐색 및 구독",
         description:
-          "RSS URL로 직접 구독하거나 국가·언어별 디렉터리 검색과 랭킹으로 프로그램을 발견하세요. 카테고리·태그·즐겨찾기로 정리하고 OPML 가져오기/내보내기도 지원합니다.",
-        tags: ["RSS", "랭킹", "OPML"],
+          "RSS URL로 직접 구독하거나 국가·언어별 디렉터리 검색과 랭킹으로 프로그램을 발견하세요. 카테고리·태그·즐겨찾기·저장된 검색으로 정리하고 OPML 가져오기/내보내기도 지원합니다.",
+        tags: ["RSS", "랭킹", "OPML", "저장된 검색"],
       },
       {
         title: "편안한 재생 환경",
         description:
-          "배속 재생, 인트로/아웃트로 건너뛰기, 재개 시 자동 되감기, 챕터, 취침 타이머(이 에피소드에서 정지 포함), 음성 부스트, 키보드 단축키를 탑재했습니다.",
+          "배속 재생, 인트로/아웃트로 및 광고 건너뛰기, 재개 시 자동 되감기, 챕터, 취침 타이머(이 에피소드에서 정지 포함), 음성 부스트, 긴 제목 자동 스크롤, 키보드 단축키를 탑재했습니다.",
         tags: ["배속", "건너뛰기", "챕터"],
       },
       {
@@ -72,8 +72,8 @@ const ko: Dictionary = {
       {
         title: "오프라인 및 자동 관리",
         description:
-          "기기에 오프라인 저장하고 재생 진행률을 동기화합니다. 서버 정기 유지보수 기능이 피드 갱신, 새 에피소드 자동 다운로드, 용량 정리를 담당합니다.",
-        tags: ["Service Worker", "자동 다운로드"],
+          "기기에 오프라인 저장하고 재생 진행률을 동기화하며 S3 호환 스토리지, 전사 및 전문 검색을 지원합니다. 서버 정기 유지보수 기능이 피드 갱신, 자동 다운로드, 용량 정리를 담당합니다.",
+        tags: ["Service Worker", "S3", "전문 검색"],
       },
       {
         title: "청취 통계 및 연간 돌아보기",
@@ -84,8 +84,8 @@ const ko: Dictionary = {
       {
         title: "멀티 디바이스 및 11개 언어",
         description:
-          "발급 시에만 평문으로 표시되는 API 키 관리와 외부·모바일 클라이언트 연동을 위한 OpenAPI 명세를 제공합니다. 일본어·영어 등 11개 UI 언어와 라이트/다크 테마를 전환할 수 있습니다.",
-        tags: ["API 키", "11개 언어", "OpenAPI"],
+          "OIDC(PKCE S256) SSO, TOTP MFA, API 키 관리, gPodder API v2 동기화, 내장 MCP 서버, OpenAPI 명세를 제공해 외부·AI·모바일 클라이언트를 연동합니다. 11개 UI 언어와 라이트/다크 테마를 전환할 수 있습니다.",
+        tags: ["OIDC / MFA", "gPodder", "MCP"],
       },
     ],
     shortcutsTitle: "키보드 단축키",
@@ -104,9 +104,9 @@ const ko: Dictionary = {
     heading: "단순한 구조로, 오래 쓰기 쉽게.",
     description: "백엔드·웹 프런트엔드·Docker 설정을 이해하기 쉽게 분리한 저장소 구성입니다.",
     details: [
-      "경량·고속 Rust 백엔드. 인증, RSS 가져오기, 다운로드, 통계, OpenAPI 명세를 제공합니다.",
-      "adapter-static으로 빌드되는 고속 SPA. 오프라인 저장과 아트워크 연동 테마 표현을 지원합니다.",
-      "멀티 스테이지 빌드와 영구 볼륨(mion-db / mion-media)로 그대로 셀프 호스팅할 수 있습니다.",
+      "경량·고속 Rust 백엔드. 인증(OIDC/MFA), RSS 가져오기, 전사/전문 검색, S3 스토리지, gPodder 동기화, MCP 서버, OpenAPI 명세를 제공합니다.",
+      "adapter-static으로 빌드되는 고속 SPA. 오프라인 저장, 아트워크 연동 테마, 긴 제목 자동 스크롤을 지원합니다.",
+      "GHCR에 공개된 linux/amd64·linux/arm64 멀티 아키텍처 Docker 이미지로 Apple Silicon Mac과 Raspberry Pi 5에서 가볍게 셀프 호스팅할 수 있습니다.",
     ],
   },
   quickstart: {

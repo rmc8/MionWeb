@@ -4,7 +4,7 @@ const es: Dictionary = {
   meta: {
     title: "Mion — Servidor de pódcast autoalojado",
     description:
-      "Un servidor de pódcast autoalojado, sencillo y completo, creado con Rust (Laravel for Rust), SvelteKit y Docker. Compatible con 11 idiomas, reproducción sin conexión, estadísticas de escucha, OPML y gestión de claves API.",
+      "Un servidor de pódcast autoalojado, sencillo y completo, creado con Rust (Laravel for Rust), SvelteKit y Docker. Compatible con 11 idiomas, reproducción sin conexión, estadísticas de escucha, transcripción y búsqueda de texto completo, almacenamiento S3, OIDC/MFA, sincronización gPodder y servidor MCP integrado.",
   },
   nav: {
     features: "Funciones",
@@ -55,13 +55,13 @@ const es: Dictionary = {
       {
         title: "Descubrir y suscribirse",
         description:
-          "Suscríbete directamente mediante URL RSS o descubre programas en directorios y rankings por país e idioma. Organiza con categorías, etiquetas y favoritos, e importa/exporta OPML.",
-        tags: ["RSS", "Rankings", "OPML"],
+          "Suscríbete directamente mediante URL RSS o descubre programas en directorios y rankings por país e idioma. Organiza con categorías, etiquetas, favoritos y búsquedas guardadas, e importa/exporta OPML.",
+        tags: ["RSS", "Rankings", "OPML", "Búsquedas guardadas"],
       },
       {
         title: "Reproducción cómoda",
         description:
-          "Velocidad variable, saltar introducción/final, rebobinar automáticamente al reanudar, capítulos, temporizador para dormir (también detener tras este episodio), mejora de voz y atajos de teclado.",
+          "Velocidad variable, saltar intro/final y anuncios, rebobinar automáticamente al reanudar, capítulos, temporizador para dormir (también detener tras este episodio), mejora de voz, desplazamiento suave para títulos largos y atajos de teclado.",
         tags: ["Velocidad", "Saltar", "Capítulos"],
       },
       {
@@ -73,8 +73,8 @@ const es: Dictionary = {
       {
         title: "Sin conexión y automatización",
         description:
-          "Guarda episodios sin conexión en tu dispositivo y sincroniza el progreso. El mantenimiento periódico del servidor se encarga de actualizar feeds, descargar automáticamente episodios nuevos y limpiar almacenamiento.",
-        tags: ["Service Worker", "Descarga automática"],
+          "Guarda episodios sin conexión en tu dispositivo y sincroniza el progreso, con almacenamiento compatible con S3, transcripción y búsqueda de texto completo. El mantenimiento periódico actualiza feeds, descarga nuevos episodios y limpia espacio.",
+        tags: ["Service Worker", "S3", "Búsqueda completa"],
       },
       {
         title: "Estadísticas y repaso del año",
@@ -85,8 +85,8 @@ const es: Dictionary = {
       {
         title: "Multidispositivo y 11 idiomas",
         description:
-          "Gestión de claves API que solo muestra la clave en texto plano al crearla, además de especificación OpenAPI para clientes externos y móviles. Cambia entre 11 idiomas de interfaz (japonés, inglés y más) y temas claro/oscuro.",
-        tags: ["Claves API", "11 idiomas", "OpenAPI"],
+          "OIDC (PKCE S256) SSO, MFA TOTP, gestión de claves API, sincronización gPodder API v2, servidor MCP integrado y especificación OpenAPI para clientes externos, de IA y móviles. Cambia entre 11 idiomas y temas claro/oscuro.",
+        tags: ["OIDC / MFA", "gPodder", "MCP"],
       },
     ],
     shortcutsTitle: "Atajos de teclado",
@@ -107,9 +107,9 @@ const es: Dictionary = {
     description:
       "El repositorio separa claramente el backend, el frontend web y la configuración de Docker.",
     details: [
-      "Un backend ligero y rápido en Rust que ofrece autenticación, obtención de RSS, descargas, estadísticas y especificación OpenAPI.",
-      "Una SPA rápida compilada con adapter-static. Admite guardado sin conexión y temas que reaccionan a la portada.",
-      "Compilación multietapa y volúmenes persistentes (mion-db / mion-media) para autoalojarlo sin complicaciones.",
+      "Un backend ligero y rápido en Rust que ofrece autenticación (OIDC/MFA), RSS, transcripción/búsqueda completa, almacenamiento S3, sincronización gPodder, servidor MCP y especificación OpenAPI.",
+      "Una SPA rápida compilada con adapter-static. Admite guardado sin conexión, temas que reaccionan a la portada y desplazamiento suave en títulos largos.",
+      "Imágenes Docker multiarquitectura linux/amd64 y linux/arm64 publicadas en GHCR para autoalojarlo fácilmente en Mac con Apple Silicon y Raspberry Pi 5.",
     ],
   },
   quickstart: {

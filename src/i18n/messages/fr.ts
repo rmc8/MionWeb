@@ -4,7 +4,7 @@ const fr: Dictionary = {
   meta: {
     title: "Mion — Serveur de podcasts auto-hébergé",
     description:
-      "Un serveur de podcasts auto-hébergé simple et complet, construit avec Rust (Laravel for Rust), SvelteKit et Docker. Prise en charge de 11 langues, lecture hors ligne, statistiques d'écoute, OPML et gestion des clés API.",
+      "Un serveur de podcasts auto-hébergé simple et complet, construit avec Rust (Laravel for Rust), SvelteKit et Docker. Prise en charge de 11 langues, lecture hors ligne, statistiques d'écoute, transcription et recherche plein texte, stockage S3, OIDC/MFA, synchro gPodder et serveur MCP intégré.",
   },
   nav: {
     features: "Fonctionnalités",
@@ -55,13 +55,13 @@ const fr: Dictionary = {
       {
         title: "Découvrir et s'abonner",
         description:
-          "Abonnez-vous directement par URL RSS ou découvrez des émissions via des annuaires et classements par pays et par langue. Organisez avec catégories, tags et favoris, et importez/exportez en OPML.",
-        tags: ["RSS", "Classements", "OPML"],
+          "Abonnez-vous directement par URL RSS ou découvrez des émissions via des annuaires et classements par pays et par langue. Organisez avec catégories, tags, favoris et recherches enregistrées, et importez/exportez en OPML.",
+        tags: ["RSS", "Classements", "OPML", "Recherches"],
       },
       {
         title: "Écoute confortable",
         description:
-          "Lecture à vitesse variable, saut des intros/outros, retour automatique à la reprise, chapitres, minuteur de sommeil (y compris arrêt après cet épisode), boost de voix et raccourcis clavier.",
+          "Lecture à vitesse variable, saut des intros/outros et des publicités, retour automatique à la reprise, chapitres, minuteur de sommeil (y compris arrêt après cet épisode), boost de voix, défilement fluide des titres longs et raccourcis clavier.",
         tags: ["Vitesse", "Saut", "Chapitres"],
       },
       {
@@ -73,8 +73,8 @@ const fr: Dictionary = {
       {
         title: "Hors ligne et automatisation",
         description:
-          "Enregistrez des épisodes hors ligne sur votre appareil et synchronisez la progression. La maintenance planifiée du serveur gère l'actualisation des flux, le téléchargement automatique des nouveautés et le nettoyage du stockage.",
-        tags: ["Service Worker", "Téléchargement auto"],
+          "Enregistrez des épisodes hors ligne et synchronisez la progression, avec stockage compatible S3, transcription et recherche plein texte. La maintenance planifiée gère l'actualisation des flux, les téléchargements auto et le nettoyage.",
+        tags: ["Service Worker", "S3", "Recherche plein texte"],
       },
       {
         title: "Statistiques et bilan annuel",
@@ -85,8 +85,8 @@ const fr: Dictionary = {
       {
         title: "Multi-appareils et 11 langues",
         description:
-          "Gestion des clés API qui n'affiche la clé en clair qu'une seule fois lors de sa création, plus une spécification OpenAPI pour les clients externes et mobiles. Passez entre 11 langues d'interface (japonais, anglais, etc.) et thèmes clair/sombre.",
-        tags: ["Clés API", "11 langues", "OpenAPI"],
+          "SSO OIDC (PKCE S256), MFA TOTP, gestion des clés API, synchro gPodder API v2, serveur MCP intégré et spécification OpenAPI pour les clients externes, IA et mobiles. Passez entre 11 langues et thèmes clair/sombre.",
+        tags: ["OIDC / MFA", "gPodder", "MCP"],
       },
     ],
     shortcutsTitle: "Raccourcis clavier",
@@ -106,9 +106,9 @@ const fr: Dictionary = {
     description:
       "Le dépôt sépare clairement le backend, le frontend web et la configuration Docker.",
     details: [
-      "Un backend Rust léger et rapide fournissant l'authentification, la récupération RSS, les téléchargements, les statistiques et une spécification OpenAPI.",
-      "Une SPA rapide compilée avec adapter-static. Prend en charge l'enregistrement hors ligne et des thèmes réactifs à la pochette.",
-      "Build multi-étapes et volumes persistants (mion-db / mion-media) pour un auto-hébergement sans effort.",
+      "Un backend Rust léger et rapide fournissant authentification (OIDC/MFA), RSS, transcription/recherche plein texte, stockage S3, synchro gPodder, serveur MCP et spécification OpenAPI.",
+      "Une SPA rapide compilée avec adapter-static. Prend en charge l'enregistrement hors ligne, des thèmes réactifs à la pochette et le défilement des titres longs.",
+      "Images Docker multi-arch linux/amd64 et linux/arm64 publiées sur GHCR pour un auto-hébergement léger sur Mac Apple Silicon et Raspberry Pi 5.",
     ],
   },
   quickstart: {

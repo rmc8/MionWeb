@@ -4,7 +4,7 @@ const zhHans: Dictionary = {
   meta: {
     title: "Mion — 自托管播客服务器",
     description:
-      "一个简单、功能完整的自托管播客服务器，基于 Rust（Laravel for Rust）、SvelteKit 和 Docker 构建。支持 11 种语言、离线播放、收听统计、OPML 和 API 密钥管理。",
+      "一个简单、功能完整的自托管播客服务器，基于 Rust（Laravel for Rust）、SvelteKit 和 Docker 构建。支持 11 种语言、离线播放、收听统计、转写与全文搜索、S3 兼容存储、OIDC/MFA、gPodder 同步与内置 MCP 服务器。",
   },
   nav: {
     features: "功能",
@@ -54,13 +54,13 @@ const zhHans: Dictionary = {
       {
         title: "发现与订阅",
         description:
-          "除了直接输入 RSS 地址订阅，还可以通过按国家、语言分类的目录搜索和排行榜发现节目。支持用分类、标签、收藏整理，以及 OPML 导入/导出。",
-        tags: ["RSS", "排行榜", "OPML"],
+          "除了直接输入 RSS 地址订阅，还可以通过按国家、语言分类的目录搜索和排行榜发现节目。支持分类、标签、收藏与已保存搜索，以及 OPML 导入/导出。",
+        tags: ["RSS", "排行榜", "OPML", "已保存搜索"],
       },
       {
         title: "舒适的播放体验",
         description:
-          "支持倍速播放、片头/片尾跳过、恢复时自动回退、章节、睡眠定时器（可本集结束后停止）、人声增强和键盘快捷键。",
+          "支持倍速播放、片头/片尾与广告跳过、恢复时自动回退、章节、睡眠定时器（可本集结束后停止）、人声增强、长标题自动滚动和键盘快捷键。",
         tags: ["倍速", "跳过", "章节"],
       },
       {
@@ -72,8 +72,8 @@ const zhHans: Dictionary = {
       {
         title: "离线与自动管理",
         description:
-          "支持保存到设备离线收听并同步播放进度。服务器端定期维护功能负责刷新订阅源、自动下载新单集和清理存储空间。",
-        tags: ["Service Worker", "自动下载"],
+          "支持离线保存与播放进度同步，并提供 S3 兼容存储以及转写与全文搜索。定期维护功能负责刷新订阅源、自动下载新单集和清理存储空间。",
+        tags: ["Service Worker", "S3", "全文搜索"],
       },
       {
         title: "收听统计与年度回顾",
@@ -84,8 +84,8 @@ const zhHans: Dictionary = {
       {
         title: "多设备与 11 种语言",
         description:
-          "提供仅在生成时明文显示一次的 API 密钥管理，以及面向外部和移动客户端的 OpenAPI 规范。支持切换到 11 种界面语言（日语、英语等）和浅色/深色主题。",
-        tags: ["API 密钥", "11 种语言", "OpenAPI"],
+          "提供 OIDC（PKCE S256）SSO、TOTP MFA、API 密钥管理、gPodder API v2 同步、内置 MCP 服务器和 OpenAPI 规范，方便连接外部、AI 与移动客户端。支持 11 种界面语言和浅色/深色主题。",
+        tags: ["OIDC / MFA", "gPodder", "MCP"],
       },
     ],
     shortcutsTitle: "键盘快捷键",
@@ -99,9 +99,9 @@ const zhHans: Dictionary = {
     heading: "结构简单，便于长期维护。",
     description: "仓库清晰分离了后端、Web 前端与 Docker 配置。",
     details: [
-      "轻量高速的 Rust 后端，提供认证、RSS 获取、下载、统计和 OpenAPI 规范。",
-      "使用 adapter-static 构建的高速 SPA，支持离线保存和随封面联动的主题表现。",
-      "多阶段构建与持久化卷（mion-db / mion-media），可直接自托管。",
+      "轻量高速的 Rust 后端，提供认证（OIDC/MFA）、RSS 获取、转写/全文搜索、S3 兼容存储、gPodder 同步、MCP 服务器和 OpenAPI 规范。",
+      "使用 adapter-static 构建的高速 SPA，支持离线保存、随封面联动的主题表现和长标题跑马灯滚动。",
+      "发布于 GHCR 的 linux/amd64 与 linux/arm64 多架构 Docker 镜像，可在 Apple Silicon Mac 与 Raspberry Pi 5 上轻量自托管。",
     ],
   },
   quickstart: {

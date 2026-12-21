@@ -4,7 +4,7 @@ const en: Dictionary = {
   meta: {
     title: "Mion — Self-Hosted Podcast Server",
     description:
-      "A self-hosted podcast server built with Rust (Laravel for Rust), SvelteKit, and Docker. Supports 11 languages, offline playback, listening stats, OPML, and API key management.",
+      "A self-hosted podcast server built with Rust (Laravel for Rust), SvelteKit, and Docker. Supports 11 languages, offline playback, listening stats, transcription & full-text search, S3-compatible storage, OIDC/MFA, gPodder sync, and a built-in MCP server.",
   },
   nav: {
     features: "Features",
@@ -54,13 +54,13 @@ const en: Dictionary = {
       {
         title: "Discover & subscribe",
         description:
-          "Subscribe directly via RSS URL, or find shows through country- and language-filtered directories and rankings. Organize with categories, tags, and favorites, and import/export OPML.",
-        tags: ["RSS", "Rankings", "OPML"],
+          "Subscribe directly via RSS URL, or find shows through country- and language-filtered directories and rankings. Organize with categories, tags, favorites, and saved searches, and import/export OPML.",
+        tags: ["RSS", "Rankings", "OPML", "Saved searches"],
       },
       {
         title: "Playback controls",
         description:
-          "Variable-speed playback, intro/outro skipping, auto rewind on resume, chapters, sleep timer (including stop after this episode), voice boost, and keyboard shortcuts.",
+          "Variable-speed playback, intro/outro and ad skipping, auto rewind on resume, chapters, sleep timer (including stop after this episode), voice boost, smooth marquee scrolling for long titles, and keyboard shortcuts.",
         tags: ["Speed", "Skip", "Chapters"],
       },
       {
@@ -72,8 +72,8 @@ const en: Dictionary = {
       {
         title: "Offline & automation",
         description:
-          "Save episodes offline on your device and sync playback progress. Server-side scheduled maintenance handles feed refreshes, auto-downloads of new episodes, and storage cleanup.",
-        tags: ["Service Worker", "Auto-download"],
+          "Save episodes offline on your device and sync playback progress, with optional S3-compatible storage plus transcription and full-text search. Scheduled maintenance handles feed refreshes, auto-downloads, and storage cleanup.",
+        tags: ["Service Worker", "S3", "Full-text search"],
       },
       {
         title: "Listening stats & year in review",
@@ -84,8 +84,8 @@ const en: Dictionary = {
       {
         title: "Multi-device & 11 languages",
         description:
-          "API key management that shows keys in plain text only once, plus an OpenAPI spec for external and mobile clients. Switch between 11 UI languages (Japanese, English, and more) and light/dark themes.",
-        tags: ["API keys", "11 languages", "OpenAPI"],
+          "OIDC (PKCE S256) SSO, TOTP MFA, one-time API keys, gPodder API v2 sync, a built-in MCP server, and an OpenAPI spec connect external, AI, and mobile clients. Switch between 11 UI languages and light/dark themes.",
+        tags: ["OIDC / MFA", "gPodder", "MCP"],
       },
     ],
     shortcutsTitle: "Keyboard shortcuts",
@@ -100,9 +100,9 @@ const en: Dictionary = {
     description:
       "The repository cleanly separates the backend, web frontend, and Docker configuration.",
     details: [
-      "A lightweight, fast Rust backend providing authentication, RSS fetching, downloads, stats, and an OpenAPI spec.",
-      "A fast SPA built with adapter-static. Supports offline saving and themes that respond to artwork.",
-      "Multi-stage builds and persistent volumes (mion-db / mion-media) make self-hosting straightforward.",
+      "A lightweight, fast Rust backend providing auth (OIDC/MFA), RSS fetching, transcription/full-text search, S3-compatible storage, gPodder sync, an MCP server, and an OpenAPI spec.",
+      "A fast SPA built with adapter-static. Supports offline saving, artwork-tinted themes, and smooth marquee titles.",
+      "Multi-arch linux/amd64 and linux/arm64 Docker images published on GHCR make self-hosting lightweight on Apple Silicon Macs and Raspberry Pi 5.",
     ],
   },
   quickstart: {
