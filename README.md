@@ -88,9 +88,9 @@ To add a language:
 
 ## Deployment
 
-The site is published to GitHub Pages at `https://rmc8.github.io/MionWeb/` by `.github/workflows/deploy.yml`. The workflow runs on pushes to `main` and can also be started manually.
+The site is published to GitHub Pages at `https://mion.rmc-8.com/` by `.github/workflows/deploy.yml`. The workflow runs on pushes to `main` and can also be started manually.
 
-In the repository settings, set **Pages** → **Source** to **GitHub Actions** once. The Astro config sets `site` to `https://rmc8.github.io` and `base` to `/MionWeb`; update both values if the repository name or custom domain changes.
+In the repository settings, set **Pages** → **Source** to **GitHub Actions** once. The Astro config sets `site` to `https://mion.rmc-8.com`; update it if the custom domain changes.
 
 ## Styling
 
