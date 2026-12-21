@@ -19,9 +19,9 @@ const en: Dictionary = {
     logoAlt: "Mion logo",
     badge: "Self-Hosted Podcast Server · GPLv3",
     titleLine1: "Your own server",
-    titleLine2: "Listen to podcasts on your own terms",
+    titleLine2: "Your podcasts, your setup",
     description:
-      "is a self-hosted podcast server built with Rust, SvelteKit, and Docker. It handles subscriptions, playback, offline downloads, and listening stats from one simple setup.",
+      "is a self-hosted podcast server built with Rust, SvelteKit, and Docker. It handles subscriptions, playback, offline downloads, and listening stats in one place.",
     startWithDocker: "Start with Docker",
     viewOnGithub: "View on GitHub",
     preview: {
@@ -47,9 +47,9 @@ const en: Dictionary = {
   },
   features: {
     eyebrow: "Features",
-    heading: "What you need to listen every day, without extras",
+    heading: "Everything you need to listen every day",
     description:
-      "Discovery, offline playback, and yearly reviews all run on one self-hosted server.",
+      "Discovery, offline playback, and listening stats run on one self-hosted server.",
     items: [
       {
         title: "Discover & subscribe",
@@ -60,7 +60,7 @@ const en: Dictionary = {
       {
         title: "Playback controls",
         description:
-          "Variable-speed playback, intro/outro and ad skipping, auto rewind on resume, chapters, sleep timer (including stop after this episode), voice boost, smooth marquee scrolling for long titles, and keyboard shortcuts.",
+          "Variable-speed playback, intro/outro and ad skipping, auto rewind on resume, chapters, sleep timer (including stop after this episode), voice boost, marquee scrolling for long titles, and keyboard shortcuts.",
         tags: ["Speed", "Skip", "Chapters"],
       },
       {
@@ -78,7 +78,7 @@ const en: Dictionary = {
       {
         title: "Listening stats & year in review",
         description:
-          "See cumulative listening time, activity heatmaps, longest streaks, time saved through higher speed and skipping, weekday and time-of-day patterns, and a yearly \"Year in Review\" screen.",
+          "See total listening time, activity heatmaps, longest streaks, time saved by speed and skipping, weekday and time-of-day patterns, and a Year in Review screen.",
         tags: ["Heatmap", "Annual summary"],
       },
       {
@@ -96,13 +96,13 @@ const en: Dictionary = {
   },
   architecture: {
     eyebrow: "Architecture",
-    heading: "A simple structure that's easy to maintain",
+    heading: "Simple to run and maintain",
     description:
-      "The repository cleanly separates the backend, web frontend, and Docker configuration.",
+      "Backend, web frontend, and Docker files live in separate directories.",
     details: [
-      "A lightweight, fast Rust backend providing auth (OIDC/MFA), RSS fetching, transcription/full-text search, S3-compatible storage, gPodder sync, an MCP server, and an OpenAPI spec.",
-      "A fast SPA built with adapter-static. Supports offline saving, artwork-tinted themes, and smooth marquee titles.",
-      "Multi-arch linux/amd64 and linux/arm64 Docker images published on GHCR make self-hosting lightweight on Apple Silicon Macs and Raspberry Pi 5.",
+      "Rust backend handling auth (OIDC/MFA), RSS fetching, transcription, full-text search, S3-compatible storage, gPodder sync, an MCP server, and OpenAPI.",
+      "Static SPA built with adapter-static, with offline saving, artwork-tinted themes, and marquee scrolling for long titles.",
+      "Multi-arch linux/amd64 and linux/arm64 Docker images on GHCR, light enough for Apple Silicon Macs and Raspberry Pi 5.",
     ],
   },
   quickstart: {
