@@ -1,7 +1,21 @@
 ---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/noto-sans-jp";
+import "@fontsource-variable/noto-sans-kr";
+import "@fontsource-variable/noto-sans-sc";
+import "@fontsource-variable/noto-sans-tc";
 import "@/styles/starwind.css";
+import { ThemeInitScript } from "@starwind-ui/astro/theme";
 import { Button } from "@/components/starwind/button";
 import {
+    NativeSelect,
+    NativeSelectOption,
+} from "@/components/starwind/native-select";
+import { ThemeToggle } from "@/components/starwind/theme-toggle";
+import {
+    getAssetPath,
+    getBasePath,
     getDictionary,
     getLocaleConfig,
     getLocalePath,
@@ -22,6 +36,8 @@ const localeConfig = getLocaleConfig(locale);
 const pageTitle = title ?? t.meta.title;
 const pageDescription = description ?? t.meta.description;
 const githubUrl = "https://github.com/rmc8/Mion";
+const iconUrl = getAssetPath("mion.svg");
+const basePath = getBasePath();
 ---
 
 <!doctype html>
@@ -38,7 +54,7 @@ const githubUrl = "https://github.com/rmc8/Mion";
             property="og:locale"
             content={localeConfig.htmlLang.replace("-", "_")}
         />
-        <link rel="icon" type="image/svg+xml" href="/mion.svg" />
+        <link rel="icon" type="image/svg+xml" href={iconUrl} />
         {localeConfigs.map((config) => (
             <link
                 rel="alternate"
@@ -52,17 +68,7 @@ const githubUrl = "https://github.com/rmc8/Mion";
             href={getLocalePath(defaultLocale)}
         />
         <title>{pageTitle}</title>
-        <script is:inline>
-            (() => {
-                const stored = localStorage.getItem("mionweb-theme");
-                const prefersDark = window.matchMedia(
-                    "(prefers-color-scheme: dark)",
-                ).matches;
-                const isDark =
-                    stored === "dark" || (stored !== "light" && prefersDark);
-                document.documentElement.classList.toggle("dark", isDark);
-            })();
-        </script>
+        <ThemeInitScript defaultTheme="system" />
     </head>
     <body
         class="min-h-screen bg-background text-foreground selection:bg-foreground selection:text-background"
@@ -76,9 +82,9 @@ const githubUrl = "https://github.com/rmc8/Mion";
                     class="flex items-center gap-2.5 text-base font-semibold tracking-tight"
                 >
                     <img
-                        src="/mion.svg"
+                        src={iconUrl}
                         alt="Mion"
-                        class="size-7 dark:invert"
+                        class="mion-mark size-7"
                         width="28"
                         height="28"
                     />
@@ -116,69 +122,34 @@ const githubUrl = "https://github.com/rmc8/Mion";
                 </nav>
 
                 <div class="flex items-center gap-2">
-                    <label for="locale-switcher" class="sr-only">
-                        {t.nav.languageLabel}
-                    </label>
-                    <select
+                    <NativeSelect
                         id="locale-switcher"
-                        class="h-8 rounded-md border border-border bg-background px-2 text-xs text-foreground transition-colors hover:bg-muted focus:outline-none focus:ring-2 focus:ring-foreground/30"
+                        data-base={basePath}
+                        data-default-locale={defaultLocale}
+                        size="sm"
+                        aria-label={t.nav.languageLabel}
                     >
                         {localeConfigs.map((config) => (
-                            <option
+                            <NativeSelectOption
                                 value={config.code}
                                 selected={config.code === locale}
                             >
                                 {config.label}
-                            </option>
+                            </NativeSelectOption>
                         ))}
-                    </select>
-                    <Button
-                        id="theme-toggle"
-                        variant="ghost"
-                        size="icon-sm"
-                        type="button"
-                        aria-label={t.nav.themeToggle}
-                        title={t.nav.themeToggle}
-                    >
-                        <svg
-                            class="hidden size-4 dark:block"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                        >
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <path d="M12 2v2"></path>
-                            <path d="M12 20v2"></path>
-                            <path d="m4.93 4.93 1.41 1.41"></path>
-                            <path d="m17.66 17.66 1.41 1.41"></path>
-                            <path d="M2 12h2"></path>
-                            <path d="M20 12h2"></path>
-                            <path d="m6.34 17.66-1.41 1.41"></path>
-                            <path d="m19.07 4.93-1.41 1.41"></path>
-                        </svg>
-                        <svg
-                            class="block size-4 dark:hidden"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                        >
-                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-                        </svg>
-                    </Button>
+                    </NativeSelect>
+                    <ThemeToggle
+                        ariaLabel={t.nav.themeToggle}
+                        variant="default"
+                        size="sm"
+                    />
                     <Button
                         href={githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         variant="outline"
                         size="sm"
+                        class="hidden sm:inline-flex"
                     >
                         {t.nav.github}
                     </Button>
@@ -194,9 +165,9 @@ const githubUrl = "https://github.com/rmc8/Mion";
             <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:px-6 lg:px-8">
                 <div class="flex items-center gap-2.5">
                     <img
-                        src="/mion.svg"
+                        src={iconUrl}
                         alt="Mion"
-                        class="size-5 dark:invert"
+                        class="mion-mark size-5"
                         width="20"
                         height="20"
                     />
@@ -242,22 +213,16 @@ const githubUrl = "https://github.com/rmc8/Mion";
         </footer>
 
         <script>
-            const toggle = document.getElementById("theme-toggle");
-            toggle?.addEventListener("click", () => {
-                const isDark =
-                    document.documentElement.classList.toggle("dark");
-                localStorage.setItem(
-                    "mionweb-theme",
-                    isDark ? "dark" : "light",
-                );
-            });
-
             const localeSwitcher = document.getElementById(
                 "locale-switcher",
             ) as HTMLSelectElement | null;
             localeSwitcher?.addEventListener("change", () => {
                 const target = localeSwitcher.value;
-                const path = target === "ja" ? "/" : `/${target}/`;
+                const base = localeSwitcher.dataset.base ?? "/";
+                const defaultLocale =
+                    localeSwitcher.dataset.defaultLocale ?? "ja";
+                const path =
+                    target === defaultLocale ? base : `${base}${target}/`;
                 window.location.href = path + window.location.hash;
             });
         </script>

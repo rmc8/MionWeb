@@ -24,6 +24,30 @@
       "version": "1.5.1",
       "framework": "astro",
       "registry": "default"
+    },
+    {
+      "name": "theme-toggle",
+      "version": "2.0.2",
+      "framework": "astro",
+      "registry": "default"
+    },
+    {
+      "name": "native-select",
+      "version": "1.1.3",
+      "framework": "astro",
+      "registry": "default"
+    },
+    {
+      "name": "kbd",
+      "version": "1.1.3",
+      "framework": "astro",
+      "registry": "default"
+    },
+    {
+      "name": "separator",
+      "version": "1.1.2",
+      "framework": "astro",
+      "registry": "default"
     }
   ],
   "tailwind": {

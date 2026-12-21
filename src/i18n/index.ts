@@ -53,6 +53,20 @@ export function getLocaleConfig(locale: Locale) {
   return localeConfigs.find((config) => config.code === locale) ?? localeConfigs[0];
 }
 
+function normalizeBase(base: string): string {
+  if (!base) return "/";
+  return base.endsWith("/") ? base : `${base}/`;
+}
+
+export function getBasePath(): string {
+  return normalizeBase(import.meta.env.BASE_URL);
+}
+
+export function getAssetPath(path: string): string {
+  return `${getBasePath()}${path.replace(/^\//, "")}`;
+}
+
 export function getLocalePath(locale: Locale, hash = ""): string {
-  return locale === defaultLocale ? `/${hash}` : `/${locale}/${hash}`;
+  const base = getBasePath();
+  return locale === defaultLocale ? `${base}${hash}` : `${base}${locale}/${hash}`;
 }
