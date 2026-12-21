@@ -6,7 +6,26 @@
     "source": "bundled",
     "version": "2.2.0"
   },
-  "components": [],
+  "components": [
+    {
+      "name": "button",
+      "version": "3.0.4",
+      "framework": "astro",
+      "registry": "default"
+    },
+    {
+      "name": "card",
+      "version": "2.3.3",
+      "framework": "astro",
+      "registry": "default"
+    },
+    {
+      "name": "badge",
+      "version": "1.5.1",
+      "framework": "astro",
+      "registry": "default"
+    }
+  ],
   "tailwind": {
     "css": "src/styles/starwind.css",
     "baseColor": "neutral",
