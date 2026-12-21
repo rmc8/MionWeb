@@ -2,42 +2,42 @@ const ja = {
   meta: {
     title: "Mion — セルフホスト型ポッドキャストサーバー",
     description:
-      "Rust (Laravel for Rust)・SvelteKit・Docker で構築された、シンプルで高機能なセルフホスト型ポッドキャストサーバー。11言語対応、オフライン再生、聴取統計、OPML、APIキー管理に対応。",
+      "Rust (Laravel for Rust)・SvelteKit・Dockerで構築された、シンプルで高機能なセルフホスト型ポッドキャストサーバー。11言語対応、オフライン再生、聴取統計、OPML、APIキー管理に対応。",
   },
   nav: {
     features: "機能",
     architecture: "構成",
-    quickstart: "はじめ方",
+    quickstart: "クイックスタート",
     sponsor: "支援",
     github: "GitHub",
     themeToggle: "テーマを切り替え",
     languageLabel: "表示言語を切り替え",
   },
   hero: {
-    logoAlt: "Mion ロゴ",
-    badge: "セルフホスト型ポッドキャストサーバー · GPLv3",
+    logoAlt: "Mionロゴ",
+    badge: "セルフホスト型ポッドキャストサーバー・GPLv3",
     titleLine1: "自分のサーバーで、",
     titleLine2: "ポッドキャストを自由に聴く。",
     description:
-      "は、Rust・SvelteKit・Docker で作られたセルフホスト型ポッドキャストサーバーです。購読管理、快適な再生、オフライン保存、聴取統計までをひとつのシンプルな環境で完結できます。",
-    startWithDocker: "Docker で始める",
-    viewOnGithub: "GitHub で見る",
+      "は、Rust・SvelteKit・Dockerで作られたセルフホスト型ポッドキャストサーバーです。購読管理、快適な再生、オフライン保存、聴取統計までをひとつのシンプルな環境で完結できます。",
+    startWithDocker: "Dockerで始める",
+    viewOnGithub: "GitHubで見る",
     preview: {
       home: "ホーム",
       connected: "接続済み",
       latestEpisodes: "新着エピソード",
       playToday: "今日の回をまとめて再生",
-      episode1Title: "Rust で作るセルフホストサーバーの設計メモ",
-      episode1Meta: "Tech Log FM · 残り 24分 · チャプターあり",
+      episode1Title: "Rustで作るセルフホストサーバーの設計メモ",
+      episode1Meta: "Tech Log FM・残り24分・チャプターあり",
       saved: "保存済",
       episode2Title: "オフライン再生と進捗同期のしくみ",
-      episode2Meta: "Audio Craft · 38分 · 未再生",
+      episode2Meta: "Audio Craft・38分・未再生",
       playNext: "次に再生",
       episode3Title: "1年の聴取ログを振り返る",
-      episode3Meta: "Daily Notes · 19分 · 再生済み",
+      episode3Meta: "Daily Notes・19分・再生済み",
       done: "完了",
       summaryTitle: "聴取サマリー（例）",
-      totalTime: "累計聴取時間 · 倍速節約 21.6h",
+      totalTime: "累計聴取時間・倍速節約21.6h",
       heatmapCaption: "アクティビティヒートマップ（イメージ）",
       voiceBoost: "声ブースト",
       stopAfterEpisode: "この回で停止",
@@ -52,7 +52,7 @@ const ja = {
       {
         title: "探す・購読する",
         description:
-          "RSS URL の直接登録に加え、国・言語別のディレクトリ検索やランキングから番組を発見。カテゴリー・タグ・お気に入りで整理でき、OPML のインポート／エクスポートにも対応します。",
+          "RSS URLの直接登録に加え、国・言語別のディレクトリ検索やランキングから番組を発見。カテゴリー・タグ・お気に入りで整理でき、OPMLのインポート／エクスポートにも対応します。",
         tags: ["RSS", "ランキング", "OPML"],
       },
       {
@@ -62,57 +62,57 @@ const ja = {
         tags: ["倍速", "スキップ", "チャプター"],
       },
       {
-        title: "キュー & プレイリスト",
+        title: "キュー&プレイリスト",
         description:
           "聴きたい回をスタックして連続再生。プレイリストへのまとめ追加や、番組ごとの「新着を自動でキューに追加」設定で毎日の聴取フローを自動化できます。",
         tags: ["連続再生", "自動キュー"],
       },
       {
-        title: "オフライン & 自動管理",
+        title: "オフライン&自動管理",
         description:
           "端末へのオフライン保存と再生進捗の同期キューに対応。サーバー側の定期メンテナンス機能で、フィード更新・新着の自動ダウンロード・容量整理まで任せられます。",
         tags: ["Service Worker", "自動DL"],
       },
       {
-        title: "聴取統計 & 1年の振り返り",
+        title: "聴取統計&1年の振り返り",
         description:
           "累計聴取時間、アクティビティヒートマップ、最長連続日数、倍速・スキップによる節約時間、曜日・時間帯の傾向、そして年次の「1年の振り返り」画面で記録を可視化します。",
         tags: ["ヒートマップ", "年次サマリー"],
       },
       {
-        title: "マルチデバイス & 11言語",
+        title: "マルチデバイス&11言語",
         description:
-          "発行時のみ平文表示する API キー管理と OpenAPI 仕様を備え、外部・モバイルクライアント連携に対応。日本語・英語など 11 言語 UI とライト／ダークテーマを切り替えられます。",
-        tags: ["API キー", "11言語", "OpenAPI"],
+          "発行時のみ平文表示するAPIキー管理とOpenAPI仕様を備え、外部・モバイルクライアント連携に対応。日本語・英語など11言語UIとライト／ダークテーマを切り替えられます。",
+        tags: ["APIキー", "11言語", "OpenAPI"],
       },
     ],
     shortcutsTitle: "キーボードショートカット",
     shortcutsDescription: "デスクトップでの操作も手元だけで完結します。",
-    shortcuts: ["再生・一時停止", "-15秒 / +30秒シーク", "ミュート切替", "再生速度の調整"],
-    languagesTitle: "11 言語に対応",
+    shortcuts: ["再生・一時停止", "-15秒/+30秒シーク", "ミュート切替", "再生速度の調整"],
+    languagesTitle: "11言語に対応",
     languagesDescription: "設定画面からいつでも表示言語を切り替えられます。",
   },
   architecture: {
     eyebrow: "構成",
     heading: "シンプルな構成で、長く運用しやすく。",
     description:
-      "バックエンド・Web フロントエンド・Docker 設定を分かりやすく分離したリポジトリ構成です。",
+      "バックエンド・Webフロントエンド・Docker設定を分かりやすく分離したリポジトリ構成です。",
     details: [
-      "軽量・高速な Rust バックエンド。認証・RSS 取得・ダウンロード・統計・OpenAPI 仕様を提供。",
-      "adapter-static でビルドされる高速 SPA。オフライン保存やアートワーク連動のテーマ表現に対応。",
+      "軽量・高速なRustバックエンド。認証・RSS取得・ダウンロード・統計・OpenAPI仕様を提供。",
+      "adapter-staticでビルドされる高速SPA。オフライン保存やアートワーク連動のテーマ表現に対応。",
       "マルチステージビルドと永続ボリューム（mion-db / mion-media）でそのままセルフホスト可能。",
     ],
   },
   quickstart: {
-    eyebrow: "はじめ方",
-    heading: "Docker ですぐに起動。",
+    eyebrow: "クイックスタート",
+    heading: "Dockerですぐに起動。",
     descriptionBeforeFile: "",
     descriptionAfterFile:
-      " が用意されているため、データベースとメディアの永続化を含めてワンコマンドで立ち上げられます。",
+      "が用意されているため、データベースとメディアの永続化を含めてワンコマンドで立ち上げられます。",
     setupNote:
-      "初回アクセス時に管理者アカウントを作成するセットアップ画面が開き、すぐに RSS フィードの購読を始められます。",
+      "初回アクセス時に管理者アカウントを作成するセットアップ画面が開き、すぐにRSSフィードの購読を始められます。",
     openRepo: "リポジトリを開く",
-    readReadme: "README を読む",
+    readReadme: "READMEを読む",
     composeLabel: "Docker Compose（推奨）",
     localDevLabel: "ローカル開発（Backend / Web）",
     copy: "コピー",
@@ -123,12 +123,12 @@ const ja = {
     eyebrow: "支援",
     heading: "開発を支援する",
     description:
-      "Mion は GPLv3 ライセンスで開発しているオープンソースプロジェクトです。もし気に入っていただけたら、以下のプラットフォームから開発を応援できます。",
+      "MionはGPLv3ライセンスで開発しているオープンソースプロジェクトです。もし気に入っていただけたら、以下のプラットフォームから開発を応援できます。",
     descriptions: [
-      "GitHub を通じて継続的または単発で開発を支援できます。",
+      "GitHubを通じて継続的または単発で開発を支援できます。",
       "コーヒー1杯分から気軽に開発を応援できます。",
       "日本国内からメッセージと一緒に支援を送れます。",
-      "ソースコードの閲覧、Issue の報告、Star での応援はこちらから。",
+      "ソースコードの閲覧、Issueの報告、Starでの応援はこちらから。",
     ],
   },
   footer: {
