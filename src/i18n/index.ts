@@ -29,7 +29,7 @@ export const localeConfigs = [
 
 export type Locale = (typeof localeConfigs)[number]["code"];
 
-export const defaultLocale: Locale = "ja";
+export const defaultLocale: Locale = "en";
 
 const dictionaries: Record<Locale, Dictionary> = {
   ja,

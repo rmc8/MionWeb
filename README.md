@@ -11,7 +11,7 @@ Landing page for [Mion](https://github.com/rmc8/Mion), a self-hosted podcast ser
 
 ## What is in this repository
 
-- Astro pages with locale routing: Japanese at `/`, all other languages under `/<locale>/`
+- Astro pages with locale routing: English at `/`, all other languages under `/<locale>/`
 - 11 language dictionaries
 - Language switcher and localized metadata, including `hreflang` alternates
 - Light and dark themes, with the selected theme saved in `localStorage`
@@ -66,8 +66,8 @@ src/
 
 | Language | Code | Path |
 | --- | --- | --- |
-| Japanese | `ja` | `/` |
-| English | `en` | `/en/` |
+| English | `en` | `/` |
+| Japanese | `ja` | `/ja/` |
 | German | `de` | `/de/` |
 | Spanish | `es` | `/es/` |
 | French | `fr` | `/fr/` |
