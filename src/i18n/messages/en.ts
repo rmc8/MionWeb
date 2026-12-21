@@ -112,7 +112,7 @@ const en: Dictionary = {
     descriptionAfterFile:
       " is included, so one command starts everything, including persistent database and media.",
     setupNote:
-      "On first visit, a setup screen opens to create an admin account, and you can start subscribing to RSS feeds right away.",
+      "Set APP_KEY (base64: 32 random bytes) and TZ (for example Asia/Tokyo) before first boot. If you use bind mounts, make them writable by UID/GID 1000:1000. RSS refreshes, auto-downloads, and cleanup run automatically via the built-in scheduler.",
     openRepo: "Open repository",
     readReadme: "Read README",
     composeLabel: "Docker Compose (recommended)",
