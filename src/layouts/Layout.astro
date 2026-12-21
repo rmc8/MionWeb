@@ -55,13 +55,13 @@ const basePath = getBasePath();
             <link
                 rel="alternate"
                 hreflang={config.htmlLang}
-                href={getLocalePath(config.code)}
+                href={new URL(getLocalePath(config.code), Astro.site ?? Astro.url.origin).toString()}
             />
         ))}
         <link
             rel="alternate"
             hreflang="x-default"
-            href={getLocalePath(defaultLocale)}
+            href={new URL(getLocalePath(defaultLocale), Astro.site ?? Astro.url.origin).toString()}
         />
         <title>{pageTitle}</title>
         <ThemeInitScript defaultTheme="system" />
