@@ -345,19 +345,28 @@ const waveformPlayed = 13;
                 {features.map((feature, index) => (
                     <article class="border-t border-border pt-5">
                         <Card size="sm" class="gap-0 overflow-hidden py-0">
-                            <Picture
-                                src={feature.screenshot.src}
-                                alt={`${feature.title} — Mion`}
-                                formats={["avif", "webp"]}
-                                fallbackFormat="webp"
-                                widths={[320, 480, 640, 960]}
-                                sizes="(min-width: 1024px) 21rem, (min-width: 768px) 45vw, calc(100vw - 2rem)"
-                                loading="lazy"
-                                decoding="async"
-                                pictureAttributes={{ class: "block" }}
-                                style={`object-position: ${feature.screenshot.position}`}
-                                class="aspect-[1280/577] w-full object-cover"
-                            />
+                            <button
+                                type="button"
+                                class="lightbox-trigger group block w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                                data-src={feature.screenshot.src.src}
+                                data-alt={`${feature.title} — Mion`}
+                                data-caption={feature.title}
+                                aria-label={`${feature.title} — Mion`}
+                            >
+                                <Picture
+                                    src={feature.screenshot.src}
+                                    alt={`${feature.title} — Mion`}
+                                    formats={["avif", "webp"]}
+                                    fallbackFormat="webp"
+                                    widths={[320, 480, 640, 960]}
+                                    sizes="(min-width: 1024px) 21rem, (min-width: 768px) 45vw, calc(100vw - 2rem)"
+                                    loading="lazy"
+                                    decoding="async"
+                                    pictureAttributes={{ class: "block" }}
+                                    style={`object-position: ${feature.screenshot.position}`}
+                                    class="aspect-[1280/577] w-full object-cover transition-opacity group-hover:opacity-90"
+                                />
+                            </button>
                         </Card>
                         <p class="mt-4 font-mono text-xs text-muted-foreground">
                             {String(index + 1).padStart(2, "0")}
@@ -570,6 +579,32 @@ cd web && pnpm install && pnpm dev</code></pre>
         </div>
     </section>
 
+    <dialog
+        id="screenshot-lightbox"
+        class="m-auto max-h-[90vh] max-w-[92vw] overflow-hidden rounded-xl border border-border bg-card p-0 text-card-foreground shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-xs"
+        aria-label="Screenshot preview"
+    >
+        <div class="flex items-center justify-between border-b border-border px-4 py-2.5">
+            <p id="lightbox-caption" class="truncate text-sm font-medium"></p>
+            <button
+                type="button"
+                id="lightbox-close"
+                class="rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label="Close"
+            >
+                Esc / ×
+            </button>
+        </div>
+        <div class="flex items-center justify-center bg-muted/20 p-2 sm:p-4">
+            <img
+                id="lightbox-img"
+                src=""
+                alt=""
+                class="max-h-[calc(90vh-4rem)] w-auto max-w-full rounded-md object-contain"
+            />
+        </div>
+    </dialog>
+
     <script>
         document
             .querySelectorAll<HTMLButtonElement>(".copy-btn")
@@ -591,5 +626,34 @@ cd web && pnpm install && pnpm dev</code></pre>
                     }
                 });
             });
+
+        const lightbox = document.getElementById(
+            "screenshot-lightbox",
+        ) as HTMLDialogElement | null;
+        const lightboxImg = document.getElementById(
+            "lightbox-img",
+        ) as HTMLImageElement | null;
+        const lightboxCaption = document.getElementById("lightbox-caption");
+        const lightboxClose = document.getElementById("lightbox-close");
+
+        document
+            .querySelectorAll<HTMLButtonElement>(".lightbox-trigger")
+            .forEach((trigger) => {
+                trigger.addEventListener("click", () => {
+                    if (!lightbox || !lightboxImg) return;
+                    lightboxImg.src = trigger.dataset.src ?? "";
+                    lightboxImg.alt = trigger.dataset.alt ?? "";
+                    if (lightboxCaption) {
+                        lightboxCaption.textContent =
+                            trigger.dataset.caption ?? "";
+                    }
+                    lightbox.showModal();
+                });
+            });
+
+        lightboxClose?.addEventListener("click", () => lightbox?.close());
+        lightbox?.addEventListener("click", (event) => {
+            if (event.target === lightbox) lightbox.close();
+        });
     </script>
 </Layout>

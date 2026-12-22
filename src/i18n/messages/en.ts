@@ -66,7 +66,7 @@ const en: Dictionary = {
       {
         title: "Queue & playlists",
         description:
-          "Queue the episodes you want to hear for continuous playback. Add batches to playlists, or turn on \"auto-add new episodes to queue\" for a show so new episodes arrive in your queue.",
+          "Queue episodes for continuous playback and add batches to playlists. Turn on auto-queue per show so new episodes go straight to your queue.",
         tags: ["Continuous play", "Auto queue"],
       },
       {
@@ -84,7 +84,7 @@ const en: Dictionary = {
       {
         title: "Multi-device & 11 languages",
         description:
-          "OIDC (PKCE S256) SSO, TOTP MFA, one-time API keys, gPodder API v2 sync, a built-in MCP server, and an OpenAPI spec connect external, AI, and mobile clients. Switch between 11 UI languages and light/dark themes.",
+          "Connect external, AI, and mobile clients with OIDC (PKCE S256) SSO, TOTP MFA, one-time API keys, gPodder API v2 sync, a built-in MCP server, and an OpenAPI spec. Switch between 11 UI languages and light/dark themes.",
         tags: ["OIDC / MFA", "gPodder", "MCP"],
       },
     ],
@@ -110,7 +110,7 @@ const en: Dictionary = {
     heading: "Up and running with Docker",
     descriptionBeforeFile: "",
     descriptionAfterFile:
-      " is included, so one command starts everything, including persistent database and media.",
+      " is included, so one command starts everything, with persistent database and media storage.",
     setupNote:
       "Set APP_KEY (base64: 32 random bytes) and TZ (for example Asia/Tokyo) before first boot. If you use bind mounts, make them writable by UID/GID 1000:1000. RSS refreshes, auto-downloads, and cleanup run automatically via the built-in scheduler.",
     openRepo: "Open repository",
@@ -125,7 +125,7 @@ const en: Dictionary = {
     eyebrow: "Sponsor",
     heading: "Support development",
     description:
-      "Mion is an open-source project under the GPLv3 license. If you find it useful, you can support development through the platforms below.",
+      "Mion is open source under the GPLv3 license. If you find it useful, you can support development via the links below.",
     descriptions: [
       "Support development through GitHub, one-time or recurring.",
       "Buy the developer a coffee. Any amount is appreciated.",
