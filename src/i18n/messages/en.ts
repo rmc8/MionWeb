@@ -112,7 +112,7 @@ const en: Dictionary = {
     descriptionAfterFile:
       " is included, so one command starts everything, with persistent database and media storage.",
     setupNote:
-      "Set APP_KEY (base64: 32 random bytes) and TZ (for example Asia/Tokyo) before first boot. If you use bind mounts, make them writable by UID/GID 1000:1000. RSS refreshes, auto-downloads, and cleanup run automatically via the built-in scheduler.",
+      "Set APP_KEY (base64: 32 random bytes) and TZ (for example UTC or Asia/Tokyo) before first boot. If you use bind mounts, make them writable by UID/GID 1000:1000. RSS refreshes, auto-downloads, and cleanup run automatically via the built-in scheduler.",
     openRepo: "Open repository",
     readReadme: "Read README",
     composeLabel: "Docker Compose (recommended)",

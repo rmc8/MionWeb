@@ -1,0 +1,32 @@
+---
+title: 連携
+description: gPodderクライアント、MCP AIエージェント、Mopidy、OpenAPI、Webhookとの連携。
+section: ガイド
+order: 4
+---
+
+Web UI以外からも再生・自動化・検索ができるよう、標準的なAPIと連携機能を用意しています。
+
+## gPodder API v2
+
+gPodder互換のポッドキャストクライアントと購読・再生位置・デバイスを同期できます。Basic認証エンドポイントにはレート制限とタイミング平準化が組み込まれています。
+
+## 内蔵MCPサーバー
+
+Model Context Protocol（MCP）サーバーエンドポイントを内蔵しています。APIキーを設定すると、AIクライアントから以下を利用できます。
+
+- 番組・エピソード・プレイリスト・キューの一覧取得
+- 文字起こし検索・セマンティック検索
+- 聴取統計の参照、キューやお気に入りの操作
+
+## Mopidyプラグイン（`mopidy-mion/`）
+
+MopidyからMionの番組・キュー・プレイリスト・ライブラリ検索を参照できます。再生時は`GET /api/v1/episodes/{id}/stream-url`で最新のストリームURLを取得します。
+
+## OpenAPI仕様
+
+バックエンドに`backend/openapi.json`を同梱しており、`/api/v1/...`を呼ぶカスタムスクリプトやダッシュボード開発に利用できます。
+
+## Webhook
+
+設定画面から新着エピソードなどのイベント通知用Webhookを登録できます。テスト送信ボタンで疎通確認も行えます。

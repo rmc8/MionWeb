@@ -110,7 +110,7 @@ const ja = {
     descriptionAfterFile:
       "が用意されているため、データベースとメディアの永続化を含めてワンコマンドで立ち上げられます。",
     setupNote:
-      "起動時はAPP_KEY（base64:32バイト）とTZ（例: Asia/Tokyo）を設定してください。バインドマウント時はUID/GID 1000:1000の書き込み権限が必要です。定期RSS取得・自動ダウンロード・整理はmion-server内蔵スケジューラが実行します。",
+      "起動時はAPP_KEY（base64:32バイト）とTZ（例: UTC、Asia/Tokyo）を設定してください。バインドマウント時はUID/GID 1000:1000の書き込み権限が必要です。定期RSS取得・自動ダウンロード・整理はmion-server内蔵スケジューラが実行します。",
     openRepo: "リポジトリを開く",
     readReadme: "READMEを読む",
     composeLabel: "Docker Compose（推奨）",

@@ -1,0 +1,32 @@
+---
+title: Integrations
+description: Connect Mion with gPodder clients, MCP AI agents, Mopidy, OpenAPI tools, and webhooks.
+section: Guide
+order: 4
+---
+
+Mion exposes several standard interfaces so you can listen, automate, and query your library from outside the web UI.
+
+## gPodder API v2
+
+Sync subscriptions, playback positions, and devices with gPodder-compatible podcast clients. Basic auth endpoints are rate-limited with timing equalization for unknown accounts.
+
+## Built-in MCP server
+
+Mion includes a built-in Model Context Protocol (MCP) server endpoint. Using a personal API key, AI clients can:
+
+- List podcasts, episodes, playlists, and the playback queue
+- Search transcripts and run semantic search
+- Inspect listening stats and manage queue/favorites
+
+## Mopidy plugin (`mopidy-mion/`)
+
+Browse Mion podcasts, queue, playlists, and library search directly from Mopidy. Each track resolves a fresh player stream URL via `GET /api/v1/episodes/{id}/stream-url`.
+
+## OpenAPI specification
+
+An OpenAPI spec is bundled with the backend (`backend/openapi.json`) for building custom scripts, clients, or dashboards against `/api/v1/...`.
+
+## Webhooks
+
+Configure outbound webhooks in Settings to receive notifications on events such as new episodes or completed jobs, with a built-in test button.

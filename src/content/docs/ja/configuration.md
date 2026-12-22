@@ -1,0 +1,36 @@
+---
+title: 設定
+description: 環境変数、OIDC/MFA認証、S3互換ストレージ、文字起こし・セマンティック検索の設定。
+section: ガイド
+order: 3
+---
+
+動作は環境変数とアプリ内のサーバー設定で変えます。
+
+## 主な環境変数
+
+- `APP_KEY`: ランダムな32バイト鍵（`base64:...`形式、本番環境では必須）。
+- `TZ`: タイムゾーン（例: `UTC`、`Asia/Tokyo`）。
+- `SERVER_HOST`: バインドアドレス（Dockerイメージのデフォルトは`0.0.0.0`）。
+- `SERVER_PORT`: 待受ポート（Dockerイメージのデフォルトは`8000`）。
+- `APP_URL`: 公開URL（例: `https://mion.example.com`）。
+- `DATABASE_URL`: SQLite接続文字列（Docker内デフォルトは`/app/data/db/mion.sqlite`）。
+- `POLL_INTERVAL_SECONDS`: 内蔵メンテナンススケジューラの実行間隔（最小`60`秒）。
+
+## セキュリティとURL取得
+
+- `ALLOW_PRIVATE_URLS`: ローカルのOllamaやQdrantなど、プライベートIP・ループバック宛にアクセスする必要がある場合のみ`true`に設定します。通常時はSSRF対策としてプライベート・予約済みIP範囲をブロックします。
+
+## 認証（OIDC・MFA）
+
+- OIDC SSO（Authorization Code + PKCE S256）
+- TOTP二要素認証（再利用防止付き）
+- ワンタイムAPIキー（MCP・外部ツール連携用）
+
+## ストレージとメディア
+
+デフォルトではダウンロードした音声をローカルに保存します。`object_store`経由のS3互換ストレージにも対応し、設定画面の自動クリーンアップポリシーでディスク容量を制限できます。
+
+## 文字起こし・セマンティック検索
+
+エピソードの文字起こしを有効にすると、トランスクリプト全体の全文検索ができます。設定画面で検索モード（**Hybrid / Semantic / Keyword**）を切り替えたり、埋め込みインデックスを再構築したりできます。

@@ -1,0 +1,36 @@
+---
+title: Configuration
+description: Configure environment variables, OIDC/MFA authentication, S3-compatible storage, transcription, and semantic search.
+section: Guide
+order: 3
+---
+
+Most Mion behavior is controlled via environment variables and in-app server settings.
+
+## Core environment variables
+
+- `APP_KEY`: Random 32-byte key in `base64:...` format (required in production).
+- `TZ`: Timezone identifier (for example `UTC` or `Asia/Tokyo`).
+- `SERVER_HOST`: Bind address (default `0.0.0.0` in Docker images).
+- `SERVER_PORT`: Listen port (default `8000` in Docker images).
+- `APP_URL`: Public base URL of the instance (for example `https://mion.example.com`).
+- `DATABASE_URL`: SQLite connection string (default inside Docker points to `/app/data/db/mion.sqlite`).
+- `POLL_INTERVAL_SECONDS`: Interval for the built-in maintenance scheduler (minimum `60`).
+
+## Security & URL fetching
+
+- `ALLOW_PRIVATE_URLS`: Set to `true` only if you need to reach loopback/private services (such as local Ollama or Qdrant). Outbound HTTP clients otherwise block private and reserved IP ranges to prevent SSRF.
+
+## Authentication (OIDC & MFA)
+
+- OIDC SSO (Authorization Code + PKCE S256)
+- TOTP two-factor authentication (with replay protection)
+- One-time API keys (scoped to user accounts, used by MCP / external tools)
+
+## Storage & media
+
+Mion stores downloaded audio locally by default and supports S3-compatible object storage (via `object_store`) for offloading media files. Configure storage cleanup policies in Settings to cap disk usage.
+
+## Transcription & semantic search
+
+Optional episode transcription enables full-text search across transcripts. You can switch search modes between **Hybrid**, **Semantic**, and **Keyword** in Settings, and trigger an embedding index rebuild when needed.

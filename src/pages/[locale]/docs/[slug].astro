@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from "astro:content";
+import DocsLayout from "@/components/DocsLayout.astro";
+import { defaultLocale, getLocalePath, localeConfigs, type Locale } from "@/i18n";
+
+export async function getStaticPaths() {
+    const allDocs = await getCollection("docs", ({ data }) => !data.draft);
+    const paths = [];
+    for (const config of localeConfigs) {
+        if (config.code === defaultLocale) continue;
+        const locale = config.code;
+        const langDocs = allDocs
+            .filter((entry) => entry.id.startsWith(`${locale}/`))
+            .sort((a, b) => a.data.order - b.data.order);
+        const entries =
+            langDocs.length > 0
+                ? langDocs
+                : allDocs
+                      .filter((entry) => entry.id.startsWith("en/"))
+                      .sort((a, b) => a.data.order - b.data.order);
+
+        for (const entry of entries) {
+            if (entry.id.endsWith("/index")) continue;
+            paths.push({
+                params: {
+                    locale,
+                    slug: entry.id.split("/").slice(1).join("/"),
+                },
+                props: { entry, entries, locale },
+            });
+        }
+    }
+    return paths;
+}
+
+const { entry, entries, locale } = Astro.props as {
+    entry: Awaited<ReturnType<typeof getCollection<"docs">>>[number];
+    entries: Awaited<ReturnType<typeof getCollection<"docs">>>;
+    locale: Locale;
+};
+const { Content } = await render(entry);
+const currentSlug = entry.id.split("/").slice(1).join("/");
+
+const items = entries.map((item) => {
+    const slug = item.id.split("/").slice(1).join("/");
+    const href =
+        slug === "index"
+            ? `${getLocalePath(locale)}docs/`
+            : `${getLocalePath(locale)}docs/${slug}/`;
+    return {
+        title: item.data.title,
+        href,
+        active: item.id === entry.id,
+    };
+});
+---
+
+<DocsLayout
+    locale={locale}
+    title={entry.data.title}
+    description={entry.data.description}
+    activeSlug={currentSlug}
+    items={items}
+>
+    <Content />
+</DocsLayout>

@@ -9,6 +9,7 @@ import {
     NativeSelectOption,
 } from "@/components/starwind/native-select";
 import { ThemeToggle } from "@/components/starwind/theme-toggle";
+import { getReleasesCopy } from "@/i18n/releases";
 import {
     getAssetPath,
     getBasePath,
@@ -34,6 +35,10 @@ const pageDescription = description ?? t.meta.description;
 const githubUrl = "https://github.com/rmc8/Mion";
 const iconUrl = getAssetPath("mion.svg");
 const basePath = getBasePath();
+const releasesCopy = getReleasesCopy(locale);
+const docsUrl = `${getLocalePath(locale)}docs/`;
+const docsNavLabel = locale === "ja" ? "ドキュメント" : "Docs";
+const releasesUrl = `${getLocalePath(locale)}releases/`;
 ---
 
 <!doctype html>
@@ -114,6 +119,18 @@ const basePath = getBasePath();
                         class="transition-colors hover:text-foreground"
                     >
                         {t.nav.sponsor}
+                    </a>
+                    <a
+                        href={docsUrl}
+                        class="transition-colors hover:text-foreground"
+                    >
+                        {docsNavLabel}
+                    </a>
+                    <a
+                        href={releasesUrl}
+                        class="transition-colors hover:text-foreground"
+                    >
+                        {releasesCopy.navLabel}
                     </a>
                 </nav>
 
