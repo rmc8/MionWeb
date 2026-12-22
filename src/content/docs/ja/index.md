@@ -9,11 +9,12 @@ MionはRust・SvelteKit・Dockerで動くセルフホスト型ポッドキャス
 
 ## 最初に読むページ
 
-- **はじめに**: Docker Composeでの起動、`APP_KEY`と`TZ`の設定、初回起動の確認手順。
-- **リリースノート**: `v0.1.3`〜`v0.1.0`の変更点。
+Docker Composeでの起動や`APP_KEY`と`TZ`の設定、初回起動の確認は「はじめに」にまとめています。`v0.1.3`〜`v0.1.0`の変更点はリリースノートで確認できます。
 
 ## 構成概要
 
-- `backend/`: Rust製APIサーバー。SQLite（Postgresオプションあり）、RSS同期、OIDC/MFA、S3互換ストレージ、文字起こし・全文検索、gPodder API v2、内蔵MCPサーバーを収めています。
-- `web/`: 静的SvelteKit SPA。オフラインService Worker、テーマ切替、11言語i18nに対応します。
-- `docker/`: GHCRで配布している`linux/amd64`・`linux/arm64`向けのマルチアーキテクチャイメージです。
+`backend/`にはRust製APIサーバーを置いています。SQLite（Postgresオプションあり）、RSS同期、OIDC/MFA、S3互換ストレージ、文字起こし・全文検索、gPodder API v2、内蔵MCPサーバーが入っています。
+
+`web/`は静的SvelteKit SPAです。オフラインService Worker、テーマ切替、11言語i18nに対応します。
+
+`docker/`はGHCRで配布している`linux/amd64`・`linux/arm64`向けのマルチアーキテクチャイメージです。
