@@ -139,12 +139,6 @@
   --chart-5: var(--color-amber-950);
 }
 
-:root[lang="ja"] {
-  --font-sans-stack:
-    "Inter Variable", "Noto Sans JP Variable", "Noto Sans SC Variable", "Noto Sans KR Variable",
-    ui-sans-serif, system-ui, sans-serif;
-}
-
 :root[lang="zh-Hans"],
 :root[lang="zh"] {
   --font-sans-stack:
@@ -221,6 +215,46 @@
   button {
     @apply cursor-pointer;
   }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--foreground);
+    font-weight: 500;
+  }
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+  h4 {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  h5 {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  h6 {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
   :lang(ja),
   :lang(zh-Hans),
   :lang(zh-Hant) {
@@ -233,11 +267,11 @@
   }
   :is(:lang(ja), :lang(zh-Hans), :lang(zh-Hant)) h1 {
     line-height: 1.2;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
   }
   :is(:lang(ja), :lang(zh-Hans), :lang(zh-Hant)) h2,
   :is(:lang(ja), :lang(zh-Hans), :lang(zh-Hant)) h3 {
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
   }
   .dark .mion-mark {
     filter: invert(1);

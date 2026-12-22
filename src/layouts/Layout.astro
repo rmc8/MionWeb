@@ -139,6 +139,7 @@ const releasesUrl = `${getLocalePath(locale)}releases/`;
                         id="locale-switcher"
                         data-base={basePath}
                         data-default-locale={defaultLocale}
+                        data-current-locale={locale}
                         size="sm"
                         aria-label={t.nav.languageLabel}
                     >
@@ -233,10 +234,30 @@ const releasesUrl = `${getLocalePath(locale)}releases/`;
                 const target = localeSwitcher.value;
                 const base = localeSwitcher.dataset.base ?? "/";
                 const defaultLocale =
-                    localeSwitcher.dataset.defaultLocale ?? "ja";
-                const path =
+                    localeSwitcher.dataset.defaultLocale ?? "en";
+                const currentLocale =
+                    localeSwitcher.dataset.currentLocale ?? defaultLocale;
+
+                let rest = window.location.pathname;
+                if (rest.startsWith(base)) {
+                    rest = rest.slice(base.length);
+                } else {
+                    rest = rest.replace(/^\/+/, "");
+                }
+
+                if (currentLocale !== defaultLocale) {
+                    const prefix = `${currentLocale}/`;
+                    if (rest === currentLocale) {
+                        rest = "";
+                    } else if (rest.startsWith(prefix)) {
+                        rest = rest.slice(prefix.length);
+                    }
+                }
+
+                const targetBase =
                     target === defaultLocale ? base : `${base}${target}/`;
-                window.location.href = path + window.location.hash;
+                window.location.href =
+                    targetBase + rest + window.location.search + window.location.hash;
             });
         </script>
     </body>
