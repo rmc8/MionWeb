@@ -1,0 +1,36 @@
+---
+title: 配置
+description: 配置环境变量、OIDC/MFA 认证、S3 兼容存储、转写与语义搜索。
+section: Guide
+order: 3
+---
+
+Mion 的大部分行为都通过环境变量和应用内服务器设置来控制。
+
+## 核心环境变量
+
+- `APP_KEY`：`base64:...` 格式的 32 字节随机密钥（生产环境必填）。
+- `TZ`：时区标识（例如 `UTC` 或 `Asia/Tokyo`）。
+- `SERVER_HOST`：绑定地址（Docker 镜像中默认为 `0.0.0.0`）。
+- `SERVER_PORT`：监听端口（Docker 镜像中默认为 `8000`）。
+- `APP_URL`：实例的公开基础 URL（例如 `https://mion.example.com`）。
+- `DATABASE_URL`：SQLite 连接字符串（Docker 内默认指向 `/app/data/db/mion.sqlite`）。
+- `POLL_INTERVAL_SECONDS`：内置维护调度器的间隔（最小 `60`）。
+
+## 安全与 URL 获取
+
+- `ALLOW_PRIVATE_URLS`：仅当需要访问回环/私有服务（例如本地 Ollama 或 Qdrant）时才设为 `true`。否则，出站 HTTP 客户端会阻止私有与保留 IP 段以防止 SSRF。
+
+## 认证（OIDC 与 MFA）
+
+- OIDC SSO（Authorization Code + PKCE S256）
+- TOTP 双重认证（带重放保护）
+- 一次性 API 密钥（限定在用户账户范围，供 MCP / 外部工具使用）
+
+## 存储与媒体
+
+Mion 默认将下载的音频保存在本地，并支持 S3 兼容对象存储（通过 `object_store`）来卸载媒体文件。可在设置中配置存储清理策略以限制磁盘占用。
+
+## 转写与语义搜索
+
+可选的单集转写功能可对转写文本进行全文搜索。可在设置中切换 **混合**、**语义**、**关键词** 三种搜索模式，并在需要时触发嵌入索引重建。

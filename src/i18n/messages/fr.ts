@@ -4,7 +4,7 @@ const fr: Dictionary = {
   meta: {
     title: "Mion — Serveur de podcasts auto-hébergé",
     description:
-      "Un serveur de podcasts auto-hébergé simple et complet, construit avec Rust (Laravel for Rust), SvelteKit et Docker. Prise en charge de 11 langues, lecture hors ligne, statistiques d'écoute, transcription et recherche plein texte, stockage S3, OIDC/MFA, synchro gPodder et serveur MCP intégré.",
+      "Un serveur de podcasts auto-hébergé construit avec Rust (Laravel for Rust), SvelteKit et Docker. Prise en charge de 20 langues, lecture hors ligne, playlists intelligentes, Podcasting 2.0, import audio local, statistiques d'écoute, transcription et recherche plein texte, stockage compatible S3, OIDC/MFA, synchro gPodder et serveur MCP intégré.",
   },
   nav: {
     features: "Fonctionnalités",
@@ -55,26 +55,26 @@ const fr: Dictionary = {
       {
         title: "Découvrir et s'abonner",
         description:
-          "Abonnez-vous directement par URL RSS ou découvrez des émissions via des annuaires et classements par pays et par langue. Organisez avec catégories, tags, favoris et recherches enregistrées, et importez/exportez en OPML.",
-        tags: ["RSS", "Classements", "OPML", "Recherches"],
+          "Abonnez-vous directement par URL RSS ou découvrez des émissions via des annuaires et classements par pays et par langue. Organisez avec catégories, tags, favoris et recherches enregistrées, importez/exportez en OPML et suivez les animateurs Podcasting 2.0 entre les émissions.",
+        tags: ["RSS", "Classements", "OPML", "Suivi des animateurs"],
       },
       {
         title: "Écoute confortable",
         description:
-          "Lecture à vitesse variable, saut des intros/outros et des publicités, retour automatique à la reprise, chapitres, minuteur de sommeil (y compris arrêt après cet épisode), boost de voix, défilement fluide des titres longs et raccourcis clavier.",
+          "Lecture à vitesse variable, saut des intros/outros et des publicités, retour automatique à la reprise, chapitres, soundbites navigables, minuteur de sommeil (y compris arrêt après cet épisode), boost de voix, défilement fluide des titres longs et raccourcis clavier.",
         tags: ["Vitesse", "Saut", "Chapitres"],
       },
       {
         title: "File et playlists",
         description:
-          "Empilez les épisodes à écouter pour une lecture en continu. Ajoutez des lots à des playlists et activez par émission « ajouter automatiquement les nouveaux épisodes à la file » pour automatiser votre routine.",
-        tags: ["Lecture continue", "File automatique"],
+          "Empilez les épisodes à écouter pour une lecture en continu et ajoutez des lots à des playlists. Réordonnez la file ou les playlists par glisser-déposer et utilisez des playlists intelligentes basées sur des conditions pour mettre en file les épisodes correspondants. Activez par émission « ajouter automatiquement les nouveaux épisodes à la file » pour automatiser votre routine.",
+        tags: ["Lecture continue", "Playlists intelligentes", "Glisser-déposer"],
       },
       {
         title: "Hors ligne et automatisation",
         description:
-          "Enregistrez des épisodes hors ligne et synchronisez la progression, avec stockage compatible S3, transcription et recherche plein texte. La maintenance planifiée gère l'actualisation des flux, les téléchargements auto et le nettoyage.",
-        tags: ["Service Worker", "S3", "Recherche plein texte"],
+          "Enregistrez des épisodes hors ligne sur votre appareil et synchronisez la progression. Envoyez des fichiers audio locaux ou importez des dossiers, modifiez les métadonnées des podcasts et des épisodes ainsi que les chapitres, et profitez du stockage compatible S3, de la transcription et de la recherche plein texte, de la maintenance planifiée et des sauvegardes SQLite quotidiennes.",
+        tags: ["Service Worker", "Audio local", "S3", "Recherche plein texte"],
       },
       {
         title: "Statistiques et bilan annuel",
@@ -83,9 +83,9 @@ const fr: Dictionary = {
         tags: ["Carte de chaleur", "Bilan annuel"],
       },
       {
-        title: "Multi-appareils et 11 langues",
+        title: "Multi-appareils et 20 langues",
         description:
-          "SSO OIDC (PKCE S256), MFA TOTP, gestion des clés API, synchro gPodder API v2, serveur MCP intégré et spécification OpenAPI pour les clients externes, IA et mobiles. Passez entre 11 langues et thèmes clair/sombre.",
+          "SSO OIDC (PKCE S256), MFA TOTP, gestion des clés API, synchro gPodder API v2, serveur MCP intégré et spécification OpenAPI pour les clients externes, IA et mobiles. Passez entre 20 langues d'interface et thèmes clair/sombre.",
         tags: ["OIDC / MFA", "gPodder", "MCP"],
       },
     ],
@@ -97,7 +97,7 @@ const fr: Dictionary = {
       "Activer ou couper le son",
       "Ajuster la vitesse de lecture",
     ],
-    languagesTitle: "Disponible en 11 langues",
+    languagesTitle: "Disponible en 20 langues",
     languagesDescription: "La langue d'affichage se change à tout moment dans les paramètres.",
   },
   architecture: {

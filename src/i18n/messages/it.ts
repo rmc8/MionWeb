@@ -4,7 +4,7 @@ const it: Dictionary = {
   meta: {
     title: "Mion — Server podcast self-hosted",
     description:
-      "Un server podcast self-hosted semplice e ricco di funzioni, realizzato con Rust (Laravel for Rust), SvelteKit e Docker. Supporta 11 lingue, riproduzione offline, statistiche di ascolto, trascrizione e ricerca full-text, storage S3, OIDC/MFA, sync gPodder e server MCP integrato.",
+      "Un server podcast self-hosted semplice e ricco di funzioni, realizzato con Rust (Laravel for Rust), SvelteKit e Docker. Supporta 20 lingue, riproduzione offline, playlist intelligenti, Podcasting 2.0, importazione di audio locale, statistiche di ascolto, trascrizione e ricerca full-text, storage compatibile S3, OIDC/MFA, sync gPodder e server MCP integrato.",
   },
   nav: {
     features: "Funzionalità",
@@ -55,26 +55,26 @@ const it: Dictionary = {
       {
         title: "Scopri e iscriviti",
         description:
-          "Iscriviti direttamente tramite URL RSS o scopri programmi da directory e classifiche per paese e lingua. Organizza con categorie, tag, preferiti e ricerche salvate, e importa/esporta OPML.",
-        tags: ["RSS", "Classifiche", "OPML", "Ricerche salvate"],
+          "Iscriviti direttamente tramite URL RSS o scopri programmi da directory e classifiche per paese e lingua. Organizza con categorie, tag, preferiti e ricerche salvate, importa/esporta OPML e segui i conduttori Podcasting 2.0 tra i programmi.",
+        tags: ["RSS", "Classifiche", "OPML", "Conduttori seguiti"],
       },
       {
         title: "Ascolto confortevole",
         description:
-          "Riproduzione a velocità variabile, salto di intro/outro e pubblicità, riavvolgimento automatico alla ripresa, capitoli, timer di spegnimento (anche stop dopo questo episodio), voice boost, scorrimento fluido per titoli lunghi e scorciatoie da tastiera.",
+          "Riproduzione a velocità variabile, salto di intro/outro e pubblicità, riavvolgimento automatico alla ripresa, capitoli, soundbite con seek, timer di spegnimento (anche stop dopo questo episodio), voice boost, scorrimento fluido per titoli lunghi e scorciatoie da tastiera.",
         tags: ["Velocità", "Salto", "Capitoli"],
       },
       {
         title: "Coda e playlist",
         description:
-          "Accoda episodi da ascoltare per la riproduzione continua. Aggiungi gruppi alle playlist e attiva per programma «aggiungi automaticamente i nuovi episodi alla coda» per automatizzare il flusso quotidiano.",
-        tags: ["Riproduzione continua", "Coda automatica"],
+          "Accoda episodi per la riproduzione continua e aggiungi gruppi alle playlist. Riordina coda e playlist con drag and drop e usa le playlist intelligenti basate su condizioni per accodare gli episodi corrispondenti. Attiva per programma «aggiungi automaticamente i nuovi episodi alla coda» per automatizzare il flusso quotidiano.",
+        tags: ["Riproduzione continua", "Playlist intelligenti", "Drag & drop"],
       },
       {
         title: "Offline e automazione",
         description:
-          "Salva gli episodi offline e sincronizza i progressi, con storage compatibile S3, trascrizione e ricerca full-text. La manutenzione periodica gestisce aggiornamento dei feed, download automatici e pulizia dello spazio.",
-        tags: ["Service Worker", "S3", "Full-text"],
+          "Salva gli episodi offline sul tuo dispositivo e sincronizza i progressi di riproduzione. Carica file audio locali o cartelle, modifica metadati e capitoli di podcast ed episodi, usa storage compatibile S3, trascrizione e ricerca full-text, e conta su manutenzione pianificata e backup SQLite giornalieri.",
+        tags: ["Service Worker", "Audio locale", "S3", "Ricerca full-text"],
       },
       {
         title: "Statistiche e riepilogo annuale",
@@ -83,9 +83,9 @@ const it: Dictionary = {
         tags: ["Mappa di calore", "Riepilogo annuale"],
       },
       {
-        title: "Multi-dispositivo e 11 lingue",
+        title: "Multi-dispositivo e 20 lingue",
         description:
-          "SSO OIDC (PKCE S256), MFA TOTP, chiavi API, sync gPodder API v2, server MCP integrato e specifica OpenAPI per client esterni, IA e mobile. Scegli tra 11 lingue dell'interfaccia e temi chiaro/scuro.",
+          "Collega client esterni, IA e mobile con SSO OIDC (PKCE S256), MFA TOTP, chiavi API monouso, sync gPodder API v2, server MCP integrato e specifica OpenAPI. Scegli tra 20 lingue dell'interfaccia e temi chiaro/scuro.",
         tags: ["OIDC / MFA", "gPodder", "MCP"],
       },
     ],
@@ -97,7 +97,7 @@ const it: Dictionary = {
       "Attiva o disattiva silenzio",
       "Regola velocità di riproduzione",
     ],
-    languagesTitle: "Disponibile in 11 lingue",
+    languagesTitle: "Disponibile in 20 lingue",
     languagesDescription:
       "Puoi cambiare la lingua dell'interfaccia in qualsiasi momento dalle impostazioni.",
   },

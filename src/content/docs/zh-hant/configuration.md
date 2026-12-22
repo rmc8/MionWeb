@@ -1,0 +1,36 @@
+---
+title: 設定
+description: 設定環境變數、OIDC/MFA 驗證、S3 相容儲存、轉寫與語意搜尋。
+section: Guide
+order: 3
+---
+
+Mion 的大多數行為透過環境變數與應用程式內的伺服器設定控制。
+
+## 核心環境變數
+
+- `APP_KEY`：`base64:...` 格式的 32 位元組隨機金鑰（生產環境必填）。
+- `TZ`：時區識別碼（例如 `UTC` 或 `Asia/Tokyo`）。
+- `SERVER_HOST`：綁定位址（Docker 映像檔預設為 `0.0.0.0`）。
+- `SERVER_PORT`：監聽連接埠（Docker 映像檔預設為 `8000`）。
+- `APP_URL`：執行個體的公開基礎 URL（例如 `https://mion.example.com`）。
+- `DATABASE_URL`：SQLite 連線字串（Docker 內預設指向 `/app/data/db/mion.sqlite`）。
+- `POLL_INTERVAL_SECONDS`：內建維護排程器的間隔（最小 `60`）。
+
+## 安全與 URL 取得
+
+- `ALLOW_PRIVATE_URLS`：僅在需要存取迴路／私有服務（例如本機 Ollama 或 Qdrant）時設為 `true`。否則對外的 HTTP 用戶端會封鎖私有與保留 IP 範圍，以防範 SSRF。
+
+## 驗證（OIDC 與 MFA）
+
+- OIDC SSO（Authorization Code + PKCE S256）
+- TOTP 雙因素驗證（具重播防護）
+- 一次性 API 金鑰（範圍限於使用者帳號，供 MCP／外部工具使用）
+
+## 儲存與媒體
+
+Mion 預設將下載的音訊儲存在本機，並支援 S3 相容物件儲存（透過 `object_store`）以卸載媒體檔案。可在設定中配置儲存清理原則以限制磁碟用量。
+
+## 轉寫與語意搜尋
+
+選用的單集轉寫功能可啟用逐字稿全文搜尋。可在設定中將搜尋模式切換為**混合**、**語意**或**關鍵字**，並視需要觸發嵌入索引重建。

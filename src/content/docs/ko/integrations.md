@@ -1,0 +1,36 @@
+---
+title: 연동
+description: Mion을 gPodder 클라이언트, MCP AI 에이전트, Mopidy, OpenAPI 도구, 웹훅과 연결합니다.
+section: Guide
+order: 4
+---
+
+Mion은 여러 표준 인터페이스를 제공하므로 웹 UI 바깥에서도 청취, 자동화, 라이브러리 조회가 가능합니다.
+
+## gPodder API v2
+
+gPodder 호환 팟캐스트 클라이언트와 구독, 재생 위치, 기기를 동기화합니다. Basic 인증 엔드포인트는 알 수 없는 계정에 대해 타이밍 균등화가 적용된 속도 제한이 걸립니다.
+
+## 내장 MCP 서버
+
+Mion에는 내장 Model Context Protocol(MCP) 서버 엔드포인트가 포함되어 있습니다. 개인 API 키를 사용하면 AI 클라이언트가 다음을 수행할 수 있습니다.
+
+- 팟캐스트, 에피소드, 재생목록, 재생 대기열 조회
+- 전사본 검색 및 시맨틱 검색 실행
+- 청취 통계 확인 및 대기열/즐겨찾기 관리
+
+## Mopidy 플러그인(`mopidy-mion/`)
+
+Mopidy에서 Mion의 팟캐스트, 대기열, 재생목록, 라이브러리 검색을 직접 둘러볼 수 있습니다. 각 트랙은 `GET /api/v1/episodes/{id}/stream-url`을 통해 최신 재생 스트림 URL을 조회합니다.
+
+## Audiobookshelf 호환 API
+
+Audiobookshelf 호환 클라이언트를 `https://<host>/abs`로 지정하세요. 로그인, 라이브러리, 항목, 검색, 커버, Range를 지원하는 다운로드/재생, 진행률, 북마크, 컬렉션을 사용할 수 있습니다. 업로드, 시리즈 관리, MFA 로그인은 아직 지원되지 않습니다.
+
+## OpenAPI 명세
+
+OpenAPI 명세가 백엔드에 포함되어(`backend/openapi.json`) 있어 `/api/v1/...` 대상 커스텀 스크립트, 클라이언트, 대시보드를 만들 수 있습니다.
+
+## 웹훅
+
+Settings에서 아웃바운드 웹훅을 설정하면 새 에피소드나 작업 완료 같은 이벤트 알림을 받을 수 있으며, 테스트 버튼도 내장되어 있습니다.

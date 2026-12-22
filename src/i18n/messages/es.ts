@@ -4,7 +4,7 @@ const es: Dictionary = {
   meta: {
     title: "Mion — Servidor de pódcast autoalojado",
     description:
-      "Un servidor de pódcast autoalojado, sencillo y completo, creado con Rust (Laravel for Rust), SvelteKit y Docker. Compatible con 11 idiomas, reproducción sin conexión, estadísticas de escucha, transcripción y búsqueda de texto completo, almacenamiento S3, OIDC/MFA, sincronización gPodder y servidor MCP integrado.",
+      "Un servidor de pódcast autoalojado, sencillo y completo, creado con Rust (Laravel for Rust), SvelteKit y Docker. Compatible con 20 idiomas, reproducción sin conexión, listas de reproducción inteligentes, Podcasting 2.0, importación de audio local, estadísticas de escucha, transcripción y búsqueda de texto completo, almacenamiento compatible con S3, OIDC/MFA, sincronización gPodder y servidor MCP integrado.",
   },
   nav: {
     features: "Funciones",
@@ -55,26 +55,26 @@ const es: Dictionary = {
       {
         title: "Descubrir y suscribirse",
         description:
-          "Suscríbete directamente mediante URL RSS o descubre programas en directorios y rankings por país e idioma. Organiza con categorías, etiquetas, favoritos y búsquedas guardadas, e importa/exporta OPML.",
-        tags: ["RSS", "Rankings", "OPML", "Búsquedas guardadas"],
+          "Suscríbete directamente mediante URL RSS o descubre programas en directorios y rankings por país e idioma. Organiza con categorías, etiquetas, favoritos y búsquedas guardadas, importa/exporta OPML y sigue a los presentadores de Podcasting 2.0 en todos los programas.",
+        tags: ["RSS", "Rankings", "OPML", "Seguimiento de presentadores"],
       },
       {
         title: "Reproducción cómoda",
         description:
-          "Velocidad variable, saltar intro/final y anuncios, rebobinar automáticamente al reanudar, capítulos, temporizador para dormir (también detener tras este episodio), mejora de voz, desplazamiento suave para títulos largos y atajos de teclado.",
+          "Velocidad variable, saltar intro/final y anuncios, rebobinar automáticamente al reanudar, capítulos, soundbites navegables, temporizador para dormir (también detener tras este episodio), mejora de voz, desplazamiento suave para títulos largos y atajos de teclado.",
         tags: ["Velocidad", "Saltar", "Capítulos"],
       },
       {
         title: "Cola y listas de reproducción",
         description:
-          "Acumula episodios para reproducirlos seguidamente. Añade lotes a listas de reproducción y activa por programa «añadir automáticamente nuevos episodios a la cola» para automatizar tu rutina diaria.",
-        tags: ["Reproducción continua", "Cola automática"],
+          "Acumula episodios para reproducirlos seguidamente y añade lotes a listas de reproducción. Reordena la cola o las listas de reproducción arrastrando y soltando, y usa listas de reproducción inteligentes basadas en condiciones para encolar los episodios que coincidan. Activa por programa la cola automática para que los nuevos episodios vayan directamente a tu cola.",
+        tags: ["Reproducción continua", "Listas inteligentes", "Arrastrar y soltar"],
       },
       {
         title: "Sin conexión y automatización",
         description:
-          "Guarda episodios sin conexión en tu dispositivo y sincroniza el progreso, con almacenamiento compatible con S3, transcripción y búsqueda de texto completo. El mantenimiento periódico actualiza feeds, descarga nuevos episodios y limpia espacio.",
-        tags: ["Service Worker", "S3", "Búsqueda completa"],
+          "Guarda episodios sin conexión en tu dispositivo y sincroniza el progreso. Sube archivos o carpetas de audio local, edita los metadatos y capítulos de pódcast y episodios, usa almacenamiento compatible con S3, transcripción y búsqueda de texto completo, y apóyate en el mantenimiento programado y las copias de seguridad diarias de SQLite.",
+        tags: ["Service Worker", "Audio local", "S3", "Búsqueda completa"],
       },
       {
         title: "Estadísticas y repaso del año",
@@ -83,9 +83,9 @@ const es: Dictionary = {
         tags: ["Mapa de calor", "Resumen anual"],
       },
       {
-        title: "Multidispositivo y 11 idiomas",
+        title: "Multidispositivo y 20 idiomas",
         description:
-          "OIDC (PKCE S256) SSO, MFA TOTP, gestión de claves API, sincronización gPodder API v2, servidor MCP integrado y especificación OpenAPI para clientes externos, de IA y móviles. Cambia entre 11 idiomas y temas claro/oscuro.",
+          "Conecta clientes externos, de IA y móviles con OIDC (PKCE S256) SSO, MFA TOTP, claves API de un solo uso, sincronización gPodder API v2, servidor MCP integrado y especificación OpenAPI. Cambia entre 20 idiomas de interfaz y temas claro/oscuro.",
         tags: ["OIDC / MFA", "gPodder", "MCP"],
       },
     ],
@@ -97,7 +97,7 @@ const es: Dictionary = {
       "Activar o desactivar silencio",
       "Ajustar velocidad de reproducción",
     ],
-    languagesTitle: "Disponible en 11 idiomas",
+    languagesTitle: "Disponible en 20 idiomas",
     languagesDescription:
       "Puedes cambiar el idioma de la interfaz en cualquier momento desde Ajustes.",
   },

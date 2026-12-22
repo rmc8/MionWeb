@@ -1,0 +1,36 @@
+---
+title: Configuration
+description: Configurez les variables d’environnement, l’authentification OIDC/MFA, le stockage compatible S3, la transcription et la recherche sémantique.
+section: Guide
+order: 3
+---
+
+La plupart des comportements de Mion se contrôlent via des variables d’environnement et les paramètres serveur de l’application.
+
+## Variables d’environnement principales
+
+- `APP_KEY`: Clé aléatoire de 32 octets au format `base64:...` (obligatoire en production).
+- `TZ`: Identifiant de fuseau horaire (par exemple `UTC` ou `Asia/Tokyo`).
+- `SERVER_HOST`: Adresse d’écoute (par défaut `0.0.0.0` dans les images Docker).
+- `SERVER_PORT`: Port d’écoute (par défaut `8000` dans les images Docker).
+- `APP_URL`: URL de base publique de l’instance (par exemple `https://mion.example.com`).
+- `DATABASE_URL`: Chaîne de connexion SQLite (par défaut dans Docker : `/app/data/db/mion.sqlite`).
+- `POLL_INTERVAL_SECONDS`: Intervalle du planificateur de maintenance intégré (minimum `60`).
+
+## Sécurité et récupération d’URL
+
+- `ALLOW_PRIVATE_URLS`: À définir sur `true` uniquement si vous devez joindre des services en loopback/réseau privé (comme un Ollama ou un Qdrant local). Sinon, les clients HTTP sortants bloquent les plages d’IP privées et réservées pour prévenir les attaques SSRF.
+
+## Authentification (OIDC et MFA)
+
+- SSO OIDC (Authorization Code + PKCE S256)
+- Authentification à deux facteurs TOTP (avec protection contre les rejeux)
+- Clés API à usage unique (limitées aux comptes utilisateurs, utilisées par MCP et les outils externes)
+
+## Stockage et médias
+
+Mion stocke par défaut les fichiers audio téléchargés en local et prend en charge le stockage objet compatible S3 (via `object_store`) pour décharger les fichiers multimédias. Configurez les politiques de nettoyage du stockage dans les paramètres pour limiter l’espace disque utilisé.
+
+## Transcription et recherche sémantique
+
+La transcription optionnelle des épisodes permet la recherche plein texte dans les transcriptions. Vous pouvez basculer le mode de recherche entre **Hybride**, **Sémantique** et **Mot-clé** dans les paramètres, et déclencher la reconstruction de l’index d’embeddings si nécessaire.

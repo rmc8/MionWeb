@@ -17,7 +17,7 @@ Dockerでそのまま運用し続けられるよう、定期処理は`mion-serve
 
 ## バックアップ
 
-SQLiteのオンラインバックアップAPI（またはコンテナ停止中）を使ってDBファイルを退避し、あわせてメディアディレクトリと`server_settings.json`をバックアップしてください。
+`VACUUM INTO`による一貫したSQLiteスナップショットを1日1回作成し、最新7世代を`<DBディレクトリ>/backups/mion-YYYYMMDD.sqlite`へ保存します。管理APIの`GET /api/v1/system/backup`から取得するか、コンテナ停止中にDBファイルをコピーすることもできます。メディアディレクトリと`server_settings.json`は別途バックアップしてください。
 
 ## リバースプロキシとHostヘッダ
 

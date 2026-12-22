@@ -4,7 +4,7 @@ const en: Dictionary = {
   meta: {
     title: "Mion — Self-Hosted Podcast Server",
     description:
-      "A self-hosted podcast server built with Rust (Laravel for Rust), SvelteKit, and Docker. Supports 11 languages, offline playback, listening stats, transcription & full-text search, S3-compatible storage, OIDC/MFA, gPodder sync, and a built-in MCP server.",
+      "A self-hosted podcast server built with Rust (Laravel for Rust), SvelteKit, and Docker. Supports 20 languages, offline playback, smart playlists, Podcasting 2.0, local audio import, listening stats, transcription & full-text search, S3-compatible storage, OIDC/MFA, gPodder sync, and a built-in MCP server.",
   },
   nav: {
     features: "Features",
@@ -54,26 +54,26 @@ const en: Dictionary = {
       {
         title: "Discover & subscribe",
         description:
-          "Subscribe directly via RSS URL, or find shows through country- and language-filtered directories and rankings. Organize with categories, tags, favorites, and saved searches, and import/export OPML.",
-        tags: ["RSS", "Rankings", "OPML", "Saved searches"],
+          "Subscribe directly via RSS URL, or find shows through country- and language-filtered directories and rankings. Organize with categories, tags, favorites, and saved searches, import/export OPML, and follow Podcasting 2.0 hosts across shows.",
+        tags: ["RSS", "Rankings", "OPML", "Host following"],
       },
       {
         title: "Playback controls",
         description:
-          "Variable-speed playback, intro/outro and ad skipping, auto rewind on resume, chapters, sleep timer (including stop after this episode), voice boost, marquee scrolling for long titles, and keyboard shortcuts.",
+          "Variable-speed playback, intro/outro and ad skipping, auto rewind on resume, chapters, seekable soundbites, sleep timer (including stop after this episode), voice boost, marquee scrolling for long titles, and keyboard shortcuts.",
         tags: ["Speed", "Skip", "Chapters"],
       },
       {
         title: "Queue & playlists",
         description:
-          "Queue episodes for continuous playback and add batches to playlists. Turn on auto-queue per show so new episodes go straight to your queue.",
-        tags: ["Continuous play", "Auto queue"],
+          "Queue episodes for continuous playback and add batches to playlists. Reorder the queue or playlists by drag and drop, and use condition-based smart playlists to queue matching episodes. Turn on auto-queue per show so new episodes go straight to your queue.",
+        tags: ["Continuous play", "Smart playlists", "Drag & drop"],
       },
       {
         title: "Offline & automation",
         description:
-          "Save episodes offline on your device and sync playback progress, with optional S3-compatible storage plus transcription and full-text search. Scheduled maintenance handles feed refreshes, auto-downloads, and storage cleanup.",
-        tags: ["Service Worker", "S3", "Full-text search"],
+          "Save episodes offline on your device and sync playback progress. Upload local audio files or folders, edit podcast and episode metadata and chapters, use S3-compatible storage, transcription, and full-text search, and rely on scheduled maintenance and daily SQLite backups.",
+        tags: ["Service Worker", "Local audio", "S3", "Full-text search"],
       },
       {
         title: "Listening stats & year in review",
@@ -82,16 +82,16 @@ const en: Dictionary = {
         tags: ["Heatmap", "Annual summary"],
       },
       {
-        title: "Multi-device & 11 languages",
+        title: "Multi-device & 20 languages",
         description:
-          "Connect external, AI, and mobile clients with OIDC (PKCE S256) SSO, TOTP MFA, one-time API keys, gPodder API v2 sync, a built-in MCP server, and an OpenAPI spec. Switch between 11 UI languages and light/dark themes.",
+          "Connect external, AI, and mobile clients with OIDC (PKCE S256) SSO, TOTP MFA, one-time API keys, gPodder API v2 sync, a built-in MCP server, and an OpenAPI spec. Switch between 20 UI languages and light/dark themes.",
         tags: ["OIDC / MFA", "gPodder", "MCP"],
       },
     ],
     shortcutsTitle: "Keyboard shortcuts",
     shortcutsDescription: "Control everything from the keyboard on desktop.",
     shortcuts: ["Play / pause", "Seek -15s / +30s", "Toggle mute", "Adjust playback speed"],
-    languagesTitle: "Available in 11 languages",
+    languagesTitle: "Available in 20 languages",
     languagesDescription: "Switch the display language at any time in Settings.",
   },
   architecture: {

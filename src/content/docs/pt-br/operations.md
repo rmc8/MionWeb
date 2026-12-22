@@ -1,0 +1,38 @@
+---
+title: Operações
+description: Agendador de manutenção, migrações de banco de dados, backups, notas de segurança e solução de problemas.
+section: Operations
+order: 5
+---
+
+O Mion foi projetado para exigir pouca manutenção quando auto-hospedado em Docker.
+
+## Agendador de manutenção integrado
+
+O `mion-server` executa manutenção periódica dentro do processo principal (`POLL_INTERVAL_SECONDS`, mínimo de `60` segundos). Ele cuida de:
+
+- Atualização de feeds RSS
+- Download automático de episódios
+- Políticas de limpeza de armazenamento
+
+Nenhum cron externo é necessário.
+
+## Banco de dados e migrações
+
+- Backend padrão: SQLite em modo WAL (`/app/data/db/mion.sqlite`).
+- Feature flag opcional: `postgres` para implantações PostgreSQL.
+- Os entrypoints do Docker executam automaticamente as migrações pendentes antes de iniciar o servidor.
+
+## Backups
+
+O Mion grava um snapshot consistente do SQLite por dia com `VACUUM INTO` e mantém os 7 mais recentes em `<DB directory>/backups/mion-YYYYMMDD.sqlite`. Você também pode baixar um snapshot pela API de administração (`GET /api/v1/system/backup`) ou copiar o banco de dados com o contêiner parado. Salve separadamente o diretório de mídia e o `server_settings.json`.
+
+## Proxy reverso e cabeçalho Host
+
+Ao usar proxy interno para o Mion (por exemplo, a partir de outro contêiner), garanta que o cabeçalho `Host` corresponda ao domínio configurado, se exigido pela sua implantação, e encaminhe corretamente as requisições `/api/v1/...`.
+
+## Solução de problemas
+
+- **Aviso de `APP_KEY` ausente**: Defina `APP_KEY` como uma chave aleatória de 32 bytes codificada em base64 antes de expor o servidor.
+- **Erros de permissão em bind mount**: Garanta que os diretórios montados do host sejam graváveis por UID/GID `1000:1000`.
+- **Qdrant/Ollama interno inacessível**: Defina `ALLOW_PRIVATE_URLS=true` ao apontar para endpoints de loopback ou da LAN.

@@ -23,6 +23,10 @@ Model Context Protocol（MCP）サーバーエンドポイントを内蔵して�
 
 MopidyからMionの番組・キュー・プレイリスト・ライブラリ検索を参照できます。再生時は`GET /api/v1/episodes/{id}/stream-url`で最新のストリームURLを取得します。
 
+## Audiobookshelf互換API
+
+Audiobookshelf互換クライアントのサーバーURLには`https://<host>/abs`を指定します。ログイン、ライブラリ、アイテム、検索、カバー、Range対応のダウンロード・再生、進捗、ブックマーク、コレクションを利用できます。アップロード、シリーズ管理、MFAログインは未対応です。
+
 ## OpenAPI仕様
 
 バックエンドに`backend/openapi.json`を同梱しており、`/api/v1/...`を呼ぶカスタムスクリプトやダッシュボード開発に利用できます。

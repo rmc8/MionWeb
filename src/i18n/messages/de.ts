@@ -4,7 +4,7 @@ const de: Dictionary = {
   meta: {
     title: "Mion — Selbstgehosteter Podcast-Server",
     description:
-      "Ein einfacher, funktionsreicher selbstgehosteter Podcast-Server auf Basis von Rust (Laravel for Rust), SvelteKit und Docker. Unterstützt 11 Sprachen, Offline-Wiedergabe, Hörstatistiken, Transkription & Volltextsuche, S3-kompatiblen Speicher, OIDC/MFA, gPodder-Sync und einen integrierten MCP-Server.",
+      "Ein selbstgehosteter Podcast-Server auf Basis von Rust (Laravel for Rust), SvelteKit und Docker. Unterstützt 20 Sprachen, Offline-Wiedergabe, Smart Playlists, Podcasting 2.0, lokalen Audio-Import, Hörstatistiken, Transkription & Volltextsuche, S3-kompatiblen Speicher, OIDC/MFA, gPodder-Sync und einen integrierten MCP-Server.",
   },
   nav: {
     features: "Funktionen",
@@ -55,26 +55,26 @@ const de: Dictionary = {
       {
         title: "Entdecken & abonnieren",
         description:
-          "Abonniere direkt per RSS-URL oder entdecke Sendungen über Verzeichnisse und Ranglisten nach Land und Sprache. Organisiere mit Kategorien, Tags, Favoriten und gespeicherten Suchen und importiere/exportiere OPML.",
-        tags: ["RSS", "Ranglisten", "OPML", "Gespeicherte Suchen"],
+          "Abonniere direkt per RSS-URL oder entdecke Sendungen über Verzeichnisse und Ranglisten nach Land und Sprache. Organisiere mit Kategorien, Tags, Favoriten und gespeicherten Suchen, importiere/exportiere OPML und folge Podcasting-2.0-Hosts über Shown hinweg.",
+        tags: ["RSS", "Ranglisten", "OPML", "Host-Following"],
       },
       {
         title: "Komfortables Hören",
         description:
-          "Wiedergabegeschwindigkeit, Intro-/Outro- und Werbe-Überspringen, automatisches Zurückspulen beim Fortsetzen, Kapitel, Sleep-Timer (auch Stopp nach dieser Folge), Stimmverstärkung, flüssiges Lauftext-Scrolling für lange Titel und Tastenkürzel.",
+          "Wiedergabegeschwindigkeit, Intro-/Outro- und Werbe-Überspringen, automatisches Zurückspulen beim Fortsetzen, Kapitel, anseekbare Soundbites, Sleep-Timer (auch Stopp nach dieser Folge), Stimmverstärkung, flüssiges Lauftext-Scrolling für lange Titel und Tastenkürzel.",
         tags: ["Geschwindigkeit", "Überspringen", "Kapitel"],
       },
       {
         title: "Warteschlange & Playlists",
         description:
-          "Stapel Folgen für die fortlaufende Wiedergabe. Füge Sammlungen zu Playlists hinzu und aktiviere pro Sendung „Neue Folgen automatisch zur Warteschlange hinzufügen“, um deinen täglichen Hörfluss zu automatisieren.",
-        tags: ["Fortlaufende Wiedergabe", "Auto-Warteschlange"],
+          "Stapel Folgen für die fortlaufende Wiedergabe und füge Sammlungen zu Playlists hinzu. Sortiere Warteschlange oder Playlists per Drag & Drop um und nutze bedingungsbasierte Smart Playlists, um passende Folgen in die Warteschlange zu stellen. Aktiviere die automatische Warteschlange pro Sendung, damit neue Folgen direkt in deiner Warteschlange landen.",
+        tags: ["Fortlaufende Wiedergabe", "Smart Playlists", "Drag & Drop"],
       },
       {
         title: "Offline & Automatisierung",
         description:
-          "Speichere Folgen offline auf deinem Gerät und synchronisiere den Fortschritt – mit optionalem S3-kompatiblem Speicher sowie Transkription und Volltextsuche. Die geplante Wartung übernimmt Feed-Updates, Auto-Downloads und Bereinigung.",
-        tags: ["Service Worker", "S3", "Volltextsuche"],
+          "Speichere Folgen offline auf deinem Gerät und synchronisiere den Wiedergabefortschritt. Lade lokale Audiodateien oder Ordner hoch, bearbeite Podcast- und Episoden-Metadaten sowie Kapitel, nutze S3-kompatiblen Speicher, Transkription und Volltextsuche und verlasse dich auf geplante Wartung und tägliche SQLite-Backups.",
+        tags: ["Service Worker", "Lokales Audio", "S3", "Volltextsuche"],
       },
       {
         title: "Hörstatistiken & Jahresrückblick",
@@ -83,9 +83,9 @@ const de: Dictionary = {
         tags: ["Heatmap", "Jahresübersicht"],
       },
       {
-        title: "Mehrere Geräte & 11 Sprachen",
+        title: "Mehrere Geräte & 20 Sprachen",
         description:
-          "OIDC (PKCE S256) SSO, TOTP-MFA, API-Schlüsselverwaltung, gPodder-API-v2-Sync, integrierter MCP-Server und OpenAPI-Spezifikation für externe, KI- und mobile Clients. Wechsle zwischen 11 UI-Sprachen und hellem/dunklem Design.",
+          "Verbinde externe, KI- und mobile Clients mit OIDC (PKCE S256) SSO, TOTP-MFA, einmaligen API-Schlüsseln, gPodder-API-v2-Sync, einem integrierten MCP-Server und einer OpenAPI-Spezifikation. Wechsle zwischen 20 UI-Sprachen und hellem/dunklem Design.",
         tags: ["OIDC / MFA", "gPodder", "MCP"],
       },
     ],
@@ -97,7 +97,7 @@ const de: Dictionary = {
       "Stummschaltung umschalten",
       "Wiedergabegeschwindigkeit anpassen",
     ],
-    languagesTitle: "In 11 Sprachen verfügbar",
+    languagesTitle: "In 20 Sprachen verfügbar",
     languagesDescription: "Die Anzeigesprache lässt sich jederzeit in den Einstellungen wechseln.",
   },
   architecture: {

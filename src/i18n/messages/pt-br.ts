@@ -4,7 +4,7 @@ const ptBr: Dictionary = {
   meta: {
     title: "Mion — Servidor de podcasts auto-hospedado",
     description:
-      "Um servidor de podcasts auto-hospedado simples e completo, feito com Rust (Laravel for Rust), SvelteKit e Docker. Suporta 11 idiomas, reprodução offline, estatísticas de escuta, transcrição e busca em texto completo, armazenamento S3, OIDC/MFA, sincronização gPodder e servidor MCP integrado.",
+      "Um servidor de podcasts auto-hospedado simples e completo, feito com Rust (Laravel for Rust), SvelteKit e Docker. Suporta 20 idiomas, reprodução offline, playlists inteligentes, Podcasting 2.0, importação de áudio local, estatísticas de escuta, transcrição e busca em texto completo, armazenamento compatível com S3, OIDC/MFA, sincronização gPodder e servidor MCP integrado.",
   },
   nav: {
     features: "Recursos",
@@ -54,26 +54,26 @@ const ptBr: Dictionary = {
       {
         title: "Descobrir e assinar",
         description:
-          "Assine diretamente por URL RSS ou descubra programas em diretórios e rankings por país e idioma. Organize com categorias, tags, favoritos e buscas salvas, e importe/exporte OPML.",
-        tags: ["RSS", "Rankings", "OPML", "Buscas salvas"],
+          "Assine diretamente por URL RSS ou descubra programas em diretórios e rankings por país e idioma. Organize com categorias, tags, favoritos e buscas salvas, importe/exporte OPML e siga apresentadores do Podcasting 2.0 entre programas.",
+        tags: ["RSS", "Rankings", "OPML", "Seguir apresentadores"],
       },
       {
         title: "Reprodução confortável",
         description:
-          "Velocidade variável, pular introdução/encerramento e anúncios, voltar automaticamente ao retomar, capítulos, timer de sono (incluindo parar após este episódio), reforço de voz, rolagem suave para títulos longos e atalhos de teclado.",
+          "Velocidade variável, pular introdução/encerramento e anúncios, voltar automaticamente ao retomar, capítulos, soundbites navegáveis, timer de sono (incluindo parar após este episódio), reforço de voz, rolagem suave para títulos longos e atalhos de teclado.",
         tags: ["Velocidade", "Pular", "Capítulos"],
       },
       {
         title: "Fila e playlists",
         description:
-          "Acumule episódios para reprodução contínua. Adicione lotes a playlists e ative por programa a opção «adicionar automaticamente novos episódios à fila» para automatizar sua rotina diária.",
-        tags: ["Reprodução contínua", "Fila automática"],
+          "Acumule episódios para reprodução contínua e adicione lotes a playlists. Reordene a fila ou as playlists arrastando e soltando, e use playlists inteligentes baseadas em condições para enfileirar episódios correspondentes. Ative a fila automática por programa para que novos episódios vão direto para a sua fila.",
+        tags: ["Reprodução contínua", "Playlists inteligentes", "Arrastar e soltar"],
       },
       {
         title: "Offline e automação",
         description:
-          "Salve episódios offline e sincronize o progresso, com armazenamento compatível com S3, transcrição e busca em texto completo. A manutenção periódica atualiza feeds, baixa novos episódios e limpa o armazenamento.",
-        tags: ["Service Worker", "S3", "Busca completa"],
+          "Salve episódios offline no seu dispositivo e sincronize o progresso da reprodução. Envie arquivos ou pastas de áudio local, edite metadados e capítulos de podcasts e episódios, use armazenamento compatível com S3, transcrição e busca em texto completo, e conte com manutenção programada e backups diários do SQLite.",
+        tags: ["Service Worker", "Áudio local", "S3", "Busca completa"],
       },
       {
         title: "Estatísticas e retrospectiva anual",
@@ -82,9 +82,9 @@ const ptBr: Dictionary = {
         tags: ["Mapa de calor", "Resumo anual"],
       },
       {
-        title: "Multi-dispositivo e 11 idiomas",
+        title: "Multi-dispositivo e 20 idiomas",
         description:
-          "OIDC (PKCE S256) SSO, MFA TOTP, chaves de API, sincronização gPodder API v2, servidor MCP integrado e especificação OpenAPI para clientes externos, IA e móveis. Alterne entre 11 idiomas e temas claro/escuro.",
+          "Conecte clientes externos, de IA e móveis com OIDC (PKCE S256) SSO, MFA TOTP, chaves de API de uso único, sincronização gPodder API v2, um servidor MCP integrado e uma especificação OpenAPI. Alterne entre 20 idiomas de interface e temas claro/escuro.",
         tags: ["OIDC / MFA", "gPodder", "MCP"],
       },
     ],
@@ -96,7 +96,7 @@ const ptBr: Dictionary = {
       "Alternar mudo",
       "Ajustar velocidade de reprodução",
     ],
-    languagesTitle: "Disponível em 11 idiomas",
+    languagesTitle: "Disponível em 20 idiomas",
     languagesDescription:
       "Altere o idioma da interface a qualquer momento nas configurações.",
   },

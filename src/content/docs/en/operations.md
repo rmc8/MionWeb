@@ -25,7 +25,7 @@ No external cron job is required.
 
 ## Backups
 
-Back up the SQLite database (using SQLite's online backup API or while the container is stopped) along with your media directory and `server_settings.json`.
+Mion writes one consistent SQLite snapshot per day with `VACUUM INTO` and keeps the newest 7 under `<DB directory>/backups/mion-YYYYMMDD.sqlite`. You can also download a snapshot from the admin API (`GET /api/v1/system/backup`) or copy the database while the container is stopped. Save the media directory and `server_settings.json` separately.
 
 ## Reverse proxy & Host header
 

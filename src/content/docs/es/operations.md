@@ -1,0 +1,38 @@
+---
+title: Operaciones
+description: Planificador de mantenimiento, migraciones de base de datos, copias de seguridad, notas de seguridad y solución de problemas.
+section: Operations
+order: 5
+---
+
+Mion está diseñado para requerir poco mantenimiento cuando se autoaloja en Docker.
+
+## Planificador de mantenimiento integrado
+
+`mion-server` ejecuta el mantenimiento periódico dentro del proceso principal (`POLL_INTERVAL_SECONDS`, mínimo `60` segundos). Se encarga de:
+
+- Actualizaciones de feeds RSS
+- Descargas automáticas de episodios
+- Políticas de limpieza del almacenamiento
+
+No se necesita ningún cron externo.
+
+## Base de datos y migraciones
+
+- Backend por defecto: SQLite en modo WAL (`/app/data/db/mion.sqlite`).
+- Indicador de función opcional: `postgres` para despliegues con PostgreSQL.
+- Los puntos de entrada de Docker ejecutan automáticamente las migraciones pendientes antes de iniciar el servidor.
+
+## Copias de seguridad
+
+Mion escribe una instantánea consistente de SQLite al día con `VACUUM INTO` y conserva las 7 más recientes en `<DB directory>/backups/mion-YYYYMMDD.sqlite`. También puedes descargar una instantánea desde la API de administración (`GET /api/v1/system/backup`) o copiar la base de datos con el contenedor detenido. Guarda por separado el directorio de medios y `server_settings.json`.
+
+## Proxy inverso y cabecera Host
+
+Al usar un proxy inverso para Mion internamente (por ejemplo, desde otro contenedor), asegúrate de que la cabecera `Host` coincida con tu dominio configurado si tu despliegue lo requiere, y reenvía correctamente las peticiones `/api/v1/...`.
+
+## Solución de problemas
+
+- **Aviso de `APP_KEY` ausente**: Establece `APP_KEY` con una clave aleatoria de 32 bytes codificada en base64 antes de exponer el servidor.
+- **Errores de permisos en bind mount**: Asegúrate de que los directorios montados del host sean escribibles por UID/GID `1000:1000`.
+- **Qdrant/Ollama interno inaccesible**: Establece `ALLOW_PRIVATE_URLS=true` cuando apuntes a endpoints de bucle invertido o de la red local.

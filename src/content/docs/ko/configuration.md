@@ -1,0 +1,36 @@
+---
+title: 설정
+description: 환경 변수, OIDC/MFA 인증, S3 호환 스토리지, 전사 및 시맨틱 검색을 설정합니다.
+section: Guide
+order: 3
+---
+
+Mion의 대부분 동작은 환경 변수와 앱 내 서버 설정으로 제어됩니다.
+
+## 핵심 환경 변수
+
+- `APP_KEY`: `base64:...` 형식의 무작위 32바이트 키(프로덕션에서는 필수).
+- `TZ`: 시간대 식별자(예: `UTC`, `Asia/Tokyo`).
+- `SERVER_HOST`: 바인드 주소(Docker 이미지 기본값 `0.0.0.0`).
+- `SERVER_PORT`: 수신 포트(Docker 이미지 기본값 `8000`).
+- `APP_URL`: 인스턴스의 공개 기본 URL(예: `https://mion.example.com`).
+- `DATABASE_URL`: SQLite 연결 문자열(Docker 내부 기본값은 `/app/data/db/mion.sqlite`).
+- `POLL_INTERVAL_SECONDS`: 내장 유지보수 스케줄러의 실행 간격(최소 `60`).
+
+## 보안 및 URL 가져오기
+
+- `ALLOW_PRIVATE_URLS`: 루프백/비공개 서비스(예: 로컬 Ollama, Qdrant)에 접근해야 할 때만 `true`로 설정합니다. 그렇지 않으면 아웃바운드 HTTP 클라이언트가 SSRF 방지를 위해 비공개 및 예약 IP 대역을 차단합니다.
+
+## 인증(OIDC 및 MFA)
+
+- OIDC SSO(Authorization Code + PKCE S256)
+- TOTP 2단계 인증(재전송 공격 방지 포함)
+- 일회용 API 키(사용자 계정에 범위 지정, MCP / 외부 도구에서 사용)
+
+## 스토리지 및 미디어
+
+Mion은 기본적으로 다운로드한 오디오를 로컬에 저장하며, 미디어 파일 분산을 위해 S3 호환 객체 스토리지(`object_store` 경유)를 지원합니다. Settings에서 스토리지 정리 정책을 설정해 디스크 사용량을 제한할 수 있습니다.
+
+## 전사 및 시맨틱 검색
+
+선택적 에피소드 전사를 활성화하면 전사본 전체에 대한 전문 검색이 가능합니다. Settings에서 검색 모드를 **Hybrid**, **Semantic**, **Keyword** 사이에서 전환할 수 있으며, 필요할 때 임베딩 인덱스를 재구축할 수 있습니다.

@@ -2,25 +2,17 @@
 import { getCollection, render } from "astro:content";
 import DocsLayout from "@/components/DocsLayout.astro";
 import { defaultLocale, getLocalePath } from "@/i18n";
+import { docSlug, docsForLocale, isDocIndex } from "@/lib/docs";
 
 const locale = defaultLocale;
 const allDocs = await getCollection("docs", ({ data }) => !data.draft);
-const langDocs = allDocs
-    .filter((entry) => entry.id.startsWith(`${locale}/`))
-    .sort((a, b) => a.data.order - b.data.order);
-const entries =
-    langDocs.length > 0
-        ? langDocs
-        : allDocs
-              .filter((entry) => entry.id.startsWith("en/"))
-              .sort((a, b) => a.data.order - b.data.order);
+const entries = docsForLocale(allDocs, locale);
 
-const home =
-    entries.find((e) => e.id.endsWith("/index")) ?? entries[0];
+const home = entries.find(isDocIndex) ?? entries[0];
 const { Content } = await render(home);
 
 const items = entries.map((entry) => {
-    const slug = entry.id.split("/").slice(1).join("/");
+    const slug = docSlug(entry);
     const href =
         slug === "index"
             ? `${getLocalePath(locale)}docs/`

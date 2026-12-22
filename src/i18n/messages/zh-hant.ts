@@ -4,7 +4,7 @@ const zhHant: Dictionary = {
   meta: {
     title: "Mion — 自架 Podcast 伺服器",
     description:
-      "一個簡單、功能完整的自架 Podcast 伺服器，以 Rust（Laravel for Rust）、SvelteKit 與 Docker 打造。支援 11 種語言、離線播放、收聽統計、轉寫與全文搜尋、S3 相容儲存空間、OIDC/MFA、gPodder 同步與內建 MCP 伺服器。",
+      "以 Rust（Laravel for Rust）、SvelteKit 與 Docker 打造的自架 Podcast 伺服器。支援 20 種語言、離線播放、智慧播放清單、Podcasting 2.0、本機音訊匯入、收聽統計、轉寫與全文搜尋、S3 相容儲存空間、OIDC/MFA、gPodder 同步與內建 MCP 伺服器。",
   },
   nav: {
     features: "功能",
@@ -54,26 +54,26 @@ const zhHant: Dictionary = {
       {
         title: "探索與訂閱",
         description:
-          "除了直接輸入 RSS 網址訂閱，還可以透過依國家、語言分類的目錄搜尋與排行榜發掘節目。支援分類、標籤、最愛與已儲存搜尋，以及 OPML 匯入／匯出。",
-        tags: ["RSS", "排行榜", "OPML", "已儲存搜尋"],
+          "除了直接輸入 RSS 網址訂閱，還可以透過依國家、語言分類的目錄搜尋與排行榜發掘節目。支援分類、標籤、最愛與已儲存搜尋、OPML 匯入／匯出，以及跨節目追蹤 Podcasting 2.0 演出者。",
+        tags: ["RSS", "排行榜", "OPML", "演出者追蹤"],
       },
       {
         title: "舒適的播放體驗",
         description:
-          "支援變速播放、片頭／片尾與廣告跳過、恢復時自動倒轉、章節、睡眠計時器（可本集結束後停止）、人聲增強、長標題自動捲動與鍵盤快速鍵。",
+          "支援變速播放、片頭／片尾與廣告跳過、恢復時自動倒轉、章節、可定位的 soundbites、睡眠計時器（可本集結束後停止）、人聲增強、長標題跑馬燈捲動與鍵盤快速鍵。",
         tags: ["變速", "跳過", "章節"],
       },
       {
         title: "佇列與播放清單",
         description:
-          "把想聽的單集加入佇列連續播放。可批次加入播放清單，並針對每個節目開啟「自動將新單集加入佇列」，讓每天的收聽流程自動化。",
-        tags: ["連續播放", "自動佇列"],
+          "把想聽的單集加入佇列連續播放，並可批次加入播放清單。可透過拖放重新排序佇列或播放清單，並使用條件式智慧播放清單將符合條件的單集加入佇列。針對每個節目開啟自動加入佇列，讓新單集直接進入佇列。",
+        tags: ["連續播放", "智慧播放清單", "拖放"],
       },
       {
         title: "離線與自動管理",
         description:
-          "支援離線儲存與播放進度同步，並提供 S3 相容儲存空間以及轉寫與全文搜尋。定期維護功能負責更新訂閱來源、自動下載新單集與清理儲存空間。",
-        tags: ["Service Worker", "S3", "全文搜尋"],
+          "支援在裝置上離線儲存單集並同步播放進度。可上傳本機音訊檔案或資料夾、編輯 Podcast 與單集中繼資料及章節，並使用 S3 相容儲存空間、轉寫與全文搜尋，同時依賴定期維護與每日 SQLite 備份。",
+        tags: ["Service Worker", "本機音訊", "S3", "全文搜尋"],
       },
       {
         title: "收聽統計與年度回顧",
@@ -82,16 +82,16 @@ const zhHant: Dictionary = {
         tags: ["熱力圖", "年度摘要"],
       },
       {
-        title: "多裝置與 11 種語言",
+        title: "多裝置與 20 種語言",
         description:
-          "提供 OIDC（PKCE S256）SSO、TOTP MFA、API 金鑰管理、gPodder API v2 同步、內建 MCP 伺服器與 OpenAPI 規格，方便連接外部、AI 與行動用戶端。可切換 11 種介面語言與淺色／深色主題。",
+          "提供 OIDC（PKCE S256）SSO、TOTP MFA、一次性 API 金鑰、gPodder API v2 同步、內建 MCP 伺服器與 OpenAPI 規格，方便連接外部、AI 與行動用戶端。可切換 20 種介面語言與淺色／深色主題。",
         tags: ["OIDC / MFA", "gPodder", "MCP"],
       },
     ],
     shortcutsTitle: "鍵盤快速鍵",
     shortcutsDescription: "在桌面上也能只用鍵盤完成所有操作。",
     shortcuts: ["播放 / 暫停", "倒退 15 秒 / 前進 30 秒", "切換靜音", "調整播放速度"],
-    languagesTitle: "支援 11 種語言",
+    languagesTitle: "支援 20 種語言",
     languagesDescription: "可隨時在設定中切換顯示語言。",
   },
   architecture: {

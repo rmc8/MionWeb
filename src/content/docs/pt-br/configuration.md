@@ -1,0 +1,36 @@
+---
+title: Configuração
+description: Configure variáveis de ambiente, autenticação OIDC/MFA, armazenamento compatível com S3, transcrição e busca semântica.
+section: Guide
+order: 3
+---
+
+A maior parte do comportamento do Mion é controlada por variáveis de ambiente e configurações do servidor no próprio aplicativo.
+
+## Variáveis de ambiente principais
+
+- `APP_KEY`: Chave aleatória de 32 bytes no formato `base64:...` (obrigatória em produção).
+- `TZ`: Identificador de fuso horário (por exemplo `UTC` ou `Asia/Tokyo`).
+- `SERVER_HOST`: Endereço de bind (padrão `0.0.0.0` nas imagens Docker).
+- `SERVER_PORT`: Porta de escuta (padrão `8000` nas imagens Docker).
+- `APP_URL`: URL base pública da instância (por exemplo `https://mion.example.com`).
+- `DATABASE_URL`: String de conexão SQLite (por padrão, dentro do Docker, aponta para `/app/data/db/mion.sqlite`).
+- `POLL_INTERVAL_SECONDS`: Intervalo do agendador de manutenção integrado (mínimo `60`).
+
+## Segurança e busca de URLs
+
+- `ALLOW_PRIVATE_URLS`: Defina como `true` apenas se precisar acessar serviços de loopback/privados (como Ollama ou Qdrant locais). Caso contrário, os clientes HTTP de saída bloqueiam faixas de IP privadas e reservadas para prevenir SSRF.
+
+## Autenticação (OIDC e MFA)
+
+- OIDC SSO (Authorization Code + PKCE S256)
+- Autenticação de dois fatores TOTP (com proteção contra reenvio)
+- Chaves de API de uso único (vinculadas às contas de usuário, usadas pelo MCP / ferramentas externas)
+
+## Armazenamento e mídia
+
+Por padrão, o Mion armazena localmente o áudio baixado e oferece suporte a armazenamento de objetos compatível com S3 (via `object_store`) para desafogar os arquivos de mídia. Configure as políticas de limpeza de armazenamento nas Configurações para limitar o uso de disco.
+
+## Transcrição e busca semântica
+
+A transcrição opcional de episódios possibilita a busca em texto completo nos transcritos. Você pode alternar entre os modos de busca **Hybrid**, **Semantic** e **Keyword** nas Configurações e acionar a reconstrução do índice de embeddings quando necessário.

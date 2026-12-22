@@ -1,0 +1,36 @@
+---
+title: Configurazione
+description: Configura variabili d’ambiente, autenticazione OIDC/MFA, storage compatibile S3, trascrizione e ricerca semantica.
+section: Guide
+order: 3
+---
+
+La maggior parte del comportamento di Mion è controllata da variabili d’ambiente e impostazioni del server nell’app.
+
+## Variabili d’ambiente principali
+
+- `APP_KEY`: Chiave casuale da 32 byte nel formato `base64:...` (obbligatoria in produzione).
+- `TZ`: Identificatore del fuso orario (ad esempio `UTC` o `Asia/Tokyo`).
+- `SERVER_HOST`: Indirizzo di bind (predefinito `0.0.0.0` nelle immagini Docker).
+- `SERVER_PORT`: Porta di ascolto (predefinita `8000` nelle immagini Docker).
+- `APP_URL`: URL base pubblico dell’istanza (ad esempio `https://mion.example.com`).
+- `DATABASE_URL`: Stringa di connessione SQLite (in Docker per impostazione predefinita punta a `/app/data/db/mion.sqlite`).
+- `POLL_INTERVAL_SECONDS`: Intervallo dello scheduler di manutenzione integrato (minimo `60`).
+
+## Sicurezza e recupero degli URL
+
+- `ALLOW_PRIVATE_URLS`: Imposta `true` solo se devi raggiungere servizi loopback/privati (come Ollama o Qdrant locali). Altrimenti i client HTTP in uscita bloccano gli intervalli IP privati e riservati per prevenire SSRF.
+
+## Autenticazione (OIDC e MFA)
+
+- SSO OIDC (Authorization Code + PKCE S256)
+- Autenticazione a due fattori TOTP (con protezione da replay)
+- Chiavi API monouso (limitate agli account utente, usate da MCP / strumenti esterni)
+
+## Storage e media
+
+Mion memorizza localmente per impostazione predefinita l’audio scaricato e supporta storage di oggetti compatibile S3 (tramite `object_store`) per spostare i file multimediali. Configura le politiche di pulizia dello storage nelle impostazioni per limitare l’uso del disco.
+
+## Trascrizione e ricerca semantica
+
+La trascrizione facoltativa degli episodi abilita la ricerca full-text nelle trascrizioni. Nelle impostazioni puoi passare tra le modalità di ricerca **Ibrida**, **Semantica** e **Per parole chiave** e avviare quando necessario la ricostruzione dell’indice degli embedding.

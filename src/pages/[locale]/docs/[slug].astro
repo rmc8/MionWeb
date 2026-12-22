@@ -1,7 +1,13 @@
 ---
 import { getCollection, render } from "astro:content";
 import DocsLayout from "@/components/DocsLayout.astro";
-import { defaultLocale, getLocalePath, localeConfigs, type Locale } from "@/i18n";
+import {
+    defaultLocale,
+    getLocalePath,
+    localeConfigs,
+    type Locale,
+} from "@/i18n";
+import { docSlug, docsForLocale, type DocEntry, isDocIndex } from "@/lib/docs";
 
 export async function getStaticPaths() {
     const allDocs = await getCollection("docs", ({ data }) => !data.draft);
@@ -9,22 +15,14 @@ export async function getStaticPaths() {
     for (const config of localeConfigs) {
         if (config.code === defaultLocale) continue;
         const locale = config.code;
-        const langDocs = allDocs
-            .filter((entry) => entry.id.startsWith(`${locale}/`))
-            .sort((a, b) => a.data.order - b.data.order);
-        const entries =
-            langDocs.length > 0
-                ? langDocs
-                : allDocs
-                      .filter((entry) => entry.id.startsWith("en/"))
-                      .sort((a, b) => a.data.order - b.data.order);
+        const entries = docsForLocale(allDocs, locale);
 
         for (const entry of entries) {
-            if (entry.id.endsWith("/index")) continue;
+            if (isDocIndex(entry)) continue;
             paths.push({
                 params: {
                     locale,
-                    slug: entry.id.split("/").slice(1).join("/"),
+                    slug: docSlug(entry),
                 },
                 props: { entry, entries, locale },
             });
@@ -34,15 +32,15 @@ export async function getStaticPaths() {
 }
 
 const { entry, entries, locale } = Astro.props as {
-    entry: Awaited<ReturnType<typeof getCollection<"docs">>>[number];
-    entries: Awaited<ReturnType<typeof getCollection<"docs">>>;
+    entry: DocEntry;
+    entries: DocEntry[];
     locale: Locale;
 };
 const { Content } = await render(entry);
-const currentSlug = entry.id.split("/").slice(1).join("/");
+const currentSlug = docSlug(entry);
 
 const items = entries.map((item) => {
-    const slug = item.id.split("/").slice(1).join("/");
+    const slug = docSlug(item);
     const href =
         slug === "index"
             ? `${getLocalePath(locale)}docs/`

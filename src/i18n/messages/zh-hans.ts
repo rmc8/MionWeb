@@ -4,7 +4,7 @@ const zhHans: Dictionary = {
   meta: {
     title: "Mion — 自托管播客服务器",
     description:
-      "一个简单、功能完整的自托管播客服务器，基于 Rust（Laravel for Rust）、SvelteKit 和 Docker 构建。支持 11 种语言、离线播放、收听统计、转写与全文搜索、S3 兼容存储、OIDC/MFA、gPodder 同步与内置 MCP 服务器。",
+      "一个自托管播客服务器，基于 Rust（Laravel for Rust）、SvelteKit 和 Docker 构建。支持 20 种语言、离线播放、智能播放列表、Podcasting 2.0、本地音频导入、收听统计、转写与全文搜索、S3 兼容存储、OIDC/MFA、gPodder 同步与内置 MCP 服务器。",
   },
   nav: {
     features: "功能",
@@ -54,26 +54,26 @@ const zhHans: Dictionary = {
       {
         title: "发现与订阅",
         description:
-          "除了直接输入 RSS 地址订阅，还可以通过按国家、语言分类的目录搜索和排行榜发现节目。支持分类、标签、收藏与已保存搜索，以及 OPML 导入/导出。",
-        tags: ["RSS", "排行榜", "OPML", "已保存搜索"],
+          "除了直接输入 RSS 地址订阅，还可以通过按国家、语言筛选的目录和排行榜发现节目。支持分类、标签、收藏与已保存搜索，支持 OPML 导入/导出，并可跨节目关注 Podcasting 2.0 主持人。",
+        tags: ["RSS", "排行榜", "OPML", "主持人关注"],
       },
       {
         title: "舒适的播放体验",
         description:
-          "支持倍速播放、片头/片尾与广告跳过、恢复时自动回退、章节、睡眠定时器（可本集结束后停止）、人声增强、长标题自动滚动和键盘快捷键。",
+          "支持倍速播放、片头/片尾与广告跳过、恢复时自动回退、章节、可定位的精彩片段（soundbites）、睡眠定时器（包括本集结束后停止）、人声增强、长标题跑马灯滚动和键盘快捷键。",
         tags: ["倍速", "跳过", "章节"],
       },
       {
         title: "队列与播放列表",
         description:
-          "把想听的单集加入队列连续播放。可批量添加到播放列表，并可针对每个节目开启“自动将新单集加入队列”，让每天的收听流程自动化。",
-        tags: ["连续播放", "自动队列"],
+          "把单集加入队列连续播放，并可批量添加到播放列表。支持拖放排序队列与播放列表，并可用基于条件的智能播放列表批量将匹配的单集加入队列。可按节目开启自动加入队列，让新单集直接进入队列。",
+        tags: ["连续播放", "智能播放列表", "拖放排序"],
       },
       {
         title: "离线与自动管理",
         description:
-          "支持离线保存与播放进度同步，并提供 S3 兼容存储以及转写与全文搜索。定期维护功能负责刷新订阅源、自动下载新单集和清理存储空间。",
-        tags: ["Service Worker", "S3", "全文搜索"],
+          "支持在设备上离线保存单集并同步播放进度。可上传本地音频文件或文件夹，编辑播客与单集的元数据和章节，使用 S3 兼容存储、转写与全文搜索，并依赖定期维护与每日 SQLite 备份。",
+        tags: ["Service Worker", "本地音频", "S3", "全文搜索"],
       },
       {
         title: "收听统计与年度回顾",
@@ -82,16 +82,16 @@ const zhHans: Dictionary = {
         tags: ["热力图", "年度摘要"],
       },
       {
-        title: "多设备与 11 种语言",
+        title: "多设备与 20 种语言",
         description:
-          "提供 OIDC（PKCE S256）SSO、TOTP MFA、API 密钥管理、gPodder API v2 同步、内置 MCP 服务器和 OpenAPI 规范，方便连接外部、AI 与移动客户端。支持 11 种界面语言和浅色/深色主题。",
+          "提供 OIDC（PKCE S256）SSO、TOTP MFA、一次性 API 密钥、gPodder API v2 同步、内置 MCP 服务器和 OpenAPI 规范，方便连接外部、AI 与移动客户端。支持 20 种界面语言与浅色/深色主题切换。",
         tags: ["OIDC / MFA", "gPodder", "MCP"],
       },
     ],
     shortcutsTitle: "键盘快捷键",
     shortcutsDescription: "在桌面上也能只用键盘完成所有操作。",
     shortcuts: ["播放 / 暂停", "后退 15 秒 / 前进 30 秒", "切换静音", "调整播放速度"],
-    languagesTitle: "支持 11 种语言",
+    languagesTitle: "支持 20 种语言",
     languagesDescription: "可随时在设置中切换显示语言。",
   },
   architecture: {

@@ -2,35 +2,31 @@
 import { getCollection, render } from "astro:content";
 import DocsLayout from "@/components/DocsLayout.astro";
 import { defaultLocale, getLocalePath } from "@/i18n";
+import { docSlug, docsForLocale, type DocEntry, isDocIndex } from "@/lib/docs";
 
 export async function getStaticPaths() {
     const locale = defaultLocale;
     const allDocs = await getCollection("docs", ({ data }) => !data.draft);
-    const langDocs = allDocs
-        .filter((entry) => entry.id.startsWith(`${locale}/`))
-        .sort((a, b) => a.data.order - b.data.order);
-    const entries =
-        langDocs.length > 0
-            ? langDocs
-            : allDocs
-                  .filter((entry) => entry.id.startsWith("en/"))
-                  .sort((a, b) => a.data.order - b.data.order);
+    const entries = docsForLocale(allDocs, locale);
 
     return entries
-        .filter((entry) => !entry.id.endsWith("/index"))
+        .filter((entry) => !isDocIndex(entry))
         .map((entry) => ({
-            params: { slug: entry.id.split("/").slice(1).join("/") },
+            params: { slug: docSlug(entry) },
             props: { entry, entries },
         }));
 }
 
 const locale = defaultLocale;
-const { entry, entries } = Astro.props;
+const { entry, entries } = Astro.props as {
+    entry: DocEntry;
+    entries: DocEntry[];
+};
 const { Content } = await render(entry);
-const currentSlug = entry.id.split("/").slice(1).join("/");
+const currentSlug = docSlug(entry);
 
 const items = entries.map((item) => {
-    const slug = item.id.split("/").slice(1).join("/");
+    const slug = docSlug(item);
     const href =
         slug === "index"
             ? `${getLocalePath(locale)}docs/`

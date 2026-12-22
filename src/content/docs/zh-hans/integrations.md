@@ -1,0 +1,36 @@
+---
+title: 集成
+description: 将 Mion 与 gPodder 客户端、MCP AI 代理、Mopidy、OpenAPI 工具以及 Webhook 连接。
+section: Guide
+order: 4
+---
+
+Mion 提供了多种标准接口，让你可以在网页界面之外收听、自动化和查询媒体库。
+
+## gPodder API v2
+
+与 gPodder 兼容的播客客户端同步订阅、播放位置与设备。Basic 认证端点带有限流，并对未知账户进行时序均衡处理。
+
+## 内置 MCP 服务器
+
+Mion 内置一个 Model Context Protocol（MCP）服务器端点。使用个人 API 密钥，AI 客户端可以：
+
+- 列出播客、单集、播放列表与播放队列
+- 搜索转写文本并运行语义搜索
+- 查看收听统计并管理队列/收藏
+
+## Mopidy 插件（`mopidy-mion/`）
+
+直接在 Mopidy 中浏览 Mion 的播客、队列、播放列表并对媒体库进行搜索。每个曲目都会通过 `GET /api/v1/episodes/{id}/stream-url` 解析出一个新的播放器流 URL。
+
+## 兼容 Audiobookshelf 的 API
+
+将兼容 Audiobookshelf 的客户端指向 `https://<host>/abs`。支持登录、媒体库、条目、搜索、封面、带 Range 支持的下载/播放、进度、书签与合集。暂不支持上传、系列管理与 MFA 登录。
+
+## OpenAPI 规范
+
+后端随附一份 OpenAPI 规范（`backend/openapi.json`），可用于基于 `/api/v1/...` 构建自定义脚本、客户端或仪表板。
+
+## Webhook
+
+可在设置中配置出站 Webhook，以便在新单集或任务完成等事件发生时接收通知，并附带一个内置的测试按钮。
