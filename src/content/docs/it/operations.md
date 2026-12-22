@@ -29,7 +29,7 @@ Mion scrive uno snapshot SQLite coerente al giorno con `VACUUM INTO` e conserva 
 
 ## Reverse proxy e header Host
 
-Quando usi Mion dietro un reverse proxy interno (ad esempio da un altro container), assicurati che l’header `Host` corrisponda al dominio configurato se richiesto dalla tua distribuzione e inoltra correttamente le richieste `/api/v1/...`.
+Quando usi Mion dietro un reverse proxy interno (ad esempio da un altro container), assicurati che l’header `Host` corrisponda al dominio configurato se richiesto dalla tua distribuzione e inoltra correttamente le richieste `/api/v1/...`. Se `PROXY_AUTH_ENABLED=true`, esponi Mion solo tramite un reverse proxy affidabile che sovrascrive o rimuove l’header di identità configurato e blocca l’accesso diretto dei client.
 
 ## Risoluzione dei problemi
 

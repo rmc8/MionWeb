@@ -26,6 +26,7 @@ Das meiste Verhalten von Mion wird über Umgebungsvariablen und Servereinstellun
 - OIDC-SSO (Authorization Code + PKCE S256)
 - TOTP-Zwei-Faktor-Authentifizierung (mit Replay-Schutz)
 - Einmalige API-Schlüssel (kontogebunden, genutzt von MCP / externen Tools)
+- Optionale Authentifizierung per Reverse-Proxy-Header (`PROXY_AUTH_ENABLED=true`; Headername über `PROXY_AUTH_HEADER`, Standard `x-forwarded-user`). Nur hinter einem vertrauenswürdigen Proxy aktivieren, der clientseitige Identitätsheader entfernt.
 
 ## Speicher & Medien
 

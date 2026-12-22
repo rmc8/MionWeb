@@ -26,6 +26,7 @@ Mion의 대부분 동작은 환경 변수와 앱 내 서버 설정으로 제어�
 - OIDC SSO(Authorization Code + PKCE S256)
 - TOTP 2단계 인증(재전송 공격 방지 포함)
 - 일회용 API 키(사용자 계정에 범위 지정, MCP / 외부 도구에서 사용)
+- 선택적 리버스 프록시 헤더 인증(`PROXY_AUTH_ENABLED=true`, 헤더 이름은 `PROXY_AUTH_HEADER`, 기본값 `x-forwarded-user`). 클라이언트가 보낸 신원 헤더를 제거하는 신뢰할 수 있는 프록시 뒤에서만 활성화하세요.
 
 ## 스토리지 및 미디어
 

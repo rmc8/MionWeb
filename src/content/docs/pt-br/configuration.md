@@ -26,6 +26,7 @@ A maior parte do comportamento do Mion é controlada por variáveis de ambiente 
 - OIDC SSO (Authorization Code + PKCE S256)
 - Autenticação de dois fatores TOTP (com proteção contra reenvio)
 - Chaves de API de uso único (vinculadas às contas de usuário, usadas pelo MCP / ferramentas externas)
+- Autenticação opcional por cabeçalho de proxy reverso (`PROXY_AUTH_ENABLED=true`; nome do cabeçalho em `PROXY_AUTH_HEADER`, padrão `x-forwarded-user`). Ative apenas atrás de um proxy confiável que remova cabeçalhos de identidade enviados pelo cliente.
 
 ## Armazenamento e mídia
 

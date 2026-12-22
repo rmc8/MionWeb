@@ -26,6 +26,7 @@ order: 3
 - OIDC SSO（Authorization Code + PKCE S256）
 - TOTP二要素認証（再利用防止付き）
 - ワンタイムAPIキー（MCP・外部ツール連携用）
+- 任意のリバースプロキシヘッダー認証（`PROXY_AUTH_ENABLED=true`、ヘッダー名は`PROXY_AUTH_HEADER`で変更でき既定は`x-forwarded-user`）。クライアントのIDヘッダーを除去する信頼できるプロキシの背後でのみ有効にします。
 
 ## ストレージとメディア
 

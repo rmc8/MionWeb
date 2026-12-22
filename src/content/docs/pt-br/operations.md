@@ -29,7 +29,7 @@ O Mion grava um snapshot consistente do SQLite por dia com `VACUUM INTO` e mant�
 
 ## Proxy reverso e cabeçalho Host
 
-Ao usar proxy interno para o Mion (por exemplo, a partir de outro contêiner), garanta que o cabeçalho `Host` corresponda ao domínio configurado, se exigido pela sua implantação, e encaminhe corretamente as requisições `/api/v1/...`.
+Ao usar proxy interno para o Mion (por exemplo, a partir de outro contêiner), garanta que o cabeçalho `Host` corresponda ao domínio configurado, se exigido pela sua implantação, e encaminhe corretamente as requisições `/api/v1/...`. Se `PROXY_AUTH_ENABLED=true`, exponha o Mion apenas por meio de um proxy reverso confiável que sobrescreva ou remova o cabeçalho de identidade configurado e bloqueie o acesso direto de clientes.
 
 ## Solução de problemas
 

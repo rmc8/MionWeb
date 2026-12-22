@@ -29,7 +29,7 @@ Mion escribe una instantánea consistente de SQLite al día con `VACUUM INTO` y 
 
 ## Proxy inverso y cabecera Host
 
-Al usar un proxy inverso para Mion internamente (por ejemplo, desde otro contenedor), asegúrate de que la cabecera `Host` coincida con tu dominio configurado si tu despliegue lo requiere, y reenvía correctamente las peticiones `/api/v1/...`.
+Al usar un proxy inverso para Mion internamente (por ejemplo, desde otro contenedor), asegúrate de que la cabecera `Host` coincida con tu dominio configurado si tu despliegue lo requiere, y reenvía correctamente las peticiones `/api/v1/...`. Si `PROXY_AUTH_ENABLED=true`, expón Mion solo detrás de un proxy inverso de confianza que sobrescriba o elimine la cabecera de identidad configurada y bloquee el acceso directo de clientes.
 
 ## Solución de problemas
 

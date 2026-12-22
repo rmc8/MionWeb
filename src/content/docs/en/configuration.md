@@ -26,6 +26,7 @@ Most Mion behavior is controlled via environment variables and in-app server set
 - OIDC SSO (Authorization Code + PKCE S256)
 - TOTP two-factor authentication (with replay protection)
 - One-time API keys (scoped to user accounts, used by MCP / external tools)
+- Optional reverse-proxy header authentication (`PROXY_AUTH_ENABLED=true`; header name via `PROXY_AUTH_HEADER`, default `x-forwarded-user`). Enable only behind a trusted proxy that removes client-supplied identity headers.
 
 ## Storage & media
 

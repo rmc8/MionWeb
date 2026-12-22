@@ -29,7 +29,7 @@ Mion écrit un instantané SQLite cohérent par jour avec `VACUUM INTO` et conse
 
 ## Proxy inverse et en-tête Host
 
-Lorsque vous passez Mion derrière un proxy en interne (par exemple depuis un autre conteneur), assurez-vous que l’en-tête `Host` correspond à votre domaine configuré si votre déploiement en a besoin, et transférez proprement les requêtes `/api/v1/...`.
+Lorsque vous passez Mion derrière un proxy en interne (par exemple depuis un autre conteneur), assurez-vous que l’en-tête `Host` correspond à votre domaine configuré si votre déploiement en a besoin, et transférez proprement les requêtes `/api/v1/...`. Si `PROXY_AUTH_ENABLED=true`, n’exposez Mion qu’à travers un proxy inverse de confiance qui remplace ou supprime l’en-tête d’identité configuré et bloque l’accès direct des clients.
 
 ## Dépannage
 

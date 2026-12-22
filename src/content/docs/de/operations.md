@@ -29,7 +29,7 @@ Mion schreibt täglich einen konsistenten SQLite-Schnappschuss mit `VACUUM INTO`
 
 ## Reverse Proxy & Host-Header
 
-Wenn du Mion intern über einen Proxy betreibst (etwa aus einem anderen Container), stelle sicher, dass der `Host`-Header bei Bedarf mit deiner konfigurierten Domain übereinstimmt, und leite `/api/v1/...`-Anfragen sauber weiter.
+Wenn du Mion intern über einen Proxy betreibst (etwa aus einem anderen Container), stelle sicher, dass der `Host`-Header bei Bedarf mit deiner konfigurierten Domain übereinstimmt, und leite `/api/v1/...`-Anfragen sauber weiter. Wenn `PROXY_AUTH_ENABLED=true` gesetzt ist, stelle Mion nur über einen vertrauenswürdigen Reverse-Proxy bereit, der den konfigurierten Identitätsheader überschreibt oder entfernt und direkten Clientzugriff blockiert.
 
 ## Fehlerbehebung
 

@@ -25,7 +25,7 @@ Parcourez les podcasts, la file, les playlists et la recherche dans la biblioth�
 
 ## API compatible Audiobookshelf
 
-Pointez les clients compatibles Audiobookshelf vers `https://<host>/abs`. La connexion, les bibliothèques, les éléments, la recherche, les couvertures, le téléchargement/lecture avec prise en charge de Range, la progression, les marque-pages et les collections sont disponibles. L’envoi de fichiers, la gestion des séries et la connexion MFA ne sont pas encore prises en charge.
+Pointez les clients compatibles Audiobookshelf vers `https://<host>/abs`. La connexion (y compris les codes TOTP MFA), les bibliothèques, les éléments, la recherche, les couvertures, le téléchargement/lecture avec prise en charge de Range, la progression, les marque-pages, les collections, la liste des séries et l’envoi de fichiers sont disponibles.
 
 ## Spécification OpenAPI
 

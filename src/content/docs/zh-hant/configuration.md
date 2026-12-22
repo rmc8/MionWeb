@@ -26,6 +26,7 @@ Mion 的大多數行為透過環境變數與應用程式內的伺服器設定控
 - OIDC SSO（Authorization Code + PKCE S256）
 - TOTP 雙因素驗證（具重播防護）
 - 一次性 API 金鑰（範圍限於使用者帳號，供 MCP／外部工具使用）
+- 選用的反向代理標頭驗證（`PROXY_AUTH_ENABLED=true`；標頭名稱透過 `PROXY_AUTH_HEADER` 設定，預設 `x-forwarded-user`）。僅在會移除用戶端身分標頭的可信代理後方啟用。
 
 ## 儲存與媒體
 

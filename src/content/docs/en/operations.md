@@ -29,7 +29,7 @@ Mion writes one consistent SQLite snapshot per day with `VACUUM INTO` and keeps 
 
 ## Reverse proxy & Host header
 
-When proxying Mion internally (for example from another container), ensure the `Host` header matches your configured domain if required by your deployment, and forward `/api/v1/...` requests cleanly.
+When proxying Mion internally (for example from another container), ensure the `Host` header matches your configured domain if required by your deployment, and forward `/api/v1/...` requests cleanly. If `PROXY_AUTH_ENABLED=true`, expose Mion only through a trusted reverse proxy that overwrites or strips the configured identity header and blocks direct client access.
 
 ## Troubleshooting
 

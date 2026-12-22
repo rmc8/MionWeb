@@ -25,7 +25,7 @@ Mion 內含 Model Context Protocol（MCP）伺服器端點。使用個人 API �
 
 ## Audiobookshelf 相容 API
 
-將 Audiobookshelf 相容用戶端指向 `https://<host>/abs`。可用功能包含登入、媒體庫、項目、搜尋、封面、支援 Range 的下載／播放、進度、書籤與收藏集。上傳、系列管理與 MFA 登入尚未支援。
+將 Audiobookshelf 相容用戶端指向 `https://<host>/abs`。可使用登入（含 TOTP MFA 驗證碼）、媒體庫、項目、搜尋、封面、支援 Range 的下載／播放、進度、書籤、收藏集、系列清單與上傳。
 
 ## OpenAPI 規格
 

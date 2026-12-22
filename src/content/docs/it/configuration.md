@@ -26,6 +26,7 @@ La maggior parte del comportamento di Mion è controllata da variabili d’ambie
 - SSO OIDC (Authorization Code + PKCE S256)
 - Autenticazione a due fattori TOTP (con protezione da replay)
 - Chiavi API monouso (limitate agli account utente, usate da MCP / strumenti esterni)
+- Autenticazione opzionale via header di reverse proxy (`PROXY_AUTH_ENABLED=true`; nome dell’header con `PROXY_AUTH_HEADER`, predefinito `x-forwarded-user`). Abilitala solo dietro un proxy affidabile che rimuove gli header di identità inviati dal client.
 
 ## Storage e media
 

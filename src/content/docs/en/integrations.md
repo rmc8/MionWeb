@@ -25,7 +25,7 @@ Browse Mion podcasts, queue, playlists, and library search directly from Mopidy.
 
 ## Audiobookshelf-compatible API
 
-Point Audiobookshelf-compatible clients at `https://<host>/abs`. Login, libraries, items, search, covers, download/play with Range support, progress, bookmarks, and collections are available. Upload, series management, and MFA login are not yet supported.
+Point Audiobookshelf-compatible clients at `https://<host>/abs`. Login (including TOTP MFA codes), libraries, items, search, covers, download/play with Range support, progress, bookmarks, collections, series listing, and upload are available.
 
 ## OpenAPI specification
 

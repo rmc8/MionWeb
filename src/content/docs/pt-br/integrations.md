@@ -25,7 +25,7 @@ Navegue pelos podcasts, fila, playlists e busca da biblioteca do Mion diretament
 
 ## API compatível com Audiobookshelf
 
-Aponte clientes compatíveis com Audiobookshelf para `https://<host>/abs`. Estão disponíveis login, bibliotecas, itens, busca, capas, download/reprodução com suporte a Range, progresso, marcadores e coleções. Upload, gerenciamento de séries e login com MFA ainda não são suportados.
+Aponte clientes compatíveis com Audiobookshelf para `https://<host>/abs`. Estão disponíveis login (incluindo códigos TOTP MFA), bibliotecas, itens, busca, capas, download/reprodução com suporte a Range, progresso, marcadores, coleções, listagem de séries e upload.
 
 ## Especificação OpenAPI
 

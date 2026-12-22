@@ -25,7 +25,7 @@ Explora los pódcast, la cola, las listas de reproducción y la búsqueda de bib
 
 ## API compatible con Audiobookshelf
 
-Apunta clientes compatibles con Audiobookshelf a `https://<host>/abs`. Están disponibles el inicio de sesión, las bibliotecas, los elementos, la búsqueda, las carátulas, la descarga/reproducción con soporte Range, el progreso, los marcadores y las colecciones. La subida, la gestión de series y el inicio de sesión con MFA aún no son compatibles.
+Apunta clientes compatibles con Audiobookshelf a `https://<host>/abs`. Están disponibles el inicio de sesión (incluidos códigos TOTP MFA), bibliotecas, elementos, búsqueda, carátulas, descarga/reproducción con soporte Range, progreso, marcadores, colecciones, listado de series y subida.
 
 ## Especificación OpenAPI
 

@@ -25,7 +25,7 @@ Durchsuche Mion-Podcasts, Warteschlange, Playlists und die Bibliothekssuche dire
 
 ## Audiobookshelf-kompatible API
 
-Richte Audiobookshelf-kompatible Clients auf `https://<host>/abs`. Login, Bibliotheken, Einträge, Suche, Cover, Download/Wiedergabe mit Range-Unterstützung, Fortschritt, Lesezeichen und Sammlungen stehen zur Verfügung. Upload, Serienverwaltung und MFA-Login werden noch nicht unterstützt.
+Richte Audiobookshelf-kompatible Clients auf `https://<host>/abs`. Login (einschließlich TOTP-MFA-Codes), Bibliotheken, Einträge, Suche, Cover, Download/Wiedergabe mit Range-Unterstützung, Fortschritt, Lesezeichen, Sammlungen, Serienauflistung und Upload stehen zur Verfügung.
 
 ## OpenAPI-Spezifikation
 

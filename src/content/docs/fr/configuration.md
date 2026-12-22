@@ -26,6 +26,7 @@ La plupart des comportements de Mion se contrôlent via des variables d’enviro
 - SSO OIDC (Authorization Code + PKCE S256)
 - Authentification à deux facteurs TOTP (avec protection contre les rejeux)
 - Clés API à usage unique (limitées aux comptes utilisateurs, utilisées par MCP et les outils externes)
+- Authentification optionnelle par en-tête de proxy inverse (`PROXY_AUTH_ENABLED=true` ; nom d’en-tête via `PROXY_AUTH_HEADER`, par défaut `x-forwarded-user`). À activer uniquement derrière un proxy de confiance qui supprime les en-têtes d’identité fournis par le client.
 
 ## Stockage et médias
 
