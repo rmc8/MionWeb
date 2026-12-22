@@ -16,6 +16,7 @@ Landing page for [Mion](https://github.com/rmc8/Mion), a self-hosted podcast ser
 - Language switcher and localized metadata, including `hreflang` alternates
 - Light and dark themes, with the selected theme saved in `localStorage`
 - Starwind UI components (Button, Badge, Card) under `src/components/starwind/`
+- Feature screenshots under `src/assets/screenshots/`, optimized at build time with Astro's image service (`astro:assets`) and the Rust-based `@astrojs/image-napi` service
 - Fontsource fonts with locale-specific stacks for Japanese, Korean, Simplified Chinese, and Traditional Chinese
 
 ## Requirements
@@ -47,6 +48,8 @@ pnpm preview
 
 ```text
 src/
+├── assets/
+│   └── screenshots/     # Feature screenshots (optimized by astro:assets)
 ├── components/
 │   ├── Landing.astro
 │   └── starwind/        # Button, Badge, Card
