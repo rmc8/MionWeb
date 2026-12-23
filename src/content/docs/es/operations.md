@@ -14,6 +14,7 @@ Mion está diseñado para requerir poco mantenimiento cuando se autoaloja en Doc
 - Actualizaciones de feeds RSS
 - Descargas automáticas de episodios
 - Encolado automático de episodios nuevos según el ajuste de autoencolado de cada pódcast
+- Notificaciones push de nuevos episodios para suscriptores y anfitriones seguidos
 - Políticas de limpieza del almacenamiento
 
 No se necesita ningún cron externo.
@@ -23,6 +24,7 @@ No se necesita ningún cron externo.
 - Backend por defecto: SQLite en modo WAL (`/app/data/db/mion.sqlite`).
 - Indicador de función opcional: `postgres` para despliegues con PostgreSQL.
 - Los puntos de entrada de Docker ejecutan automáticamente las migraciones pendientes antes de iniciar el servidor.
+- Nota de degradación: la migración `0001_01_01_000033` de v0.1.10 fusiona `abs_bookmarks` en `episode_bookmarks` y elimina la tabla heredada. Si degradas a v0.1.9 o anterior después de actualizar, los endpoints de marcadores de Audiobookshelf dejan de funcionar.
 
 ## Copias de seguridad
 

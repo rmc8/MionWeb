@@ -33,6 +33,10 @@ La mayor parte del comportamiento de Mion se controla mediante variables de ento
 
 Mion guarda por defecto el audio descargado en local y admite almacenamiento de objetos compatible con S3 (mediante `object_store`) para descargar los archivos multimedia. Las descargas requieren al menos 16 MB de espacio libre en el volumen multimedia y comprueban el tamaño anunciado del archivo antes de escribir. Configura las políticas de limpieza del almacenamiento en Ajustes para limitar el uso de disco.
 
+## Notificaciones push del navegador
+
+Las notificaciones push del navegador usan la API Web Push. En el primer uso, Mion genera un par de claves VAPID y lo guarda en `server_settings.json`. Sirve Mion mediante HTTPS (o accede a través de `localhost`) para que los navegadores permitan suscripciones push del service worker. Después, activa las notificaciones para cada programa suscrito y anfitrión seguido en Ajustes → Notificaciones.
+
 ## Transcripción y búsqueda semántica
 
 La transcripción opcional de episodios permite la búsqueda de texto completo en las transcripciones. Puedes cambiar el modo de búsqueda entre **Híbrido**, **Semántico** y **Palabras clave** en Ajustes, y reconstruir el índice de incrustaciones cuando sea necesario.

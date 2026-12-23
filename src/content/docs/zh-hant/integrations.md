@@ -18,6 +18,7 @@ Mion 內含 Model Context Protocol（MCP）伺服器端點。使用個人 API �
 - 列出 Podcast、單集、播放清單與播放佇列
 - 搜尋逐字稿並執行語意搜尋
 - 檢視收聽統計並管理佇列／最愛
+- 管理單集書籤、播放清單、智慧播放清單、已播放狀態與收件匣封存
 
 ## Mopidy 外掛（`mopidy-mion/`）
 
@@ -25,7 +26,7 @@ Mion 內含 Model Context Protocol（MCP）伺服器端點。使用個人 API �
 
 ## Audiobookshelf 相容 API
 
-將 Audiobookshelf 相容用戶端指向 `https://<host>/abs`。可使用登入（含 TOTP MFA 驗證碼）、媒體庫、個人化書架、項目、搜尋、封面、支援 Range 的下載／播放、進度、書籤、收藏集、播放清單 CRUD、系列清單／詳情與上傳。
+將 Audiobookshelf 相容用戶端指向 `https://<host>/abs`。可使用登入（含 TOTP MFA 驗證碼）、媒體庫、個人化書架、項目、搜尋、封面、支援 Range 的下載／播放、進度、書籤、收藏集、播放清單 CRUD、系列清單／詳情與上傳。書籤端點與 Mion 原生書籤共用 `episode_bookmarks`。
 
 ## OpenAPI 規格
 
@@ -34,6 +35,10 @@ Mion 內含 Model Context Protocol（MCP）伺服器端點。使用個人 API �
 ## 公開分享連結
 
 `POST /api/v1/episodes/{id}/shares` 會建立指向 `/share/{token}` 的公開連結。連結預設永不到期；傳入 `expires_in_seconds`（60 至 2592000）可設定有效期。無期限連結的公開中繼資料回傳 `expires_at: null`。
+
+## 單集書籤
+
+`GET /api/v1/bookmarks` 列出所有單集的書籤。`/api/v1/episodes/{id}/bookmarks` 支援列出、建立、更新備註與刪除單集的書籤。`POST /api/v1/bookmarks/import` 從 `/bookmarks` 頁面匯出的 JSON 匯入書籤，並依 GUID 或 ID 比對單集。
 
 ## Webhook
 

@@ -33,6 +33,10 @@ La plupart des comportements de Mion se contrôlent via des variables d’enviro
 
 Mion stocke par défaut les fichiers audio téléchargés en local et prend en charge le stockage objet compatible S3 (via `object_store`) pour décharger les fichiers multimédias. Les téléchargements nécessitent au moins 16 Mo d’espace libre sur le volume multimédia et vérifient la taille annoncée du fichier avant l’écriture. Configurez les politiques de nettoyage du stockage dans les paramètres pour limiter l’espace disque utilisé.
 
+## Notifications push du navigateur
+
+Les notifications push du navigateur utilisent l’API Web Push. Lors de la première utilisation, Mion génère une paire de clés VAPID et l’enregistre dans `server_settings.json`. Servez Mion via HTTPS (ou accédez-y via `localhost`) pour que les navigateurs autorisent les abonnements push du service worker. Activez ensuite les notifications pour chaque émission suivie et chaque hôte suivi dans Paramètres → Notifications.
+
 ## Transcription et recherche sémantique
 
 La transcription optionnelle des épisodes permet la recherche plein texte dans les transcriptions. Vous pouvez basculer le mode de recherche entre **Hybride**, **Sémantique** et **Mot-clé** dans les paramètres, et déclencher la reconstruction de l’index d’embeddings si nécessaire.

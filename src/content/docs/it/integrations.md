@@ -18,6 +18,7 @@ Mion include un endpoint server Model Context Protocol (MCP) integrato. Usando u
 - Elencare podcast, episodi, playlist e la coda di riproduzione
 - Cercare nelle trascrizioni ed eseguire ricerche semantiche
 - Consultare le statistiche di ascolto e gestire coda/preferiti
+- Gestire segnalibri degli episodi, playlist, playlist intelligenti, stato di riproduzione e archiviazione della inbox
 
 ## Plugin Mopidy (`mopidy-mion/`)
 
@@ -25,7 +26,7 @@ Sfoglia podcast, coda, playlist e ricerca nella libreria di Mion direttamente da
 
 ## API compatibile con Audiobookshelf
 
-Punta i client compatibili Audiobookshelf a `https://<host>/abs`. Sono disponibili login (inclusi codici TOTP MFA), librerie, scaffali personalizzati, elementi, ricerca, copertine, download/riproduzione con supporto Range, progressi, segnalibri, raccolte, CRUD delle playlist, elenco/dettagli delle serie e upload.
+Punta i client compatibili Audiobookshelf a `https://<host>/abs`. Sono disponibili login (inclusi codici TOTP MFA), librerie, scaffali personalizzati, elementi, ricerca, copertine, download/riproduzione con supporto Range, progressi, segnalibri, raccolte, CRUD delle playlist, elenco/dettagli delle serie e upload. Gli endpoint dei segnalibri condividono `episode_bookmarks` con i segnalibri nativi di Mion.
 
 ## Specifica OpenAPI
 
@@ -34,6 +35,10 @@ Una specifica OpenAPI è inclusa nel backend (`backend/openapi.json`) per creare
 ## Link pubblici per la condivisione
 
 `POST /api/v1/episodes/{id}/shares` crea un link pubblico su `/share/{token}`. I link non scadono per impostazione predefinita; specifica `expires_in_seconds` (da 60 a 2592000) per impostare una scadenza. I metadati pubblici restituiscono `expires_at: null` per i link senza scadenza.
+
+## Segnalibri degli episodi
+
+`GET /api/v1/bookmarks` elenca i segnalibri di tutti gli episodi. `/api/v1/episodes/{id}/bookmarks` supporta elenco, creazione, modifica delle note ed eliminazione dei segnalibri di un episodio. `POST /api/v1/bookmarks/import` importa i segnalibri dal JSON esportato nella pagina `/bookmarks`, abbinando gli episodi per GUID o ID.
 
 ## Webhook
 

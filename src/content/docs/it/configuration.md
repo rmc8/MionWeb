@@ -33,6 +33,10 @@ La maggior parte del comportamento di Mion è controllata da variabili d’ambie
 
 Mion memorizza localmente per impostazione predefinita l’audio scaricato e supporta storage di oggetti compatibile S3 (tramite `object_store`) per spostare i file multimediali. I download richiedono almeno 16 MB di spazio libero sul volume dei media e controllano la dimensione dichiarata del file prima di scrivere. Configura le politiche di pulizia dello storage nelle impostazioni per limitare l’uso del disco.
 
+## Notifiche push del browser
+
+Le notifiche push del browser usano la Web Push API. Al primo utilizzo Mion genera una coppia di chiavi VAPID e la salva in `server_settings.json`. Servi Mion via HTTPS (o accedi tramite `localhost`) affinché i browser consentano le sottoscrizioni push del service worker. Poi abilita le notifiche per ogni programma sottoscritto e ogni host seguito in Impostazioni → Notifiche.
+
 ## Trascrizione e ricerca semantica
 
 La trascrizione facoltativa degli episodi abilita la ricerca full-text nelle trascrizioni. Nelle impostazioni puoi passare tra le modalità di ricerca **Ibrida**, **Semantica** e **Per parole chiave** e avviare quando necessario la ricostruzione dell’indice degli embedding.

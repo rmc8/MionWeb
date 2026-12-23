@@ -14,6 +14,7 @@ O `mion-server` executa manutenção periódica dentro do processo principal (`P
 - Atualização de feeds RSS
 - Download automático de episódios
 - Enfileiramento automático de novos episódios conforme a configuração de auto-enfileiramento de cada podcast
+- Notificações push de novos episódios para assinantes e hosts seguidos
 - Políticas de limpeza de armazenamento
 
 Nenhum cron externo é necessário.
@@ -23,6 +24,7 @@ Nenhum cron externo é necessário.
 - Backend padrão: SQLite em modo WAL (`/app/data/db/mion.sqlite`).
 - Feature flag opcional: `postgres` para implantações PostgreSQL.
 - Os entrypoints do Docker executam automaticamente as migrações pendentes antes de iniciar o servidor.
+- Nota de downgrade: a migração `0001_01_01_000033` do v0.1.10 mescla `abs_bookmarks` em `episode_bookmarks` e remove a tabela legada. Se você fizer downgrade para v0.1.9 ou anterior após atualizar, os endpoints de marcadores do Audiobookshelf deixam de funcionar.
 
 ## Backups
 

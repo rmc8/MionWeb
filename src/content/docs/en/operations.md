@@ -14,6 +14,7 @@ Mion is designed to be low-maintenance when self-hosted in Docker. Both runtime 
 - RSS feed refreshes
 - Automatic episode downloads
 - Automatic queueing of new episodes according to each podcast's auto-queue setting
+- Web Push notifications for new episodes to subscribers and followed hosts
 - Storage cleanup policies
 
 No external cron job is required.
@@ -23,6 +24,7 @@ No external cron job is required.
 - Default backend: SQLite in WAL mode (`/app/data/db/mion.sqlite`).
 - Optional feature flag: `postgres` for PostgreSQL deployments.
 - Docker entrypoints run pending migrations automatically before starting the server.
+- Downgrade note: v0.1.10 migration `0001_01_01_000033` merges `abs_bookmarks` into `episode_bookmarks` and drops the legacy table. If you downgrade to v0.1.9 or earlier after upgrading, Audiobookshelf bookmark endpoints stop working.
 
 ## Backups
 

@@ -18,6 +18,7 @@ Mion enthält einen integrierten Server-Endpunkt für das Model Context Protocol
 - Podcasts, Folgen, Playlists und die Wiedergabe-Warteschlange auflisten
 - Transkripte durchsuchen und semantische Suche ausführen
 - Hörstatistiken einsehen sowie Warteschlange und Favoriten verwalten
+- Folgen-Lesezeichen, Playlists, intelligente Playlists, Wiedergabestatus und Posteingangs-Archivierung verwalten
 
 ## Mopidy-Plugin (`mopidy-mion/`)
 
@@ -25,7 +26,7 @@ Durchsuche Mion-Podcasts, Warteschlange, Playlists und die Bibliothekssuche dire
 
 ## Audiobookshelf-kompatible API
 
-Richte Audiobookshelf-kompatible Clients auf `https://<host>/abs`. Login (einschließlich TOTP-MFA-Codes), Bibliotheken, personalisierte Regale, Einträge, Suche, Cover, Download/Wiedergabe mit Range-Unterstützung, Fortschritt, Lesezeichen, Sammlungen, Playlist-CRUD, Serienauflistung/-details und Upload stehen zur Verfügung.
+Richte Audiobookshelf-kompatible Clients auf `https://<host>/abs`. Login (einschließlich TOTP-MFA-Codes), Bibliotheken, personalisierte Regale, Einträge, Suche, Cover, Download/Wiedergabe mit Range-Unterstützung, Fortschritt, Lesezeichen, Sammlungen, Playlist-CRUD, Serienauflistung/-details und Upload stehen zur Verfügung. Lesezeichen-Endpunkte teilen sich `episode_bookmarks` mit den nativen Lesezeichen von Mion.
 
 ## OpenAPI-Spezifikation
 
@@ -34,6 +35,10 @@ Eine OpenAPI-Spezifikation liegt dem Backend bei (`backend/openapi.json`), um ei
 ## Öffentliche Freigabelinks
 
 `POST /api/v1/episodes/{id}/shares` erstellt einen öffentlichen Link unter `/share/{token}`. Links laufen standardmäßig nicht ab; mit `expires_in_seconds` (60 bis 2592000) legst du ein Ablaufdatum fest. Öffentliche Metadaten geben für Links ohne Ablaufdatum `expires_at: null` zurück.
+
+## Folgen-Lesezeichen
+
+`GET /api/v1/bookmarks` listet Lesezeichen über alle Folgen hinweg auf. `/api/v1/episodes/{id}/bookmarks` unterstützt Auflisten, Erstellen, Bearbeiten von Notizen und Löschen von Lesezeichen einer Folge. `POST /api/v1/bookmarks/import` importiert Lesezeichen aus JSON, das auf der Seite `/bookmarks` exportiert wurde, und ordnet Folgen anhand von GUID oder ID zu.
 
 ## Webhooks
 

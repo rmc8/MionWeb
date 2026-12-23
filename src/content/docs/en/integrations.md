@@ -18,6 +18,7 @@ Mion includes a built-in Model Context Protocol (MCP) server endpoint. Using a p
 - List podcasts, episodes, playlists, and the playback queue
 - Search transcripts and run semantic search
 - Inspect listening stats and manage queue/favorites
+- Manage episode bookmarks, playlists, smart playlists, played state, and inbox archiving
 
 ## Mopidy plugin (`mopidy-mion/`)
 
@@ -25,7 +26,7 @@ Browse Mion podcasts, queue, playlists, and library search directly from Mopidy,
 
 ## Audiobookshelf-compatible API
 
-Point Audiobookshelf-compatible clients at `https://<host>/abs`. Login (including TOTP MFA codes), libraries, personalized shelves, items, search, covers, download/play with Range support, progress, bookmarks, collections, playlist CRUD, series listing/detail, and upload are available.
+Point Audiobookshelf-compatible clients at `https://<host>/abs`. Login (including TOTP MFA codes), libraries, personalized shelves, items, search, covers, download/play with Range support, progress, bookmarks, collections, playlist CRUD, series listing/detail, and upload are available. Bookmark endpoints share `episode_bookmarks` with Mion's native bookmarks.
 
 ## OpenAPI specification
 
@@ -34,6 +35,10 @@ An OpenAPI spec is bundled with the backend (`backend/openapi.json`) for buildin
 ## Public episode share links
 
 `POST /api/v1/episodes/{id}/shares` creates a public link at `/share/{token}`. Links do not expire by default; pass `expires_in_seconds` (60 to 2592000) to set an expiry. Public metadata returns `expires_at: null` for links without expiry.
+
+## Episode bookmarks
+
+`GET /api/v1/bookmarks` lists bookmarks across episodes. `/api/v1/episodes/{id}/bookmarks` supports listing, creating, updating notes, and deleting bookmarks for an episode. `POST /api/v1/bookmarks/import` imports bookmarks from JSON exported on the `/bookmarks` page, matching episodes by GUID or ID.
 
 ## Webhooks
 

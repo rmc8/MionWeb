@@ -18,6 +18,7 @@ Model Context Protocol（MCP）サーバーエンドポイントを内蔵して�
 - 番組・エピソード・プレイリスト・キューの一覧取得
 - 文字起こし検索・セマンティック検索
 - 聴取統計の参照、キューやお気に入りの操作
+- エピソードブックマーク、プレイリスト、受信箱のアーカイブ、再生済み状態、スマートプレイリストの操作
 
 ## Mopidyプラグイン（`mopidy-mion/`）
 
@@ -25,7 +26,7 @@ MopidyからMionの番組・キュー・プレイリスト・ライブラリ検�
 
 ## Audiobookshelf互換API
 
-Audiobookshelf互換クライアントのサーバーURLには`https://<host>/abs`を指定します。ログイン（TOTP MFAコードを含む）、ライブラリ、Personalized棚、アイテム、検索、カバー、Range対応のダウンロード・再生、進捗、ブックマーク、コレクション、プレイリストCRUD、シリーズ一覧・詳細、アップロードを利用できます。
+Audiobookshelf互換クライアントのサーバーURLには`https://<host>/abs`を指定します。ログイン（TOTP MFAコードを含む）、ライブラリ、Personalized棚、アイテム、検索、カバー、Range対応のダウンロード・再生、進捗、ブックマーク、コレクション、プレイリストCRUD、シリーズ一覧・詳細、アップロードを利用できます。ブックマークエンドポイントはMion本来のブックマーク機能と`episode_bookmarks`を共有します。
 
 ## OpenAPI仕様
 
@@ -34,6 +35,10 @@ Audiobookshelf互換クライアントのサーバーURLには`https://<host>/ab
 ## 公開共有リンク
 
 `POST /api/v1/episodes/{id}/shares`で`/share/{token}`の公開リンクを発行します。既定は無期限で、`expires_in_seconds`（60〜2592000秒）を指定すると期限付きになります。期限なしリンクの公開メタデータは`expires_at: null`を返します。
+
+## エピソードブックマーク
+
+`GET /api/v1/bookmarks`で全エピソードのブックマークを一覧できます。`/api/v1/episodes/{id}/bookmarks`はエピソードごとの一覧・作成・メモ更新・削除に対応します。`POST /api/v1/bookmarks/import`は`/bookmarks`ページでエクスポートしたJSONからブックマークを取り込み、エピソードをGUIDまたはIDで照合します。
 
 ## Webhook
 

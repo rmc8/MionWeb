@@ -33,6 +33,10 @@ Most Mion behavior is controlled via environment variables and in-app server set
 
 Mion stores downloaded audio locally by default and supports S3-compatible object storage (via `object_store`) for offloading media files. Downloads require at least 16 MB of free space on the media volume and check the announced file size before writing. Configure storage cleanup policies in Settings to cap disk usage.
 
+## Browser push notifications
+
+Browser push notifications use the Web Push API. On first use Mion generates a VAPID key pair and persists it in `server_settings.json`. Serve Mion over HTTPS (or access it via `localhost`) so browsers allow service-worker push subscriptions. Then enable notifications for each subscribed show and followed host in Settings → Notifications.
+
 ## Transcription & semantic search
 
 Optional episode transcription enables full-text search across transcripts. You can switch search modes between **Hybrid**, **Semantic**, and **Keyword** in Settings, and trigger an embedding index rebuild when needed.

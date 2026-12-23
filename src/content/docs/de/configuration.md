@@ -33,6 +33,10 @@ Das meiste Verhalten von Mion wird über Umgebungsvariablen und Servereinstellun
 
 Mion speichert heruntergeladene Audiodateien standardmäßig lokal und unterstützt S3-kompatiblen Objektspeicher (über `object_store`), um Mediendateien auszulagern. Downloads benötigen mindestens 16 MB freien Speicher auf dem Medienvolume und prüfen vor dem Schreiben die angekündigte Dateigröße. Konfiguriere Speicher-Bereinigungsrichtlinien in den Einstellungen, um die Festplattennutzung zu begrenzen.
 
+## Browser-Push-Benachrichtigungen
+
+Browser-Push-Benachrichtigungen verwenden die Web Push API. Bei der ersten Nutzung erzeugt Mion ein VAPID-Schlüsselpaar und speichert es in `server_settings.json`. Stelle Mion über HTTPS bereit (oder greife über `localhost` darauf zu), damit Browser Push-Abonnements von Service Workern zulassen. Aktiviere danach Benachrichtigungen für jedes abonnierte Programm und jeden gefolgten Host unter Einstellungen → Benachrichtigungen.
+
 ## Transkription & semantische Suche
 
 Die optionale Transkription von Folgen ermöglicht die Volltextsuche über Transkripte. In den Einstellungen kannst du zwischen den Suchmodi **Hybrid**, **Semantisch** und **Stichwort** wechseln und bei Bedarf einen Neuaufbau des Embedding-Index auslösen.

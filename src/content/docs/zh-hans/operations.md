@@ -14,6 +14,7 @@ Mion 旨在让在 Docker 中自托管时保持低维护成本。两个运行时�
 - RSS 订阅源刷新
 - 自动下载单集
 - 按每个播客的自动入队设置自动将新单集加入队列
+- 向订阅者和已关注主持人发送新单集的 Web Push 通知
 - 存储清理策略
 
 无需外部 cron 任务。
@@ -23,6 +24,7 @@ Mion 旨在让在 Docker 中自托管时保持低维护成本。两个运行时�
 - 默认后端：WAL 模式的 SQLite（`/app/data/db/mion.sqlite`）。
 - 可选特性开关：`postgres`，用于 PostgreSQL 部署。
 - Docker 入口点会在启动服务器之前自动运行未完成的迁移。
+- 降级注意：v0.1.10 的迁移 `0001_01_01_000033` 将 `abs_bookmarks` 合并进 `episode_bookmarks` 并删除旧表。升级后降级到 v0.1.9 或更低版本，会导致 Audiobookshelf 书签端点无法工作。
 
 ## 备份
 

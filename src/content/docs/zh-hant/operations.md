@@ -14,6 +14,7 @@ Mion 在 Docker 中自架時設計為低維護成本。兩個執行階段映像�
 - RSS 摘要更新
 - 自動下載單集
 - 依每個 Podcast 的自動佇列設定，自動將新單集加入佇列
+- 向訂閱者與已追蹤主持人發送新單集的 Web Push 通知
 - 儲存清理原則
 
 不需要外部 cron 工作。
@@ -23,6 +24,7 @@ Mion 在 Docker 中自架時設計為低維護成本。兩個執行階段映像�
 - 預設後端：WAL 模式的 SQLite（`/app/data/db/mion.sqlite`）。
 - 選用功能旗標：PostgreSQL 部署使用 `postgres`。
 - Docker 進入點會在啟動伺服器前自動執行待處理的遷移。
+- 降級注意：v0.1.10 的遷移 `0001_01_01_000033` 將 `abs_bookmarks` 合併進 `episode_bookmarks` 並刪除舊表。升級後降級到 v0.1.9 或更低版本，會導致 Audiobookshelf 書籤端點無法運作。
 
 ## 備份
 

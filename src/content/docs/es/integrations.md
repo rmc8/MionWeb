@@ -18,6 +18,7 @@ Mion incluye un endpoint integrado del servidor Model Context Protocol (MCP). Me
 - Listar pódcast, episodios, listas de reproducción y la cola de reproducción
 - Buscar transcripciones y ejecutar búsquedas semánticas
 - Consultar estadísticas de escucha y gestionar la cola y los favoritos
+- Gestionar marcadores de episodios, listas de reproducción, listas inteligentes, estado de reproducción y archivado de la bandeja de entrada
 
 ## Plugin de Mopidy (`mopidy-mion/`)
 
@@ -25,7 +26,7 @@ Explora los pódcast, la cola, las listas de reproducción y la búsqueda de bib
 
 ## API compatible con Audiobookshelf
 
-Apunta clientes compatibles con Audiobookshelf a `https://<host>/abs`. Están disponibles el inicio de sesión (incluidos códigos TOTP MFA), bibliotecas, estanterías personalizadas, elementos, búsqueda, carátulas, descarga/reproducción con soporte Range, progreso, marcadores, colecciones, CRUD de listas de reproducción, listado/detalle de series y subida.
+Apunta clientes compatibles con Audiobookshelf a `https://<host>/abs`. Están disponibles el inicio de sesión (incluidos códigos TOTP MFA), bibliotecas, estanterías personalizadas, elementos, búsqueda, carátulas, descarga/reproducción con soporte Range, progreso, marcadores, colecciones, CRUD de listas de reproducción, listado/detalle de series y subida. Los endpoints de marcadores comparten `episode_bookmarks` con los marcadores nativos de Mion.
 
 ## Especificación OpenAPI
 
@@ -34,6 +35,10 @@ La especificación OpenAPI se incluye con el backend (`backend/openapi.json`) pa
 ## Enlaces públicos para compartir
 
 `POST /api/v1/episodes/{id}/shares` crea un enlace público en `/share/{token}`. Los enlaces no caducan por defecto; indica `expires_in_seconds` (60 a 2592000) para fijar una caducidad. Los metadatos públicos devuelven `expires_at: null` para los enlaces sin caducidad.
+
+## Marcadores de episodios
+
+`GET /api/v1/bookmarks` lista marcadores de todos los episodios. `/api/v1/episodes/{id}/bookmarks` permite listar, crear, actualizar notas y eliminar marcadores de un episodio. `POST /api/v1/bookmarks/import` importa marcadores desde el JSON exportado en la página `/bookmarks`, emparejando episodios por GUID o ID.
 
 ## Webhooks
 

@@ -14,6 +14,7 @@ Mion ist auf einen wartungsarmen Betrieb beim Selbsthosten in Docker ausgelegt. 
 - RSS-Feed-Aktualisierungen
 - Automatische Downloads von Folgen
 - Automatisches Einreihen neuer Folgen entsprechend der Auto-Queue-Einstellung des jeweiligen Podcasts
+- Web-Push-Benachrichtigungen zu neuen Folgen an Abonnenten und gefolgte Hosts
 - Speicher-Bereinigungsrichtlinien
 
 Ein externer Cronjob ist nicht erforderlich.
@@ -23,6 +24,7 @@ Ein externer Cronjob ist nicht erforderlich.
 - Standard-Backend: SQLite im WAL-Modus (`/app/data/db/mion.sqlite`).
 - Optionales Feature-Flag: `postgres` für PostgreSQL-Bereitstellungen.
 - Docker-Einstiegspunkte führen ausstehende Migrationen vor dem Serverstart automatisch aus.
+- Hinweis zum Downgrade: Die Migration `0001_01_01_000033` in v0.1.10 führt `abs_bookmarks` in `episode_bookmarks` zusammen und entfernt die alte Tabelle. Wenn du nach dem Upgrade auf eine Version vor v0.1.10 zurückgehst, funktionieren die Audiobookshelf-Lesezeichen-Endpunkte nicht mehr.
 
 ## Backups
 
