@@ -15,7 +15,7 @@ Mion의 대부분 동작은 환경 변수와 앱 내 서버 설정으로 제어�
 - `SERVER_PORT`: 수신 포트(Docker 이미지 기본값 `8000`).
 - `APP_URL`: 인스턴스의 공개 기본 URL(예: `https://mion.example.com`).
 - `DATABASE_URL`: SQLite 연결 문자열(Docker 내부 기본값은 `/app/data/db/mion.sqlite`).
-- `POLL_INTERVAL_SECONDS`: 내장 유지보수 스케줄러의 실행 간격(최소 `60`).
+- `POLL_INTERVAL_SECONDS`: 내장 유지보수 스케줄러의 폴백 실행 간격(최소 `60`). 일반적으로 설정의 `refresh_interval_minutes`(15~1440분)가 재시작 없이 반영되며, `0`일 때 이 환경 변수가 사용됩니다.
 
 ## 보안 및 URL 가져오기
 

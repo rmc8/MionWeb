@@ -15,7 +15,7 @@ Mion 的大部分行为都通过环境变量和应用内服务器设置来控制
 - `SERVER_PORT`：监听端口（Docker 镜像中默认为 `8000`）。
 - `APP_URL`：实例的公开基础 URL（例如 `https://mion.example.com`）。
 - `DATABASE_URL`：SQLite 连接字符串（Docker 内默认指向 `/app/data/db/mion.sqlite`）。
-- `POLL_INTERVAL_SECONDS`：内置维护调度器的间隔（最小 `60`）。
+- `POLL_INTERVAL_SECONDS`：内置维护调度器的回退间隔（最小 `60`）。通常设置中的 `refresh_interval_minutes`（15–1440 分钟）会无需重启生效；为 `0` 时使用此环境变量。
 
 ## 安全与 URL 获取
 

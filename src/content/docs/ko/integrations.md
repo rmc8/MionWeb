@@ -25,7 +25,7 @@ Mopidy에서 Mion의 팟캐스트, 대기열, 재생목록, 라이브러리 검�
 
 ## Audiobookshelf 호환 API
 
-Audiobookshelf 호환 클라이언트를 `https://<host>/abs`로 지정하세요. 로그인(TOTP MFA 코드 포함), 라이브러리, 항목, 검색, 커버, Range를 지원하는 다운로드/재생, 진행률, 북마크, 컬렉션, 시리즈 목록, 업로드를 사용할 수 있습니다.
+Audiobookshelf 호환 클라이언트를 `https://<host>/abs`로 지정하세요. 로그인(TOTP MFA 코드 포함), 라이브러리, 맞춤 선반, 항목, 검색, 커버, Range를 지원하는 다운로드/재생, 진행률, 북마크, 컬렉션, 플레이리스트 CRUD, 시리즈 목록/상세, 업로드를 사용할 수 있습니다.
 
 ## OpenAPI 명세
 

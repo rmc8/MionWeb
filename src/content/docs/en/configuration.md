@@ -15,7 +15,7 @@ Most Mion behavior is controlled via environment variables and in-app server set
 - `SERVER_PORT`: Listen port (default `8000` in Docker images).
 - `APP_URL`: Public base URL of the instance (for example `https://mion.example.com`).
 - `DATABASE_URL`: SQLite connection string (default inside Docker points to `/app/data/db/mion.sqlite`).
-- `POLL_INTERVAL_SECONDS`: Interval for the built-in maintenance scheduler (minimum `60`).
+- `POLL_INTERVAL_SECONDS`: Fallback interval for the built-in maintenance scheduler (minimum `60`). Normally `refresh_interval_minutes` (15–1440 min) from Settings takes effect without restart; this env var is used when it is `0`.
 
 ## Security & URL fetching
 

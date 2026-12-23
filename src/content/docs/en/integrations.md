@@ -21,11 +21,11 @@ Mion includes a built-in Model Context Protocol (MCP) server endpoint. Using a p
 
 ## Mopidy plugin (`mopidy-mion/`)
 
-Browse Mion podcasts, queue, playlists, and library search directly from Mopidy. Each track resolves a fresh player stream URL via `GET /api/v1/episodes/{id}/stream-url`.
+Browse Mion podcasts, queue, playlists, and library search directly from Mopidy, including creating, editing, deleting, and reordering playlists. Each track resolves a fresh player stream URL via `GET /api/v1/episodes/{id}/stream-url`, and playback progress is reported back to Mion on track change, pause, and stop.
 
 ## Audiobookshelf-compatible API
 
-Point Audiobookshelf-compatible clients at `https://<host>/abs`. Login (including TOTP MFA codes), libraries, items, search, covers, download/play with Range support, progress, bookmarks, collections, series listing, and upload are available.
+Point Audiobookshelf-compatible clients at `https://<host>/abs`. Login (including TOTP MFA codes), libraries, personalized shelves, items, search, covers, download/play with Range support, progress, bookmarks, collections, playlist CRUD, series listing/detail, and upload are available.
 
 ## OpenAPI specification
 

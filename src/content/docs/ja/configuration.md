@@ -15,7 +15,7 @@ order: 3
 - `SERVER_PORT`: 待受ポート（Dockerイメージのデフォルトは`8000`）。
 - `APP_URL`: 公開URL（例: `https://mion.example.com`）。
 - `DATABASE_URL`: SQLite接続文字列（Docker内デフォルトは`/app/data/db/mion.sqlite`）。
-- `POLL_INTERVAL_SECONDS`: 内蔵メンテナンススケジューラの実行間隔（最小`60`秒）。
+- `POLL_INTERVAL_SECONDS`: 内蔵メンテナンススケジューラのフォールバック実行間隔（最小`60`秒）。通常は設定画面の`refresh_interval_minutes`（15〜1440分）が再起動なしで反映され、`0`のときに本値が使われます。
 
 ## セキュリティとURL取得
 
