@@ -29,7 +29,11 @@ Richte Audiobookshelf-kompatible Clients auf `https://<host>/abs`. Login (einsch
 
 ## OpenAPI-Spezifikation
 
-Eine OpenAPI-Spezifikation liegt dem Backend bei (`backend/openapi.json`), um eigene Skripte, Clients oder Dashboards gegen `/api/v1/...` zu bauen.
+Eine OpenAPI-Spezifikation liegt dem Backend bei (`backend/openapi.json`), um eigene Skripte, Clients oder Dashboards gegen `/api/v1/...` zu bauen. Die Web-Oberfläche verwendet einen aus dieser Spezifikation generierten typisierten Client mit `openapi-fetch`, und `pnpm openapi:check` prüft, dass jede Backend-Route dokumentiert ist.
+
+## Öffentliche Freigabelinks
+
+`POST /api/v1/episodes/{id}/shares` erstellt einen öffentlichen Link unter `/share/{token}`. Links laufen standardmäßig nicht ab; mit `expires_in_seconds` (60 bis 2592000) legst du ein Ablaufdatum fest. Öffentliche Metadaten geben für Links ohne Ablaufdatum `expires_at: null` zurück.
 
 ## Webhooks
 

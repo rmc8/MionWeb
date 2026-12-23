@@ -16,6 +16,7 @@ Das meiste Verhalten von Mion wird über Umgebungsvariablen und Servereinstellun
 - `APP_URL`: Öffentliche Basis-URL der Instanz (z. B. `https://mion.example.com`).
 - `DATABASE_URL`: SQLite-Verbindungszeichenfolge (der Standardwert in Docker zeigt auf `/app/data/db/mion.sqlite`).
 - `POLL_INTERVAL_SECONDS`: Fallback-Intervall für den integrierten Wartungs-Scheduler (mindestens `60`). Normalerweise wird `refresh_interval_minutes` (15–1440 Min.) aus den Einstellungen ohne Neustart übernommen; diese Umgebungsvariable wird bei `0` verwendet.
+- `MAX_PARALLEL_DOWNLOADS`: Maximale gleichzeitige Folgen-Downloads (Standard `2`). Weitere Downloads warten auf einen freien Platz; wenn nicht genug Speicherplatz frei ist, wird der Download mit `507 INSUFFICIENT_STORAGE` abgelehnt.
 
 ## Sicherheit & URL-Abruf
 
@@ -30,7 +31,7 @@ Das meiste Verhalten von Mion wird über Umgebungsvariablen und Servereinstellun
 
 ## Speicher & Medien
 
-Mion speichert heruntergeladene Audiodateien standardmäßig lokal und unterstützt S3-kompatiblen Objektspeicher (über `object_store`), um Mediendateien auszulagern. Konfiguriere Speicher-Bereinigungsrichtlinien in den Einstellungen, um die Festplattennutzung zu begrenzen.
+Mion speichert heruntergeladene Audiodateien standardmäßig lokal und unterstützt S3-kompatiblen Objektspeicher (über `object_store`), um Mediendateien auszulagern. Downloads benötigen mindestens 16 MB freien Speicher auf dem Medienvolume und prüfen vor dem Schreiben die angekündigte Dateigröße. Konfiguriere Speicher-Bereinigungsrichtlinien in den Einstellungen, um die Festplattennutzung zu begrenzen.
 
 ## Transkription & semantische Suche
 

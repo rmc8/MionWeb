@@ -16,6 +16,7 @@ Mion 的大部分行为都通过环境变量和应用内服务器设置来控制
 - `APP_URL`：实例的公开基础 URL（例如 `https://mion.example.com`）。
 - `DATABASE_URL`：SQLite 连接字符串（Docker 内默认指向 `/app/data/db/mion.sqlite`）。
 - `POLL_INTERVAL_SECONDS`：内置维护调度器的回退间隔（最小 `60`）。通常设置中的 `refresh_interval_minutes`（15–1440 分钟）会无需重启生效；为 `0` 时使用此环境变量。
+- `MAX_PARALLEL_DOWNLOADS`：同时进行的单集下载上限（默认 `2`）。超出的下载会等待空位；磁盘剩余空间不足时以 `507 INSUFFICIENT_STORAGE` 拒绝。
 
 ## 安全与 URL 获取
 
@@ -30,7 +31,7 @@ Mion 的大部分行为都通过环境变量和应用内服务器设置来控制
 
 ## 存储与媒体
 
-Mion 默认将下载的音频保存在本地，并支持 S3 兼容对象存储（通过 `object_store`）来卸载媒体文件。可在设置中配置存储清理策略以限制磁盘占用。
+Mion 默认将下载的音频保存在本地，并支持 S3 兼容对象存储（通过 `object_store`）来卸载媒体文件。下载需要媒体卷至少有 16 MB 可用空间，并在写入前检查声明的文件大小。可在设置中配置存储清理策略以限制磁盘占用。
 
 ## 转写与语义搜索
 

@@ -5,7 +5,7 @@ section: Operations
 order: 5
 ---
 
-Mion 在 Docker 中自架時設計為低維護成本。
+Mion 在 Docker 中自架時設計為低維護成本。兩個執行階段映像檔都定義了每 30 秒輪詢 `/up` 的 `HEALTHCHECK`。
 
 ## 內建維護排程器
 
@@ -13,6 +13,7 @@ Mion 在 Docker 中自架時設計為低維護成本。
 
 - RSS 摘要更新
 - 自動下載單集
+- 依每個 Podcast 的自動佇列設定，自動將新單集加入佇列
 - 儲存清理原則
 
 不需要外部 cron 工作。

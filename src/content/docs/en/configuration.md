@@ -16,6 +16,7 @@ Most Mion behavior is controlled via environment variables and in-app server set
 - `APP_URL`: Public base URL of the instance (for example `https://mion.example.com`).
 - `DATABASE_URL`: SQLite connection string (default inside Docker points to `/app/data/db/mion.sqlite`).
 - `POLL_INTERVAL_SECONDS`: Fallback interval for the built-in maintenance scheduler (minimum `60`). Normally `refresh_interval_minutes` (15–1440 min) from Settings takes effect without restart; this env var is used when it is `0`.
+- `MAX_PARALLEL_DOWNLOADS`: Maximum concurrent episode downloads (default `2`). Additional downloads wait for a slot, and a download is rejected with `507 INSUFFICIENT_STORAGE` when free disk space is insufficient.
 
 ## Security & URL fetching
 
@@ -30,7 +31,7 @@ Most Mion behavior is controlled via environment variables and in-app server set
 
 ## Storage & media
 
-Mion stores downloaded audio locally by default and supports S3-compatible object storage (via `object_store`) for offloading media files. Configure storage cleanup policies in Settings to cap disk usage.
+Mion stores downloaded audio locally by default and supports S3-compatible object storage (via `object_store`) for offloading media files. Downloads require at least 16 MB of free space on the media volume and check the announced file size before writing. Configure storage cleanup policies in Settings to cap disk usage.
 
 ## Transcription & semantic search
 

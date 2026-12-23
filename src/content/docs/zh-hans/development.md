@@ -28,5 +28,6 @@ cd web && pnpm install && pnpm dev
 GitHub Actions 运行以下内容：
 
 - 后端检查与集成测试（`cargo check`、`cargo test`）
-- Web 类型检查、单元测试与生产构建
+- 迁移升级测试（`scripts/test-migration-upgrade.sh`），验证旧 SQLite 架构向前迁移
+- Web 类型检查、单元测试、生产构建、OpenAPI 路由覆盖检查（`pnpm openapi:check`）与架构生成（`pnpm openapi:gen`）
 - 多架构 Docker 镜像构建（`linux/amd64`、`linux/arm64`）以及针对 `/api/v1/setup/status` 的容器冒烟测试

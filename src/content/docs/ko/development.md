@@ -28,5 +28,6 @@ cd web && pnpm install && pnpm dev
 GitHub Actions에서 다음을 실행합니다.
 
 - 백엔드 검사 및 통합 테스트(`cargo check`, `cargo test`)
-- 웹 타입 검사, 단위 테스트, 프로덕션 빌드
+- 이전 SQLite 스키마를 앞으로 마이그레이션하는 마이그레이션 업그레이드 테스트(`scripts/test-migration-upgrade.sh`)
+- 웹 타입 검사, 단위 테스트, 프로덕션 빌드, OpenAPI 경로 커버리지(`pnpm openapi:check`), 스키마 생성(`pnpm openapi:gen`)
 - 멀티 아키텍처 Docker 이미지 빌드(`linux/amd64`, `linux/arm64`) 및 `/api/v1/setup/status` 대상 컨테이너 스모크 테스트

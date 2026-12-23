@@ -28,5 +28,6 @@ cd web && pnpm install && pnpm dev
 GitHub Actions exécute :
 
 - Vérifications backend et tests d’intégration (`cargo check`, `cargo test`)
-- Vérification de types, tests unitaires et build de production du Web
+- Test de mise à niveau des migrations (`scripts/test-migration-upgrade.sh`), qui fait migrer un schéma SQLite ancien simulé
+- Vérification de types, tests unitaires, build de production du Web, couverture des routes OpenAPI (`pnpm openapi:check`) et génération du schéma (`pnpm openapi:gen`)
 - Builds d’images Docker multi-arch (`linux/amd64`, `linux/arm64`) et tests de fumée des conteneurs sur `/api/v1/setup/status`

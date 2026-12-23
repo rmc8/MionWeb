@@ -28,5 +28,6 @@ cd web && pnpm install && pnpm dev
 GitHub Actions ejecuta:
 
 - Comprobaciones e integración del backend (`cargo check`, `cargo test`)
-- Comprobación de tipos, pruebas unitarias y compilación de producción del frontend web
+- Prueba de actualización de migraciones (`scripts/test-migration-upgrade.sh`), que migra hacia delante un esquema SQLite antiguo simulado
+- Comprobación de tipos, pruebas unitarias, compilación de producción del frontend web, cobertura de rutas OpenAPI (`pnpm openapi:check`) y generación del esquema (`pnpm openapi:gen`)
 - Compilaciones de imágenes Docker multiarquitectura (`linux/amd64`, `linux/arm64`) y pruebas de humo del contenedor contra `/api/v1/setup/status`

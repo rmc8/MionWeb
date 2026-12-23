@@ -29,7 +29,11 @@ Mion 內含 Model Context Protocol（MCP）伺服器端點。使用個人 API �
 
 ## OpenAPI 規格
 
-後端隨附 OpenAPI 規格（`backend/openapi.json`），可用於針對 `/api/v1/...` 建置自訂腳本、用戶端或儀表板。
+後端隨附 OpenAPI 規格（`backend/openapi.json`），可用於針對 `/api/v1/...` 建置自訂腳本、用戶端或儀表板。網頁介面使用依此規格產生的 `openapi-fetch` 型別化用戶端，`pnpm openapi:check` 會驗證每個後端路由都已納入規格。
+
+## 公開分享連結
+
+`POST /api/v1/episodes/{id}/shares` 會建立指向 `/share/{token}` 的公開連結。連結預設永不到期；傳入 `expires_in_seconds`（60 至 2592000）可設定有效期。無期限連結的公開中繼資料回傳 `expires_at: null`。
 
 ## Webhook
 

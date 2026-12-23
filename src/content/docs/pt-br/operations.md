@@ -5,7 +5,7 @@ section: Operations
 order: 5
 ---
 
-O Mion foi projetado para exigir pouca manutenção quando auto-hospedado em Docker.
+O Mion foi projetado para exigir pouca manutenção quando auto-hospedado em Docker. As duas imagens de runtime definem um `HEALTHCHECK` que consulta `/up` a cada 30 segundos.
 
 ## Agendador de manutenção integrado
 
@@ -13,6 +13,7 @@ O `mion-server` executa manutenção periódica dentro do processo principal (`P
 
 - Atualização de feeds RSS
 - Download automático de episódios
+- Enfileiramento automático de novos episódios conforme a configuração de auto-enfileiramento de cada podcast
 - Políticas de limpeza de armazenamento
 
 Nenhum cron externo é necessário.

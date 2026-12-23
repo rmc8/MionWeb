@@ -29,7 +29,11 @@ Point Audiobookshelf-compatible clients at `https://<host>/abs`. Login (includin
 
 ## OpenAPI specification
 
-An OpenAPI spec is bundled with the backend (`backend/openapi.json`) for building custom scripts, clients, or dashboards against `/api/v1/...`.
+An OpenAPI spec is bundled with the backend (`backend/openapi.json`) for building custom scripts, clients, or dashboards against `/api/v1/...`. The web UI uses an `openapi-fetch` typed client generated from this spec, and `pnpm openapi:check` verifies that every backend route is documented.
+
+## Public episode share links
+
+`POST /api/v1/episodes/{id}/shares` creates a public link at `/share/{token}`. Links do not expire by default; pass `expires_in_seconds` (60 to 2592000) to set an expiry. Public metadata returns `expires_at: null` for links without expiry.
 
 ## Webhooks
 

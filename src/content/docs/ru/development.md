@@ -28,5 +28,6 @@ cd web && pnpm install && pnpm dev
 GitHub Actions запускает:
 
 - Проверки бэкенда и интеграционные тесты (`cargo check`, `cargo test`)
-- Проверку типов, юнит-тесты и production-сборку веб-интерфейса
+- Тест обновления миграций (`scripts/test-migration-upgrade.sh`), мигрирующий вперёд смоделированную старую схему SQLite
+- Проверку типов, юнит-тесты, production-сборку веб-интерфейса, покрытие маршрутов OpenAPI (`pnpm openapi:check`) и генерацию схемы (`pnpm openapi:gen`)
 - Сборку мультиархитектурных Docker-образов (`linux/amd64`, `linux/arm64`) и smoke-тесты контейнеров по `/api/v1/setup/status`

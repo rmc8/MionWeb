@@ -28,5 +28,6 @@ cd web && pnpm install && pnpm dev
 GitHub Actions runs:
 
 - Backend checks and integration tests (`cargo check`, `cargo test`)
-- Web type-checking, unit tests, and production build
+- Migration upgrade test (`scripts/test-migration-upgrade.sh`), migrating a simulated older SQLite schema forward
+- Web type-checking, unit tests, production build, OpenAPI route coverage (`pnpm openapi:check`), and schema generation (`pnpm openapi:gen`)
 - Multi-arch Docker image builds (`linux/amd64`, `linux/arm64`) and container smoke tests against `/api/v1/setup/status`

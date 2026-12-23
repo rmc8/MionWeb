@@ -29,7 +29,11 @@ Audiobookshelf 호환 클라이언트를 `https://<host>/abs`로 지정하세요
 
 ## OpenAPI 명세
 
-OpenAPI 명세가 백엔드에 포함되어(`backend/openapi.json`) 있어 `/api/v1/...` 대상 커스텀 스크립트, 클라이언트, 대시보드를 만들 수 있습니다.
+OpenAPI 명세가 백엔드에 포함되어(`backend/openapi.json`) 있어 `/api/v1/...` 대상 커스텀 스크립트, 클라이언트, 대시보드를 만들 수 있습니다. 웹 UI는 이 명세에서 생성한 `openapi-fetch` 타입 클라이언트를 사용하며, `pnpm openapi:check`로 모든 백엔드 경로가 문서화되었는지 검증합니다.
+
+## 공개 공유 링크
+
+`POST /api/v1/episodes/{id}/shares`는 `/share/{token}`에 공개 링크를 만듭니다. 링크는 기본적으로 만료되지 않으며, `expires_in_seconds`(60~2592000)를 지정하면 만료를 설정할 수 있습니다. 만료 없는 링크의 공개 메타데이터는 `expires_at: null`을 반환합니다.
 
 ## 웹훅
 

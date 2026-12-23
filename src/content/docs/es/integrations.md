@@ -29,7 +29,11 @@ Apunta clientes compatibles con Audiobookshelf a `https://<host>/abs`. Están di
 
 ## Especificación OpenAPI
 
-La especificación OpenAPI se incluye con el backend (`backend/openapi.json`) para crear scripts, clientes o paneles personalizados contra `/api/v1/...`.
+La especificación OpenAPI se incluye con el backend (`backend/openapi.json`) para crear scripts, clientes o paneles personalizados contra `/api/v1/...`. La interfaz web usa un cliente tipado de `openapi-fetch` generado a partir de esta especificación, y `pnpm openapi:check` verifica que todas las rutas del backend estén documentadas.
+
+## Enlaces públicos para compartir
+
+`POST /api/v1/episodes/{id}/shares` crea un enlace público en `/share/{token}`. Los enlaces no caducan por defecto; indica `expires_in_seconds` (60 a 2592000) para fijar una caducidad. Los metadatos públicos devuelven `expires_at: null` para los enlaces sin caducidad.
 
 ## Webhooks
 

@@ -16,6 +16,7 @@ La maggior parte del comportamento di Mion è controllata da variabili d’ambie
 - `APP_URL`: URL base pubblico dell’istanza (ad esempio `https://mion.example.com`).
 - `DATABASE_URL`: Stringa di connessione SQLite (in Docker per impostazione predefinita punta a `/app/data/db/mion.sqlite`).
 - `POLL_INTERVAL_SECONDS`: Intervallo di fallback dello scheduler di manutenzione integrato (minimo `60`). Normalmente `refresh_interval_minutes` (15–1440 min) dalle Impostazioni si applica senza riavvio; questa variabile è usata quando è `0`.
+- `MAX_PARALLEL_DOWNLOADS`: Numero massimo di download di episodi in parallelo (predefinito `2`). I download aggiuntivi attendono uno slot e vengono rifiutati con `507 INSUFFICIENT_STORAGE` se lo spazio libero su disco non è sufficiente.
 
 ## Sicurezza e recupero degli URL
 
@@ -30,7 +31,7 @@ La maggior parte del comportamento di Mion è controllata da variabili d’ambie
 
 ## Storage e media
 
-Mion memorizza localmente per impostazione predefinita l’audio scaricato e supporta storage di oggetti compatibile S3 (tramite `object_store`) per spostare i file multimediali. Configura le politiche di pulizia dello storage nelle impostazioni per limitare l’uso del disco.
+Mion memorizza localmente per impostazione predefinita l’audio scaricato e supporta storage di oggetti compatibile S3 (tramite `object_store`) per spostare i file multimediali. I download richiedono almeno 16 MB di spazio libero sul volume dei media e controllano la dimensione dichiarata del file prima di scrivere. Configura le politiche di pulizia dello storage nelle impostazioni per limitare l’uso del disco.
 
 ## Trascrizione e ricerca semantica
 

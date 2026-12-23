@@ -16,6 +16,7 @@ A maior parte do comportamento do Mion é controlada por variáveis de ambiente 
 - `APP_URL`: URL base pública da instância (por exemplo `https://mion.example.com`).
 - `DATABASE_URL`: String de conexão SQLite (por padrão, dentro do Docker, aponta para `/app/data/db/mion.sqlite`).
 - `POLL_INTERVAL_SECONDS`: Intervalo de fallback do agendador de manutenção integrado (mínimo `60`). Normalmente `refresh_interval_minutes` (15–1440 min) em Configurações é aplicado sem reinicialização; esta variável é usada quando é `0`.
+- `MAX_PARALLEL_DOWNLOADS`: Número máximo de downloads simultâneos de episódios (padrão `2`). Downloads adicionais aguardam uma vaga e são rejeitados com `507 INSUFFICIENT_STORAGE` quando o espaço livre em disco é insuficiente.
 
 ## Segurança e busca de URLs
 
@@ -30,7 +31,7 @@ A maior parte do comportamento do Mion é controlada por variáveis de ambiente 
 
 ## Armazenamento e mídia
 
-Por padrão, o Mion armazena localmente o áudio baixado e oferece suporte a armazenamento de objetos compatível com S3 (via `object_store`) para desafogar os arquivos de mídia. Configure as políticas de limpeza de armazenamento nas Configurações para limitar o uso de disco.
+Por padrão, o Mion armazena localmente o áudio baixado e oferece suporte a armazenamento de objetos compatível com S3 (via `object_store`) para desafogar os arquivos de mídia. Os downloads exigem pelo menos 16 MB de espaço livre no volume de mídia e verificam o tamanho informado do arquivo antes de gravar. Configure as políticas de limpeza de armazenamento nas Configurações para limitar o uso de disco.
 
 ## Transcrição e busca semântica
 

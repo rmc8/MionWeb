@@ -5,7 +5,7 @@ section: Operations
 order: 5
 ---
 
-Mion está diseñado para requerir poco mantenimiento cuando se autoaloja en Docker.
+Mion está diseñado para requerir poco mantenimiento cuando se autoaloja en Docker. Ambas imágenes de ejecución definen un `HEALTHCHECK` que consulta `/up` cada 30 segundos.
 
 ## Planificador de mantenimiento integrado
 
@@ -13,6 +13,7 @@ Mion está diseñado para requerir poco mantenimiento cuando se autoaloja en Doc
 
 - Actualizaciones de feeds RSS
 - Descargas automáticas de episodios
+- Encolado automático de episodios nuevos según el ajuste de autoencolado de cada pódcast
 - Políticas de limpieza del almacenamiento
 
 No se necesita ningún cron externo.

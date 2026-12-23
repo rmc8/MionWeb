@@ -28,5 +28,6 @@ cd web && pnpm install && pnpm dev
 GitHub Actions esegue:
 
 - Controlli backend e test di integrazione (`cargo check`, `cargo test`)
-- Type-checking web, test unitari e build di produzione
+- Test di aggiornamento delle migrazioni (`scripts/test-migration-upgrade.sh`), che migra in avanti uno schema SQLite più vecchio simulato
+- Type-checking web, test unitari, build di produzione, copertura delle route OpenAPI (`pnpm openapi:check`) e generazione dello schema (`pnpm openapi:gen`)
 - Build di immagini Docker multi-arch (`linux/amd64`, `linux/arm64`) e smoke test dei container su `/api/v1/setup/status`

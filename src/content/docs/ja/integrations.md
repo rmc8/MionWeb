@@ -29,7 +29,11 @@ Audiobookshelf互換クライアントのサーバーURLには`https://<host>/ab
 
 ## OpenAPI仕様
 
-バックエンドに`backend/openapi.json`を同梱しており、`/api/v1/...`を呼ぶカスタムスクリプトやダッシュボード開発に利用できます。
+バックエンドに`backend/openapi.json`を同梱しており、`/api/v1/...`を呼ぶカスタムスクリプトやダッシュボード開発に利用できます。Web UIはこの仕様から生成した`openapi-fetch`の型付きクライアントを使い、`pnpm openapi:check`で全バックエンドルートが仕様に含まれることを検証します。
+
+## 公開共有リンク
+
+`POST /api/v1/episodes/{id}/shares`で`/share/{token}`の公開リンクを発行します。既定は無期限で、`expires_in_seconds`（60〜2592000秒）を指定すると期限付きになります。期限なしリンクの公開メタデータは`expires_at: null`を返します。
 
 ## Webhook
 

@@ -16,6 +16,7 @@ La plupart des comportements de Mion se contrôlent via des variables d’enviro
 - `APP_URL`: URL de base publique de l’instance (par exemple `https://mion.example.com`).
 - `DATABASE_URL`: Chaîne de connexion SQLite (par défaut dans Docker : `/app/data/db/mion.sqlite`).
 - `POLL_INTERVAL_SECONDS`: Intervalle de repli du planificateur de maintenance intégré (minimum `60`). Normalement, `refresh_interval_minutes` (15–1440 min) dans les paramètres s'applique sans redémarrage ; cette variable est utilisée lorsqu'il vaut `0`.
+- `MAX_PARALLEL_DOWNLOADS`: Nombre maximal de téléchargements d’épisodes simultanés (par défaut `2`). Les téléchargements supplémentaires attendent une place, et un téléchargement est refusé avec `507 INSUFFICIENT_STORAGE` si l’espace disque libre est insuffisant.
 
 ## Sécurité et récupération d’URL
 
@@ -30,7 +31,7 @@ La plupart des comportements de Mion se contrôlent via des variables d’enviro
 
 ## Stockage et médias
 
-Mion stocke par défaut les fichiers audio téléchargés en local et prend en charge le stockage objet compatible S3 (via `object_store`) pour décharger les fichiers multimédias. Configurez les politiques de nettoyage du stockage dans les paramètres pour limiter l’espace disque utilisé.
+Mion stocke par défaut les fichiers audio téléchargés en local et prend en charge le stockage objet compatible S3 (via `object_store`) pour décharger les fichiers multimédias. Les téléchargements nécessitent au moins 16 Mo d’espace libre sur le volume multimédia et vérifient la taille annoncée du fichier avant l’écriture. Configurez les politiques de nettoyage du stockage dans les paramètres pour limiter l’espace disque utilisé.
 
 ## Transcription et recherche sémantique
 

@@ -5,7 +5,7 @@ section: Operations
 order: 5
 ---
 
-Mion ist auf einen wartungsarmen Betrieb beim Selbsthosten in Docker ausgelegt.
+Mion ist auf einen wartungsarmen Betrieb beim Selbsthosten in Docker ausgelegt. Beide Runtime-Images definieren einen `HEALTHCHECK`, der alle 30 Sekunden `/up` abfragt.
 
 ## Integrierter Wartungs-Scheduler
 
@@ -13,6 +13,7 @@ Mion ist auf einen wartungsarmen Betrieb beim Selbsthosten in Docker ausgelegt.
 
 - RSS-Feed-Aktualisierungen
 - Automatische Downloads von Folgen
+- Automatisches Einreihen neuer Folgen entsprechend der Auto-Queue-Einstellung des jeweiligen Podcasts
 - Speicher-Bereinigungsrichtlinien
 
 Ein externer Cronjob ist nicht erforderlich.

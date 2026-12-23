@@ -5,7 +5,7 @@ section: Operations
 order: 5
 ---
 
-Mion est conçu pour demander peu de maintenance lorsqu’il est auto-hébergé dans Docker.
+Mion est conçu pour demander peu de maintenance lorsqu’il est auto-hébergé dans Docker. Les deux images d’exécution définissent un `HEALTHCHECK` qui interroge `/up` toutes les 30 secondes.
 
 ## Planificateur de maintenance intégré
 
@@ -13,6 +13,7 @@ Mion est conçu pour demander peu de maintenance lorsqu’il est auto-hébergé 
 
 - L’actualisation des flux RSS
 - Le téléchargement automatique des épisodes
+- La mise en file automatique des nouveaux épisodes selon le paramètre de mise en file automatique de chaque podcast
 - Les politiques de nettoyage du stockage
 
 Aucune tâche cron externe n’est nécessaire.

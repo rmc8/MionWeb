@@ -28,5 +28,6 @@ cd web && pnpm install && pnpm dev
 GitHub Actionsで以下を実行しています。
 
 - バックエンドのビルド・結合テスト（`cargo check`、`cargo test`）
-- Webフロントエンドの型チェック・単体テスト・本番ビルド
+- 旧SQLiteスキーマからのマイグレーションを検証する`scripts/test-migration-upgrade.sh`
+- Webフロントエンドの型チェック・単体テスト・本番ビルド、OpenAPIルート網羅チェック（`pnpm openapi:check`）、型定義生成（`pnpm openapi:gen`）
 - マルチアーキテクチャDockerイメージ（`linux/amd64`、`linux/arm64`）のビルドおよび`/api/v1/setup/status`スモークテスト

@@ -5,7 +5,7 @@ section: Operations
 order: 5
 ---
 
-Mion is designed to be low-maintenance when self-hosted in Docker.
+Mion is designed to be low-maintenance when self-hosted in Docker. Both runtime images define a `HEALTHCHECK` that polls `/up` every 30 seconds.
 
 ## Built-in maintenance scheduler
 
@@ -13,6 +13,7 @@ Mion is designed to be low-maintenance when self-hosted in Docker.
 
 - RSS feed refreshes
 - Automatic episode downloads
+- Automatic queueing of new episodes according to each podcast's auto-queue setting
 - Storage cleanup policies
 
 No external cron job is required.
