@@ -18,7 +18,8 @@ Mion 内置一个 Model Context Protocol（MCP）服务器端点。使用个人 
 - 列出播客、单集、播放列表与播放队列
 - 搜索转写文本并运行语义搜索
 - 查看收听统计并管理队列/收藏
-- 管理单集书签、播放列表、智能播放列表、播放状态与收件箱归档
+- 管理单集书签、播放列表（`update_playlist`、`reorder_playlist`）、智能播放列表（`list_smart_playlists`、`update_smart_playlist`、`delete_smart_playlist`）、播放状态与收件箱归档
+- 管理已关注主持人（`list_hosts`、`list_host_suggestions`、`follow_host`、`unfollow_host`），用 `refresh_podcast`（`force`）强制刷新订阅源，并通过 `list_podcasts` 与 `get_episode` 读取 Podcasting 2.0 `persons`
 
 ## Mopidy 插件（`mopidy-mion/`）
 
@@ -40,6 +41,26 @@ Mion 内置一个 Model Context Protocol（MCP）服务器端点。使用个人 
 
 `GET /api/v1/bookmarks` 列出所有单集的书签。`/api/v1/episodes/{id}/bookmarks` 支持列出、创建、更新备注和删除单集的书签。`POST /api/v1/bookmarks/import` 从 `/bookmarks` 页面导出的 JSON 导入书签，并按 GUID 或 ID 匹配单集。
 
+## Podcast Index 趋势
+
+配置 Podcast Index 凭据后，`GET /api/v1/podcasts/podcastindex/trending` 返回趋势播客；`lang`、`cat` 和 `limit` 为可选参数。“发现”中提供“趋势”标签页。
+
+## HTTPS 订阅源升级
+
+`GET /api/v1/podcasts/https-upgrades` 列出 HTTPS 版本可提供有效订阅源的已订阅 HTTP 订阅源（结果缓存一天）。`POST /api/v1/podcasts/{id}/upgrade-url` 将播客切换到该 URL。“发现”预览会给出 `https_url` 建议，“播客”列表提供切换 HTTPS 操作。
+
+## 外部播放器交接
+
+`POST /api/v1/episodes/{id}/external-url` 返回有效期一小时的签名媒体 URL。`GET /api/v1/external/media/{episode_id}?token=...` 无需 API 密钥即可支持 Range 串流；令牌仅限该用户和该单集。单集菜单和页面提供“在外部播放器中打开”。YouTube 单集除外。
+
+## 移动端配对（MionMobile）
+
+在设置中创建 API 密钥时，会显示服务器 URL 以及供 MionMobile 扫描的 `mion://pair?url=...&api_key=...` 二维码。服务器 URL 使用当前源站和 `BASE_PATH`。
+
+## 双向同步 API
+
+MionMobile 等同步客户端可使用 `GET /api/v1/listening-events`、带 `client_event_id` 去重的 `POST /api/v1/listening-events` 以及包含 `server_time_ms`（用于时钟偏差补偿）的 `GET /api/v1/progress`。
+
 ## Webhook
 
-可在设置中配置出站 Webhook，以便在新单集或任务完成等事件发生时接收通知，并附带一个内置的测试按钮。
+可在设置中为新单集、源错误或 `download_failed` 等事件配置出站 Webhook，支持测试按钮、HMAC-SHA256 签名（`X-Mion-Timestamp` / `X-Mion-Signature`）、自定义 `webhook_payload_template` 及多目标 `apprise_urls` 推送。

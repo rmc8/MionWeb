@@ -18,7 +18,8 @@ O Mion inclui um endpoint de servidor Model Context Protocol (MCP) integrado. Co
 - Listar podcasts, episódios, playlists e a fila de reprodução
 - Pesquisar transcrições e executar busca semântica
 - Consultar estatísticas de escuta e gerenciar fila/favoritos
-- Gerenciar marcadores de episódios, playlists, playlists inteligentes, estado de reprodução e arquivamento da caixa de entrada
+- Gerenciar marcadores de episódios, playlists (`update_playlist`, `reorder_playlist`), playlists inteligentes (`list_smart_playlists`, `update_smart_playlist`, `delete_smart_playlist`), estado de reprodução e arquivamento da caixa de entrada
+- Gerenciar hosts seguidos (`list_hosts`, `list_host_suggestions`, `follow_host`, `unfollow_host`), forçar a atualização de feeds com `refresh_podcast` (`force`) e ler `persons` do Podcasting 2.0 em `list_podcasts` e `get_episode`
 
 ## Plugin Mopidy (`mopidy-mion/`)
 
@@ -40,6 +41,26 @@ Uma especificação OpenAPI está incluída no backend (`backend/openapi.json`) 
 
 `GET /api/v1/bookmarks` lista marcadores de todos os episódios. `/api/v1/episodes/{id}/bookmarks` permite listar, criar, atualizar notas e excluir marcadores de um episódio. `POST /api/v1/bookmarks/import` importa marcadores do JSON exportado na página `/bookmarks`, associando episódios por GUID ou ID.
 
+## Tendências do Podcast Index
+
+Com as credenciais do Podcast Index configuradas, `GET /api/v1/podcasts/podcastindex/trending` retorna podcasts em alta; `lang`, `cat` e `limit` são opcionais. Descobrir inclui uma aba Tendências.
+
+## Upgrades de feeds para HTTPS
+
+`GET /api/v1/podcasts/https-upgrades` lista feeds HTTP assinados cuja versão HTTPS serve um feed válido (os resultados ficam em cache por um dia). `POST /api/v1/podcasts/{id}/upgrade-url` troca um podcast para essa URL. As prévias de Descobrir incluem sugestões `https_url` e a lista de Podcasts oferece a ação de trocar para HTTPS.
+
+## Entrega a player externo
+
+`POST /api/v1/episodes/{id}/external-url` retorna uma URL de mídia assinada válida por uma hora. `GET /api/v1/external/media/{episode_id}?token=...` transmite o episódio com suporte a Range sem chave de API; o token é limitado ao usuário e ao episódio. Menus e páginas de episódio oferecem "Abrir em player externo". Episódios do YouTube são excluídos.
+
+## Pareamento móvel (MionMobile)
+
+Criar uma chave de API nas Configurações mostra a URL do servidor e um QR code que codifica `mion://pair?url=...&api_key=...` para o MionMobile escanear. A URL do servidor usa a origem atual e `BASE_PATH`.
+
+## API de sincronização bidirecional
+
+MionMobile e outros clientes podem usar `GET /api/v1/listening-events`, `POST /api/v1/listening-events` (com deduplicação por `client_event_id`) e `GET /api/v1/progress` (com `server_time_ms` para compensação de relógio).
+
 ## Webhooks
 
-Configure webhooks de saída nas Configurações para receber notificações de eventos como novos episódios ou tarefas concluídas, com um botão de teste integrado.
+Configure webhooks de saída nas Configurações para eventos como novos episódios, erros de feed ou `download_failed`, com botão de teste, assinatura HMAC-SHA256 (`X-Mion-Timestamp` / `X-Mion-Signature`), `webhook_payload_template` personalizado e entrega multidestino `apprise_urls`.

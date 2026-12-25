@@ -17,6 +17,8 @@ Mion 在 Docker 中自架時設計為低維護成本。兩個執行階段映像�
 - 向訂閱者與已追蹤主持人發送新單集的 Web Push 通知
 - 儲存清理原則
 
+RSS 更新使用依 Podcast 自適應的間隔（`podcasts.fetch_interval_seconds`，依近期發佈節奏計算 1～24 小時）。排程器會略過 `next_fetch_at` 尚未到期的摘要；開啟 Podcast 頁面時，若上次取得已超過一小時則會更新（回應中的 `refreshing`）。
+
 不需要外部 cron 工作。
 
 ## 資料庫與遷移
@@ -24,7 +26,13 @@ Mion 在 Docker 中自架時設計為低維護成本。兩個執行階段映像�
 - 預設後端：WAL 模式的 SQLite（`/app/data/db/mion.sqlite`）。
 - 選用功能旗標：PostgreSQL 部署使用 `postgres`。
 - Docker 進入點會在啟動伺服器前自動執行待處理的遷移。
+- v0.1.13 新增 `listening_events.client_event_id`（`0001_01_01_000037`）以及 `password_reset_tokens`、`passkey_credentials` 資料表（`0001_01_01_000038`）。
+- v0.1.11 新增唯一的 `users.oidc_sub`（`0001_01_01_000035`）與 `podcasts.fetch_interval_seconds`（`0001_01_01_000036`）；沒有 `oidc_sub` 的現有 OIDC 帳號不會依電子郵件關聯。
 - 降級注意：v0.1.10 的遷移 `0001_01_01_000033` 將 `abs_bookmarks` 合併進 `episode_bookmarks` 並刪除舊表。升級後降級到 v0.1.9 或更低版本，會導致 Audiobookshelf 書籤端點無法運作。
+
+## 監控與功能狀態
+
+`GET /metrics` 以 Prometheus 格式提供執行個體健康狀態、Podcast/YouTube 同步數量、媒體用量與資料庫大小。管理員可查詢 `GET /api/v1/system/features` 或檢視設定中的功能狀態卡片。
 
 ## 備份
 
@@ -39,3 +47,5 @@ Mion 每天使用 `VACUUM INTO` 寫入一份一致的 SQLite 快照，並在 `<D
 - **缺少 `APP_KEY` 警告**：在對外公開伺服器前，請將 `APP_KEY` 設為 base64 編碼的 32 位元組隨機金鑰。
 - **綁定掛載權限錯誤**：請確保掛載的主機目錄可由 UID/GID `1000:1000` 寫入。
 - **內部 Qdrant/Ollama 無法連線**：指向迴路或區網路徑時，請設定 `ALLOW_PRIVATE_URLS=true`。
+- **播放失敗**：設定 → 診斷會顯示伺服器版本、用戶端資訊以及最近的 API、播放與視窗錯誤，並可複製診斷資訊。播放失敗對話框會區分混合內容、重新導向/CORS/Referer、網路與解碼錯誤，並提供重試、下載並播放、在外部播放器中開啟操作。
+- **鍵盤快捷鍵**：按 `?`（或頁首的鍵盤按鈕）可查看播放、快進/跳轉、書籤（`B`）、搜尋（`/`）與說明快捷鍵。

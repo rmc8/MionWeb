@@ -9,7 +9,7 @@ La plupart des comportements de Mion se contrôlent via des variables d’enviro
 
 ## Variables d’environnement principales
 
-- `APP_KEY`: Clé aléatoire de 32 octets au format `base64:...` (obligatoire en production).
+- `APP_KEY`: Clé aléatoire de 32 octets au format `base64:...` (obligatoire en production). Chiffre aussi les secrets serveur (clés API, clé privée VAPID, secret webhook et mot de passe SMTP) avec `enc:v1:` Encrypt-then-MAC ; les anciennes valeurs en clair restent lisibles.
 - `TZ`: Identifiant de fuseau horaire (par exemple `UTC` ou `Asia/Tokyo`).
 - `SERVER_HOST`: Adresse d’écoute (par défaut `0.0.0.0` dans les images Docker).
 - `SERVER_PORT`: Port d’écoute (par défaut `8000` dans les images Docker).
@@ -24,14 +24,18 @@ La plupart des comportements de Mion se contrôlent via des variables d’enviro
 
 ## Authentification (OIDC et MFA)
 
-- SSO OIDC (Authorization Code + PKCE S256)
+- SSO OIDC (Authorization Code + PKCE S256), avec vérification des signatures des jetons d’identité via JWKS, contrôle de `iss` / `aud` / `exp` / `nonce` et liaison des comptes par `users.oidc_sub` (aucune association des comptes existants par e-mail seul)
 - Authentification à deux facteurs TOTP (avec protection contre les rejeux)
+- Passkeys (WebAuthn ES256) pour la connexion sans mot de passe, gérés dans Paramètres → Sécurité
+- Réinitialisation du mot de passe par SMTP (`AUTH PLAIN`, client pur Rust, `POST /api/v1/settings/smtp/test`, `POST /api/v1/auth/password/forgot`, `POST /api/v1/auth/password/reset`)
 - Clés API à usage unique (limitées aux comptes utilisateurs, utilisées par MCP et les outils externes)
 - Authentification optionnelle par en-tête de proxy inverse (`PROXY_AUTH_ENABLED=true` ; nom d’en-tête via `PROXY_AUTH_HEADER`, par défaut `x-forwarded-user`). À activer uniquement derrière un proxy de confiance qui supprime les en-têtes d’identité fournis par le client.
 
 ## Stockage et médias
 
 Mion stocke par défaut les fichiers audio téléchargés en local et prend en charge le stockage objet compatible S3 (via `object_store`) pour décharger les fichiers multimédias. Les téléchargements nécessitent au moins 16 Mo d’espace libre sur le volume multimédia et vérifient la taille annoncée du fichier avant l’écriture. Configurez les politiques de nettoyage du stockage dans les paramètres pour limiter l’espace disque utilisé.
+
+Si un flux n’a pas d’image de couverture, Mion la cherche sur le site du podcast (`apple-touch-icon`, logo JSON-LD, `og:image`, plus grande icône, puis `/favicon.ico`) au maximum une fois par jour et par podcast, limité au même hôte ou aux hôtes publics ; la couverture existante est conservée si rien n’est trouvé.
 
 ## Notifications push du navigateur
 

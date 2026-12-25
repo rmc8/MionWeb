@@ -18,7 +18,8 @@ Mion includes a built-in Model Context Protocol (MCP) server endpoint. Using a p
 - List podcasts, episodes, playlists, and the playback queue
 - Search transcripts and run semantic search
 - Inspect listening stats and manage queue/favorites
-- Manage episode bookmarks, playlists, smart playlists, played state, and inbox archiving
+- Manage episode bookmarks, playlists (`update_playlist`, `reorder_playlist`), smart playlists (`list_smart_playlists`, `update_smart_playlist`, `delete_smart_playlist`), played state, and inbox archiving
+- Manage followed hosts (`list_hosts`, `list_host_suggestions`, `follow_host`, `unfollow_host`), force feed refreshes with `refresh_podcast` (`force`), and read Podcasting 2.0 `persons` from `list_podcasts` and `get_episode`
 
 ## Mopidy plugin (`mopidy-mion/`)
 
@@ -40,6 +41,26 @@ An OpenAPI spec is bundled with the backend (`backend/openapi.json`) for buildin
 
 `GET /api/v1/bookmarks` lists bookmarks across episodes. `/api/v1/episodes/{id}/bookmarks` supports listing, creating, updating notes, and deleting bookmarks for an episode. `POST /api/v1/bookmarks/import` imports bookmarks from JSON exported on the `/bookmarks` page, matching episodes by GUID or ID.
 
+## Podcast Index trending
+
+With Podcast Index credentials configured, `GET /api/v1/podcasts/podcastindex/trending` returns trending podcasts; `lang`, `cat`, and `limit` are optional. Discover includes a Trending tab.
+
+## HTTPS feed upgrades
+
+`GET /api/v1/podcasts/https-upgrades` lists subscribed HTTP feeds whose HTTPS counterpart serves a valid feed (results are cached for a day). `POST /api/v1/podcasts/{id}/upgrade-url` switches a podcast to it. Discover previews include `https_url` suggestions, and the Podcasts list offers an HTTPS switch action.
+
+## External player handoff
+
+`POST /api/v1/episodes/{id}/external-url` returns a signed media URL valid for one hour. `GET /api/v1/external/media/{episode_id}?token=...` streams the episode with Range support without an API key; the token is scoped to the user and episode. Episode menus and pages offer "Open in external player". YouTube episodes are excluded.
+
+## Mobile pairing (MionMobile)
+
+Creating an API key in Settings shows the server URL and a QR code encoding `mion://pair?url=...&api_key=...` for MionMobile to scan. The server URL uses the current origin and `BASE_PATH`.
+
+## Bidirectional sync API
+
+MionMobile and other sync clients can use `GET /api/v1/listening-events`, `POST /api/v1/listening-events` (with `client_event_id` deduplication), and `GET /api/v1/progress` (including `server_time_ms` for clock-skew compensation).
+
 ## Webhooks
 
-Configure outbound webhooks in Settings to receive notifications on events such as new episodes or completed jobs, with a built-in test button.
+Configure outbound webhooks in Settings to receive notifications on events such as new episodes, feed errors, or `download_failed`, with a built-in test button, optional HMAC-SHA256 signing (`X-Mion-Timestamp` / `X-Mion-Signature`), custom `webhook_payload_template`, and multi-target `apprise_urls` delivery.

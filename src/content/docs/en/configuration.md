@@ -9,7 +9,7 @@ Most Mion behavior is controlled via environment variables and in-app server set
 
 ## Core environment variables
 
-- `APP_KEY`: Random 32-byte key in `base64:...` format (required in production).
+- `APP_KEY`: Random 32-byte key in `base64:...` format (required in production). Also encrypts stored server secrets (API keys, VAPID private key, webhook secret, and SMTP password) with `enc:v1:` Encrypt-then-MAC; legacy plaintext values remain readable.
 - `TZ`: Timezone identifier (for example `UTC` or `Asia/Tokyo`).
 - `SERVER_HOST`: Bind address (default `0.0.0.0` in Docker images).
 - `SERVER_PORT`: Listen port (default `8000` in Docker images).
@@ -24,14 +24,18 @@ Most Mion behavior is controlled via environment variables and in-app server set
 
 ## Authentication (OIDC & MFA)
 
-- OIDC SSO (Authorization Code + PKCE S256)
+- OIDC SSO (Authorization Code + PKCE S256), verifying ID token signatures via JWKS with `iss` / `aud` / `exp` / `nonce` checks and binding accounts by `users.oidc_sub` (email-only matching to existing accounts is not used)
 - TOTP two-factor authentication (with replay protection)
+- Passkeys (WebAuthn ES256) for passwordless sign-in, managed in Settings → Security
+- SMTP email password reset flow (`POST /api/v1/auth/password/forgot`, `POST /api/v1/auth/password/reset`) with a pure-Rust async client (`AUTH PLAIN`) and `POST /api/v1/settings/smtp/test`
 - One-time API keys (scoped to user accounts, used by MCP / external tools)
 - Optional reverse-proxy header authentication (`PROXY_AUTH_ENABLED=true`; header name via `PROXY_AUTH_HEADER`, default `x-forwarded-user`). Enable only behind a trusted proxy that removes client-supplied identity headers.
 
 ## Storage & media
 
 Mion stores downloaded audio locally by default and supports S3-compatible object storage (via `object_store`) for offloading media files. Downloads require at least 16 MB of free space on the media volume and check the announced file size before writing. Configure storage cleanup policies in Settings to cap disk usage.
+
+When a feed has no cover image, Mion looks for one on the podcast website (`apple-touch-icon`, JSON-LD logo, `og:image`, largest icon, then `/favicon.ico`) at most once per day per podcast, limited to the same host or public hosts; existing covers are kept when nothing is found.
 
 ## Browser push notifications
 

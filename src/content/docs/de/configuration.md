@@ -9,7 +9,7 @@ Das meiste Verhalten von Mion wird über Umgebungsvariablen und Servereinstellun
 
 ## Zentrale Umgebungsvariablen
 
-- `APP_KEY`: Zufälliger 32-Byte-Schlüssel im Format `base64:...` (in der Produktion erforderlich).
+- `APP_KEY`: Zufälliger 32-Byte-Schlüssel im Format `base64:...` (in der Produktion erforderlich). Verschlüsselt auch gespeicherte Server-Geheimnisse (API-Schlüssel, VAPID-Privatschlüssel, Webhook-Geheimnis und SMTP-Passwort) mit `enc:v1:` Encrypt-then-MAC; ältere Klartextwerte bleiben lesbar.
 - `TZ`: Zeitzonen-Kennung (z. B. `UTC` oder `Asia/Tokyo`).
 - `SERVER_HOST`: Bind-Adresse (Standard `0.0.0.0` in Docker-Images).
 - `SERVER_PORT`: Listen-Port (Standard `8000` in Docker-Images).
@@ -24,14 +24,18 @@ Das meiste Verhalten von Mion wird über Umgebungsvariablen und Servereinstellun
 
 ## Authentifizierung (OIDC & MFA)
 
-- OIDC-SSO (Authorization Code + PKCE S256)
+- OIDC-SSO (Authorization Code + PKCE S256) mit Signaturprüfung der ID-Tokens per JWKS, Prüfung von `iss` / `aud` / `exp` / `nonce` und Bindung der Konten an `users.oidc_sub` (eine Zuordnung bestehender Konten nur per E-Mail findet nicht statt)
 - TOTP-Zwei-Faktor-Authentifizierung (mit Replay-Schutz)
+- Passkeys (WebAuthn ES256) für passwortlose Anmeldung, verwaltet unter Einstellungen → Sicherheit
+- SMTP-Passwort-Reset (`AUTH PLAIN`, reiner Rust-Client, `POST /api/v1/settings/smtp/test`, `POST /api/v1/auth/password/forgot`, `POST /api/v1/auth/password/reset`)
 - Einmalige API-Schlüssel (kontogebunden, genutzt von MCP / externen Tools)
 - Optionale Authentifizierung per Reverse-Proxy-Header (`PROXY_AUTH_ENABLED=true`; Headername über `PROXY_AUTH_HEADER`, Standard `x-forwarded-user`). Nur hinter einem vertrauenswürdigen Proxy aktivieren, der clientseitige Identitätsheader entfernt.
 
 ## Speicher & Medien
 
 Mion speichert heruntergeladene Audiodateien standardmäßig lokal und unterstützt S3-kompatiblen Objektspeicher (über `object_store`), um Mediendateien auszulagern. Downloads benötigen mindestens 16 MB freien Speicher auf dem Medienvolume und prüfen vor dem Schreiben die angekündigte Dateigröße. Konfiguriere Speicher-Bereinigungsrichtlinien in den Einstellungen, um die Festplattennutzung zu begrenzen.
+
+Wenn ein Feed kein Coverbild hat, sucht Mion auf der Website des Podcasts (`apple-touch-icon`, JSON-LD-Logo, `og:image`, größtes Icon, dann `/favicon.ico`) höchstens einmal pro Tag und Podcast, beschränkt auf den gleichen Host oder öffentliche Hosts; vorhandene Cover bleiben erhalten, wenn nichts gefunden wird.
 
 ## Browser-Push-Benachrichtigungen
 

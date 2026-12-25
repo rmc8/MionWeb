@@ -9,7 +9,7 @@ order: 3
 
 ## 主な環境変数
 
-- `APP_KEY`: ランダムな32バイト鍵（`base64:...`形式、本番環境では必須）。
+- `APP_KEY`: ランダムな32バイト鍵（`base64:...`形式、本番環境では必須）。保存されたサーバーシークレット（APIキー、VAPID秘密鍵、Webhookシークレット、SMTPパスワード）の`enc:v1:`（Encrypt-then-MAC）暗号化にも使われます。既存の平文値も引き続き読み込めます。
 - `TZ`: タイムゾーン（例: `UTC`、`Asia/Tokyo`）。
 - `SERVER_HOST`: バインドアドレス（Dockerイメージのデフォルトは`0.0.0.0`）。
 - `SERVER_PORT`: 待受ポート（Dockerイメージのデフォルトは`8000`）。
@@ -24,14 +24,18 @@ order: 3
 
 ## 認証（OIDC・MFA）
 
-- OIDC SSO（Authorization Code + PKCE S256）
+- OIDC SSO（Authorization Code + PKCE S256）。IDトークンの署名をJWKSで検証し、`iss`／`aud`／`exp`／`nonce`を確認したうえで、アカウントを`users.oidc_sub`へ紐付けます（既存アカウントとのメールアドレスのみによる照合は行いません）。
 - TOTP二要素認証（再利用防止付き）
+- Passkeys（WebAuthn ES256）によるパスワードレスサインイン（設定画面の「セキュリティ」で管理）
+- SMTPメールによるパスワードリセット（`AUTH PLAIN`対応の純Rust非同期クライアント、`POST /api/v1/settings/smtp/test`、`POST /api/v1/auth/password/forgot`、`POST /api/v1/auth/password/reset`）
 - ワンタイムAPIキー（MCP・外部ツール連携用）
 - 任意のリバースプロキシヘッダー認証（`PROXY_AUTH_ENABLED=true`、ヘッダー名は`PROXY_AUTH_HEADER`で変更でき既定は`x-forwarded-user`）。クライアントのIDヘッダーを除去する信頼できるプロキシの背後でのみ有効にします。
 
 ## ストレージとメディア
 
 デフォルトではダウンロードした音声をローカルに保存します。`object_store`経由のS3互換ストレージにも対応し、設定画面の自動クリーンアップポリシーでディスク容量を制限できます。ダウンロードにはメディアボリュームの空き容量が16MB以上必要で、書き込み前にファイルサイズを確認します。
+
+フィードにカバー画像がない場合、番組サイトの`apple-touch-icon`、JSON-LDのロゴ、`og:image`、最大のアイコン、`/favicon.ico`の順で代替を探します。同一ホストまたは公開ホストに限定し、番組ごとに1日1回まで試します。見つからない場合は既存のカバー画像を維持します。
 
 ## ブラウザPush通知
 

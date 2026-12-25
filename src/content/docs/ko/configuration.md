@@ -9,7 +9,7 @@ Mion의 대부분 동작은 환경 변수와 앱 내 서버 설정으로 제어�
 
 ## 핵심 환경 변수
 
-- `APP_KEY`: `base64:...` 형식의 무작위 32바이트 키(프로덕션에서는 필수).
+- `APP_KEY`: `base64:...` 형식의 무작위 32바이트 키(프로덕션에서는 필수). 서버 시크릿(API 키, VAPID 개인 키, Webhook 시크릿, SMTP 비밀번호)을 `enc:v1:` Encrypt-then-MAC으로 암호화하는 데에도 사용되며, 기존 평문 값은 계속 읽을 수 있습니다.
 - `TZ`: 시간대 식별자(예: `UTC`, `Asia/Tokyo`).
 - `SERVER_HOST`: 바인드 주소(Docker 이미지 기본값 `0.0.0.0`).
 - `SERVER_PORT`: 수신 포트(Docker 이미지 기본값 `8000`).
@@ -24,14 +24,18 @@ Mion의 대부분 동작은 환경 변수와 앱 내 서버 설정으로 제어�
 
 ## 인증(OIDC 및 MFA)
 
-- OIDC SSO(Authorization Code + PKCE S256)
+- OIDC SSO(Authorization Code + PKCE S256): JWKS로 ID 토큰 서명을 검증하고 `iss` / `aud` / `exp` / `nonce`를 확인하며, 계정을 `users.oidc_sub`로 연결합니다(기존 계정과 이메일만으로 일치시키지 않음)
 - TOTP 2단계 인증(재전송 공격 방지 포함)
+- Passkeys(WebAuthn ES256) 비밀번호 없는 로그인(Settings → Security에서 관리)
+- SMTP 이메일 비밀번호 재설정(`AUTH PLAIN` 순수 Rust 클라이언트, `POST /api/v1/settings/smtp/test`, `POST /api/v1/auth/password/forgot`, `POST /api/v1/auth/password/reset`)
 - 일회용 API 키(사용자 계정에 범위 지정, MCP / 외부 도구에서 사용)
 - 선택적 리버스 프록시 헤더 인증(`PROXY_AUTH_ENABLED=true`, 헤더 이름은 `PROXY_AUTH_HEADER`, 기본값 `x-forwarded-user`). 클라이언트가 보낸 신원 헤더를 제거하는 신뢰할 수 있는 프록시 뒤에서만 활성화하세요.
 
 ## 스토리지 및 미디어
 
 Mion은 기본적으로 다운로드한 오디오를 로컬에 저장하며, 미디어 파일 분산을 위해 S3 호환 객체 스토리지(`object_store` 경유)를 지원합니다. 다운로드에는 미디어 볼륨의 여유 공간이 16MB 이상 필요하며, 쓰기 전에 파일 크기를 확인합니다. Settings에서 스토리지 정리 정책을 설정해 디스크 사용량을 제한할 수 있습니다.
+
+피드에 커버 이미지가 없으면 Mion이 팟캐스트 웹사이트에서 `apple-touch-icon`, JSON-LD 로고, `og:image`, 가장 큰 아이콘, `/favicon.ico` 순으로 찾습니다. 동일 호스트 또는 공개 호스트로 제한해 팟캐스트당 하루 최대 한 번 시도하며, 찾지 못하면 기존 커버를 유지합니다.
 
 ## 브라우저 푸시 알림
 

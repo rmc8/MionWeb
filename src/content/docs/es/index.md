@@ -10,7 +10,7 @@ Mion es un servidor de pódcast y reproductor web autoalojado construido con Rus
 ## Por dónde empezar
 
 - **Primeros pasos**: Despliega Mion con Docker Compose, configura `APP_KEY` y `TZ` y verifica el primer arranque.
-- **Notas de lanzamiento**: Revisa los cambios de `v0.1.10` a `v0.1.0`.
+- **Notas de lanzamiento**: Revisa los cambios de `v0.1.13` a `v0.1.0`.
 
 ## Arquitectura
 

@@ -17,6 +17,8 @@ Mion est conçu pour demander peu de maintenance lorsqu’il est auto-hébergé 
 - Notifications push pour les nouveaux épisodes aux abonnés et aux hôtes suivis
 - Les politiques de nettoyage du stockage
 
+Les actualisations RSS utilisent des intervalles adaptatifs par podcast (`podcasts.fetch_interval_seconds`, 1 à 24 heures selon le rythme récent de publication). Le planificateur ignore les flux dont `next_fetch_at` est dans le futur, et l’ouverture d’une page de podcast actualise les flux récupérés depuis plus d’une heure (`refreshing` dans la réponse).
+
 Aucune tâche cron externe n’est nécessaire.
 
 ## Base de données et migrations
@@ -24,7 +26,13 @@ Aucune tâche cron externe n’est nécessaire.
 - Backend par défaut : SQLite en mode WAL (`/app/data/db/mion.sqlite`).
 - Option facultative : `postgres` pour les déploiements PostgreSQL.
 - Les points d’entrée Docker exécutent automatiquement les migrations en attente avant de démarrer le serveur.
+- v0.1.13 ajoute `listening_events.client_event_id` (`0001_01_01_000037`) ainsi que les tables `password_reset_tokens` et `passkey_credentials` (`0001_01_01_000038`).
+- v0.1.11 ajoute un `users.oidc_sub` unique (`0001_01_01_000035`) et `podcasts.fetch_interval_seconds` (`0001_01_01_000036`) ; les comptes OIDC existants sans `oidc_sub` ne sont pas liés par e-mail.
 - Note de rétrogradation : la migration `0001_01_01_000033` de v0.1.10 fusionne `abs_bookmarks` dans `episode_bookmarks` et supprime l’ancienne table. Si vous rétrogradez vers v0.1.9 ou antérieur après la mise à jour, les endpoints de marque-pages Audiobookshelf cessent de fonctionner.
+
+## Supervision et état des fonctionnalités
+
+`GET /metrics` expose des métriques Prometheus (santé de l’instance, synchronisation podcasts/YouTube, espace média et taille de la base). Les administrateurs peuvent consulter `GET /api/v1/system/features` ou la carte d’état dans les Paramètres.
 
 ## Sauvegardes
 
@@ -39,3 +47,5 @@ Lorsque vous passez Mion derrière un proxy en interne (par exemple depuis un au
 - **Avertissement `APP_KEY` manquant** : Définissez `APP_KEY` avec une clé aléatoire de 32 octets encodée en base64 avant d’exposer le serveur.
 - **Erreurs de permission de montage** : Vérifiez que les répertoires hôtes montés sont accessibles en écriture par l’UID/GID `1000:1000`.
 - **Qdrant/Ollama internes inaccessibles** : Définissez `ALLOW_PRIVATE_URLS=true` lorsqu’ils pointent vers des points de terminaison en loopback ou sur le réseau local.
+- **Échecs de lecture** : Paramètres → Diagnostic affiche la version du serveur, les informations du client et les erreurs récentes d’API, de lecture et de fenêtre, avec une action pour copier le diagnostic. La boîte d’échec de lecture classe les erreurs de contenu mixte, de redirection/CORS/Referer, de réseau et de décodage et propose de réessayer, de télécharger et lire ou d’ouvrir dans un lecteur externe.
+- **Raccourcis clavier** : Appuyez sur `?` (ou sur le bouton clavier de l’en-tête) pour afficher les raccourcis de lecture, saut, marque-page (`B`), recherche (`/`) et aide.

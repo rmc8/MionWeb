@@ -17,6 +17,8 @@ Mion is designed to be low-maintenance when self-hosted in Docker. Both runtime 
 - Web Push notifications for new episodes to subscribers and followed hosts
 - Storage cleanup policies
 
+RSS refreshes use adaptive per-podcast intervals (`podcasts.fetch_interval_seconds`, 1–24 hours from recent publish cadence). The scheduler skips feeds whose `next_fetch_at` is in the future, and opening a podcast page refreshes feeds last fetched more than an hour ago (`refreshing` in the response).
+
 No external cron job is required.
 
 ## Database & migrations
@@ -24,7 +26,13 @@ No external cron job is required.
 - Default backend: SQLite in WAL mode (`/app/data/db/mion.sqlite`).
 - Optional feature flag: `postgres` for PostgreSQL deployments.
 - Docker entrypoints run pending migrations automatically before starting the server.
+- v0.1.13 adds `listening_events.client_event_id` (`0001_01_01_000037`) and the `password_reset_tokens` and `passkey_credentials` tables (`0001_01_01_000038`).
+- v0.1.11 adds a unique `users.oidc_sub` (`0001_01_01_000035`) and `podcasts.fetch_interval_seconds` (`0001_01_01_000036`); existing OIDC accounts without an `oidc_sub` are not linked by email.
 - Downgrade note: v0.1.10 migration `0001_01_01_000033` merges `abs_bookmarks` into `episode_bookmarks` and drops the legacy table. If you downgrade to v0.1.9 or earlier after upgrading, Audiobookshelf bookmark endpoints stop working.
+
+## Monitoring & feature status
+
+`GET /metrics` exposes Prometheus exposition format metrics for instance health, podcast/YouTube sync counts, media usage, and database size. Admins can query `GET /api/v1/system/features` or inspect the Feature Status card in Settings.
 
 ## Backups
 
@@ -39,3 +47,5 @@ When proxying Mion internally (for example from another container), ensure the `
 - **Missing `APP_KEY` warning**: Set `APP_KEY` to a base64-encoded 32-byte random key before exposing the server.
 - **Bind mount permission errors**: Ensure mounted host directories are writable by UID/GID `1000:1000`.
 - **Internal Qdrant/Ollama unreachable**: Set `ALLOW_PRIVATE_URLS=true` when pointing to loopback or LAN endpoints.
+- **Playback failures**: Settings → Diagnostics shows server version, client info, and recent API, playback, and window errors with a copy action. The playback failure dialog classifies mixed-content, redirect/CORS/Referer, network, and decode errors and offers retry, download-and-play, and external-player actions.
+- **Keyboard shortcuts**: Press `?` (or the header keyboard button) for playback, skip, bookmark (`B`), search (`/`), and help shortcuts.
