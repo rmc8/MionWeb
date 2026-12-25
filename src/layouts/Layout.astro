@@ -10,6 +10,8 @@ import {
 } from "@/components/starwind/native-select";
 import { ThemeToggle } from "@/components/starwind/theme-toggle";
 import { getReleasesCopy } from "@/i18n/releases";
+import { isMobileLocale, mobileCopy } from "@/i18n/mobile";
+import { privacyCopy } from "@/i18n/privacy";
 import {
     getAssetPath,
     getBasePath,
@@ -25,9 +27,19 @@ interface Props {
     locale?: Locale;
     title?: string;
     description?: string;
+    /** Set false on sub-pages so header anchors return to the locale home first. */
+    homeAnchors?: boolean;
+    /** Explicit alternates for pages that exist in only some locales. */
+    alternates?: { locale: Locale; href: string }[];
 }
 
-const { locale = defaultLocale, title, description } = Astro.props;
+const {
+    locale = defaultLocale,
+    title,
+    description,
+    homeAnchors = true,
+    alternates,
+} = Astro.props;
 const t = getDictionary(locale);
 const localeConfig = getLocaleConfig(locale);
 const pageTitle = title ?? t.meta.title;
@@ -39,6 +51,21 @@ const releasesCopy = getReleasesCopy(locale);
 const docsUrl = `${getLocalePath(locale)}docs/`;
 const docsNavLabel = locale === "ja" ? "ドキュメント" : "Docs";
 const releasesUrl = `${getLocalePath(locale)}releases/`;
+const mobileEnabled = isMobileLocale(locale);
+const mobileLabel = mobileEnabled ? mobileCopy[locale].navLabel : "";
+const privacyLabel = mobileEnabled ? privacyCopy[locale].navLabel : "";
+const mobileUrl = `${getLocalePath(locale)}mobile/`;
+const privacyUrl = `${mobileUrl}privacy/`;
+const anchorBase = homeAnchors ? "" : getLocalePath(locale);
+const alternateLinks =
+    alternates ??
+    localeConfigs.map((config) => ({
+        locale: config.code,
+        href: getLocalePath(config.code),
+    }));
+const defaultAlternateHref =
+    alternateLinks.find((item) => item.locale === defaultLocale)?.href ??
+    getLocalePath(defaultLocale);
 ---
 
 <!doctype html>
@@ -56,17 +83,17 @@ const releasesUrl = `${getLocalePath(locale)}releases/`;
             content={localeConfig.htmlLang.replace("-", "_")}
         />
         <link rel="icon" type="image/svg+xml" href={iconUrl} />
-        {localeConfigs.map((config) => (
+        {alternateLinks.map((alternate) => (
             <link
                 rel="alternate"
-                hreflang={config.htmlLang}
-                href={new URL(getLocalePath(config.code), Astro.site ?? Astro.url.origin).toString()}
+                hreflang={getLocaleConfig(alternate.locale).htmlLang}
+                href={new URL(alternate.href, Astro.site ?? Astro.url.origin).toString()}
             />
         ))}
         <link
             rel="alternate"
             hreflang="x-default"
-            href={new URL(getLocalePath(defaultLocale), Astro.site ?? Astro.url.origin).toString()}
+            href={new URL(defaultAlternateHref, Astro.site ?? Astro.url.origin).toString()}
         />
         <title>{pageTitle}</title>
         <ThemeInitScript defaultTheme="system" />
@@ -97,25 +124,33 @@ const releasesUrl = `${getLocalePath(locale)}releases/`;
                     aria-label={t.nav.features}
                 >
                     <a
-                        href="#features"
+                        href={`${anchorBase}#features`}
                         class="transition-colors hover:text-foreground"
                     >
                         {t.nav.features}
                     </a>
                     <a
-                        href="#architecture"
+                        href={`${anchorBase}#architecture`}
                         class="transition-colors hover:text-foreground"
                     >
                         {t.nav.architecture}
                     </a>
                     <a
-                        href="#quickstart"
+                        href={`${anchorBase}#quickstart`}
                         class="transition-colors hover:text-foreground"
                     >
                         {t.nav.quickstart}
                     </a>
+                    {mobileEnabled && (
+                        <a
+                            href={mobileUrl}
+                            class="hidden transition-colors hover:text-foreground lg:inline"
+                        >
+                            {mobileLabel}
+                        </a>
+                    )}
                     <a
-                        href="#sponsor"
+                        href={`${anchorBase}#sponsor`}
                         class="transition-colors hover:text-foreground"
                     >
                         {t.nav.sponsor}
@@ -190,6 +225,22 @@ const releasesUrl = `${getLocalePath(locale)}releases/`;
                     <span>{t.footer.license}</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    {mobileEnabled && (
+                        <>
+                            <a
+                                href={mobileUrl}
+                                class="transition-colors hover:text-foreground"
+                            >
+                                {mobileLabel}
+                            </a>
+                            <a
+                                href={privacyUrl}
+                                class="transition-colors hover:text-foreground"
+                            >
+                                {privacyLabel}
+                            </a>
+                        </>
+                    )}
                     <a
                         href={githubUrl}
                         target="_blank"

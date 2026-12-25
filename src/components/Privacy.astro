@@ -1,0 +1,102 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { Button } from "@/components/starwind/button";
+import { getLocalePath, type Locale } from "@/i18n";
+import { mobileLocales } from "@/i18n/mobile";
+import { privacyCopy, type PrivacyCopy } from "@/i18n/privacy";
+
+interface Props {
+    locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const pageLocale = locale === "ja" ? "ja" : "en";
+const t: PrivacyCopy = privacyCopy[pageLocale];
+
+const repoUrl = "https://github.com/rmc8/MionMobile";
+const issuesUrl = `${repoUrl}/issues`;
+const mobileUrl = `${getLocalePath(pageLocale)}mobile/`;
+const alternates = mobileLocales.map((code) => ({
+    locale: code,
+    href: `${getLocalePath(code)}mobile/privacy/`,
+}));
+---
+
+<Layout
+    locale={pageLocale}
+    title={t.meta.title}
+    description={t.meta.description}
+    homeAnchors={false}
+    alternates={alternates}
+>
+    <article class="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <a
+            href={mobileUrl}
+            class="text-sm text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+        >
+            ← {t.backToMobile}
+        </a>
+
+        <header class="mt-6 border-b border-border pb-8">
+            <p class="text-sm font-medium text-muted-foreground">
+                {t.eyebrow}
+            </p>
+            <h1 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+                {t.heading}
+            </h1>
+            <p class="mt-3 font-mono text-xs text-muted-foreground">
+                {t.updatedLabel}: {t.updated}
+            </p>
+            <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+                {t.intro}
+            </p>
+        </header>
+
+        <div class="mt-10 flex flex-col gap-10">
+            {t.sections.map((section) => (
+                <section>
+                    <h2 class="text-xl font-semibold tracking-tight text-foreground">
+                        {section.heading}
+                    </h2>
+                    {section.paragraphs?.map((paragraph) => (
+                        <p class="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                            {paragraph}
+                        </p>
+                    ))}
+                    {section.bullets && (
+                        <ul class="mt-3 list-disc space-y-2 ps-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                            {section.bullets.map((item) => (
+                                <li>{item}</li>
+                            ))}
+                        </ul>
+                    )}
+                </section>
+            ))}
+
+            <section class="border-t border-border pt-8">
+                <h2 class="text-xl font-semibold tracking-tight text-foreground">
+                    {t.contact.heading}
+                </h2>
+                {t.contact.paragraphs.map((paragraph) => (
+                    <p class="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                        {paragraph}
+                    </p>
+                ))}
+                <Button
+                    href={issuesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-5"
+                >
+                    {t.contact.linkLabel}
+                </Button>
+            </section>
+        </div>
+
+        <div class="mt-12 border-t border-border pt-8">
+            <Button href={mobileUrl} variant="outline" size="sm">
+                {t.backToMobile}
+            </Button>
+        </div>
+    </article>
+</Layout>

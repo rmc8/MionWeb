@@ -16,9 +16,11 @@ import { Separator } from "@/components/starwind/separator";
 import {
     getAssetPath,
     getDictionary,
+    getLocalePath,
     defaultLocale,
     type Locale,
 } from "@/i18n";
+import { isMobileLocale, mobileCopy } from "@/i18n/mobile";
 
 interface Props {
     locale?: Locale;
@@ -31,6 +33,8 @@ const iconUrl = getAssetPath("mion.svg");
 const descriptionSeparator = ["ja", "ko", "zh-hans", "zh-hant"].includes(locale)
     ? ""
     : " ";
+const mobileCta = isMobileLocale(locale) ? mobileCopy[locale].mobileCta : null;
+const mobileUrl = `${getLocalePath(locale)}mobile/`;
 
 const githubUrl = "https://github.com/rmc8/Mion";
 
@@ -156,6 +160,11 @@ const waveformPlayed = 13;
                         <Button href="#quickstart" size="lg">
                             {t.hero.startWithDocker}
                         </Button>
+                        {mobileCta && (
+                            <Button href={mobileUrl} variant="secondary" size="lg">
+                                {mobileCta}
+                            </Button>
+                        )}
                         <Button
                             href={githubUrl}
                             target="_blank"
