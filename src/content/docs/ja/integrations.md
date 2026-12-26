@@ -9,7 +9,7 @@ Web UI以外からも再生・自動化・検索ができるよう、標準的�
 
 ## gPodder API v2
 
-gPodder互換のポッドキャストクライアントと購読・再生位置・デバイスを同期できます。Basic認証エンドポイントにはレート制限とタイミング平準化が組み込まれています。
+gPodder互換のポッドキャストクライアント（AntennaPod、Kastsなど）と購読・再生位置・デバイス・設定・お気に入り・チャプター・リスト・結合アップデートを同期できます。Basic認証エンドポイントにはレート制限とタイミング平準化が組み込まれています。お気に入りは`DELETE /api/2/favorites/{username}`で冪等に削除でき、デバイスは`last_sync_at`を返します。Nextcloud gPodder Syncクライアントは`/index.php/apps/gpoddersync/...`配下のエイリアスを利用できます。
 
 ## 内蔵MCPサーバー
 
@@ -57,9 +57,27 @@ Podcast Indexの認証情報を設定すると、`GET /api/v1/podcasts/podcastin
 
 設定画面でAPIキーを作成すると、サーバーURLと、MionMobileが読み取る`mion://pair?url=...&api_key=...`のQRコードが表示されます。サーバーURLには現在のオリジンと`BASE_PATH`が使われます。
 
+v0.2.0では使い捨てペアリングコードを追加しました。`POST /api/v1/pairing/codes`が10分間有効な単回利用コードを発行し（旧MionMobile向けの直接キーと併記）、認証不要・レート制限付きの`POST /api/v1/pairing/exchange`で`mobile`スコープのAPIキーへ交換します。`POST /api/v1/api-keys`は明示的な`scope`（`full`／`mobile`）を受け付け、`mobile`スコープのキーは管理者・マネージャーのアカウントでも通常ユーザーとして動作しAPIキーを管理できません。キーは`POST /api/v1/auth/api-key/rotate`（現在のキー）または`POST /api/v1/api-keys/{id}/rotate`で交換できます。`GET /api/v1/version`は`api_version`と`capabilities`を返すため、クライアントはバージョン文字列を解析する必要がありません。
+
 ## 双方向同期API
 
-MionMobileなどの同期クライアントは、`GET /api/v1/listening-events`、`client_event_id`で重複排除する`POST /api/v1/listening-events`、時刻ずれ補正用の`server_time_ms`を含む`GET /api/v1/progress`を利用できます。
+MionMobileなどの同期クライアントは、`GET /api/v1/listening-events`、`client_event_id`で重複排除する`POST /api/v1/listening-events`、時刻ずれ補正用の`server_time_ms`を含む`GET /api/v1/progress`を利用できます。進捗更新は`update_id`（別名`id`、`client_event_id`）で冪等キーを受け付け、再送時は保存済みの結果を`duplicate: true`付きで返します。`GET /api/v1/sync/events`はイベントID付きのSSEを配信し、`Last-Event-ID`または`?last_event_id=`で再接続するとメモリ内バッファから取りこぼしたイベントを再生します。古いモバイルアプリが秒単位で送る再生進捗タイムスタンプはミリ秒へ正規化されます。
+
+ダウンロード済みRSSフィードはトークンエンドポイントに加えて`?podcast_id=`と`?tag_id=`フィルタに対応します。
+
+## メディアプロキシ・トランスコード・フィード処理
+
+`/media/episodes/{id}`は未ダウンロードのエピソード音声を`Range`／`HEAD`／`If-Range`透過、SSRF・DNS検証、リダイレクト検証、タイムアウト、任意の`MEDIA_PROXY_REFERER`付きでプロキシ配信します。`MEDIA_PROXY_ENABLED=false`で従来の302リダイレクトに戻ります。`AUDIO_TRANSCODE_ENABLED=true`のとき、`?quality=smooth|standard|high`と`?pos=`でキャッシュ付きffmpegトランスコード（`transcode/<episode_id>/...`）を実行し、`GET /api/v1/media/capabilities`で利用可否を返します。Webプレイヤーはストリーミングする全エピソードを`/media/episodes/{id}`経由にして、プロキシ配信とVoice Boostをクロスオリジン制約なしで利用します。
+
+番組ごとの処理は`PATCH /api/v1/podcasts/{id}/processing`（`processing_mode`、`processed_feed_only`、`skip_segments_enabled`、`include_title_regex`／`include_description_regex`／`min_age_days`／`max_age_days`フィルタ）で設定します。学習型スキップ区間は`POST /api/v1/episodes/{id}/skip-segments/detect`、`POST /api/v1/episodes/{id}/skip-segments/{segment_id}/report`（2人の別ユーザーまたは管理者1人で無効化）、チャプター・SponsorBlock・学習結果を統合する`GET /api/v1/episodes/{id}/skip-segments`で管理します。`GET`／`POST /api/v1/episodes/{id}/summary`は抽出またはLLMによるエピソード要約を返します。`POST /api/v1/episodes/{id}/cut`は有効なスキップ区間からキャッシュ付きの広告なしMP3を生成します。
+
+## yt-dlpソース・Apple Podcasts・スタッシュ
+
+`YTDLP_ENABLED=true`ではYouTubeエピソードを音声としてダウンロードし、単一動画のYouTube URLで1エピソードの購読を作成し、`POST /api/v1/podcasts/{id}/youtube/backfill?limit=`でチャンネルやプレイリストの過去動画を追加します。TwitchとDailymotionのチャンネルURLは`/videos`のyt-dlpソースへ正規化されます。Apple Podcastsの番組URL（`podcasts.apple.com/.../id...`）は`ITUNES_API_URL`のiTunes lookupで解決します。スタッシュ（「あとで聴く」）は`stash_items`と`/api/v1/stash`のCRUD・リトライエンドポイントを使い、直接音声URLとyt-dlp対応ページに対応し、個人用ダウンロードフィードにも表示されます。
+
+## ダウンロードジョブと分析
+
+`POST /api/v1/jobs/{id}/cancel`で実行中のダウンロードジョブを取り消し、`DELETE /api/v1/jobs`で完了したジョブを削除します。ジョブの更新はSSE同期ストリームの`jobs`イベントとして配信されます。`download_events`が完了・失敗したダウンロードを記録し、`GET /api/v1/stats/downloads`が日別・番組別・クライアント別・フィード別に集計します。Statsページにはダウンロード履歴セクションがあります。
 
 ## Webhook
 

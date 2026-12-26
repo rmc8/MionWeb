@@ -36,7 +36,7 @@ const ja: PrivacyCopy = {
   eyebrow: "Mion for Android",
   heading: "プライバシーポリシー",
   updatedLabel: "最終更新日",
-  updated: "2026年12月25日",
+  updated: "2026年12月26日",
   intro:
     "本ポリシーは Android アプリ「Mion」（パッケージ名: com.rmc8.android.mion。以下「本アプリ」）における利用者のデータの取り扱いを説明するものです。本アプリは開発者（K / rmc-8）が公開しているオープンソース（MPL-2.0）のアプリで、ローカルファーストを前提に設計されています。",
   sections: [
@@ -60,6 +60,7 @@ const ja: PrivacyCopy = {
         "ダウンロード済みの音声・動画ファイル、カバーアート",
         "設定（テーマ、再生速度、スキップ秒数など）と、任意で入力した接続情報（サーバー URL、API キー、gPodder の認証情報、カスタムヘッダー、プロキシ、User-Agent）",
         "利用者が書き出した SQLite バックアップや OPML ファイル（保存先は利用者が選択）",
+        "未送信のオフライン操作キュー（購読解除、既読化、ブックマーク、キュー操作など）",
       ],
     },
     {
@@ -71,6 +72,7 @@ const ja: PrivacyCopy = {
       bullets: [
         "ユーザー ID・認証情報（API キー、gPodder のユーザー名とパスワードなど）: 指定したサーバーへの接続とアカウントの識別に使います。",
         "アプリのアクティビティ（再生履歴、再生位置、キュー、ブックマーク、検索キーワードなど）: 再生状態の同期、視聴履歴の表示、番組やライブラリの検索など、本アプリの機能を提供するために送信・保存します。",
+        "サーバーバックアップ（任意）: 設定画面からバックアップ復元を実行したときだけ、利用者が選択した SQLite バックアップファイルを指定した Mion サーバーへアップロードします。",
       ],
     },
     {
@@ -85,7 +87,7 @@ const ja: PrivacyCopy = {
       bullets: [
         "RSS フィードと音声配信: 番組の更新、エピソードのストリーミング再生、ダウンロード、カバーアートの取得のため、ポッドキャスト配信元のサーバーに直接接続します。",
         "Apple Podcasts ディレクトリ: 「探す」の検索とランキングは Apple Podcasts Search API（itunes.apple.com）を利用します。検索キーワード、国・地域、言語が Apple に送信されます。Apple によるデータの取り扱いは Apple のプライバシーポリシーに従います。",
-        "Mion サーバー（任意）: 設定した場合、購読・再生位置・キュー・プレイリスト・ブックマークなどの同期や、サーバーが生成したトランスクリプトの表示、ライブラリ検索、質問応答のため、指定したサーバーと通信します。認証には利用者が発行した API キーを使います。",
+        "Mion サーバー（任意）: 設定した場合、購読・再生位置・キュー・プレイリスト・ブックマークなどの同期や、サーバーが生成したトランスクリプトの表示、ライブラリ検索、質問応答、サーバーバックアップの復元のため、指定したサーバーと通信します。認証には利用者が発行またはペアリングコードで交換した API キーを使います。",
         "gPodder サーバー（任意）: 設定した場合、購読と再生位置を指定したサーバーと同期します。認証情報は端末内に保存されます。",
         "LAN 内のサーバー検索（任意）: 「Mion サーバーを探す」を実行したときだけ、mDNS で LAN 内のサーバーを検出します。",
         "Google Cast とコードスキャナー: Chromecast への出力には Google Cast SDK を、QR ペアリングの読み取りには Google Play サービスのコードスキャナーを使用します。カメラは QR コードの読み取り時にのみ使われます。これらのコンポーネントは Google のプライバシーポリシーに従って動作します。",
@@ -164,7 +166,7 @@ const en: PrivacyCopy = {
   eyebrow: "Mion for Android",
   heading: "Privacy Policy",
   updatedLabel: "Last updated",
-  updated: "December 25, 2026",
+  updated: "December 26, 2026",
   intro:
     "This policy explains how the Android app Mion (package name: com.rmc8.android.mion, the “app”) handles your data. The app is open source (MPL-2.0), published by the developer (K / rmc-8), and built local-first.",
   sections: [
@@ -188,6 +190,7 @@ const en: PrivacyCopy = {
         "Downloaded audio and video files and cover art",
         "Settings (theme, playback speed, skip intervals, and similar preferences) and optional connection details you enter (server URL, API key, gPodder credentials, custom headers, proxy, User-Agent)",
         "SQLite backups and OPML files you export (saved to the location you choose)",
+        "Unsent offline action queue (unsubscribes, played marks, bookmarks, queue changes, and similar)",
       ],
     },
     {
@@ -199,6 +202,7 @@ const en: PrivacyCopy = {
       bullets: [
         "User ID and credentials (API key, gPodder username and password, and similar): used to connect to the server you specify and identify your account.",
         "App activity (playback history, playback position, queue, bookmarks, search terms, and similar): sent to and stored on the server you specify to sync playback state, show listening history, and search shows or your library.",
+        "Server backup (optional): only when you run a backup restore from Settings, the SQLite backup file you select is uploaded to the Mion server you configured.",
       ],
     },
     {
@@ -213,7 +217,7 @@ const en: PrivacyCopy = {
       bullets: [
         "RSS feeds and audio delivery: connects directly to podcast publishers to refresh shows, stream or download episodes, and load cover art.",
         "Apple Podcasts directory: Discover search and charts use the Apple Podcasts Search API (itunes.apple.com). Your search terms, country, and language are sent to Apple, which handles that data under its own privacy policy.",
-        "Mion server (optional): if you configure one, the app talks to that server to sync subscriptions, playback progress, queue, playlists, bookmarks, and related state, and to load server-generated transcripts, library search, and Q&A. Authentication uses an API key you issue.",
+        "Mion server (optional): if you configure one, the app talks to that server to sync subscriptions, playback progress, queue, playlists, bookmarks, and related state, load server-generated transcripts, library search, and Q&A, and restore server backups. Authentication uses an API key you issue or exchange from a pairing code.",
         "gPodder server (optional): if you configure one, subscriptions and playback progress are synced with that server. Credentials are stored on device.",
         "LAN server discovery (optional): only when you run “Find Mion on LAN”, the app uses mDNS to discover servers on your local network.",
         "Google Cast and code scanner: casting uses the Google Cast SDK, and QR pairing uses the code scanner from Google Play services. The camera is used only while scanning a QR code. These components operate under Google's privacy policy.",

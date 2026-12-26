@@ -9,7 +9,7 @@ Mion 提供數種標準介面，讓你能在網頁介面之外收聽、自動化
 
 ## gPodder API v2
 
-與 gPodder 相容的 Podcast 用戶端同步訂閱、播放位置與裝置。Basic 驗證端點設有速率限制，並對未知帳號進行時間等化處理。
+與 gPodder 相容的 Podcast 用戶端（如 AntennaPod 與 Kasts）同步訂閱、播放位置、裝置、設定、最愛、章節、清單與合併裝置更新。Basic 驗證端點設有速率限制，並對未知帳號進行時間等化處理。最愛可透過 `DELETE /api/2/favorites/{username}` 冪等移除，裝置回傳 `last_sync_at`，Nextcloud gPodder Sync 用戶端可使用 `/index.php/apps/gpoddersync/...` 下的別名。
 
 ## 內建 MCP 伺服器
 
@@ -57,9 +57,27 @@ Mion 內含 Model Context Protocol（MCP）伺服器端點。使用個人 API �
 
 在設定中建立 API 金鑰時，會顯示伺服器 URL 以及供 MionMobile 掃描的 `mion://pair?url=...&api_key=...` 二維碼。伺服器 URL 使用目前來源與 `BASE_PATH`。
 
+0.2.0 新增一次性配對碼：`POST /api/v1/pairing/codes` 簽發 10 分鐘有效的一次性代碼（與舊版 MionMobile 使用的直接金鑰一併顯示），免驗證且限流的 `POST /api/v1/pairing/exchange` 可將其兌換為 `mobile` 範圍的 API 金鑰。`POST /api/v1/api-keys` 接受顯式 `scope`（`full` 或 `mobile`）；`mobile` 範圍的金鑰即使帳號是管理員或經理也以一般使用者身分運作，且不能管理 API 金鑰。可透過 `POST /api/v1/auth/api-key/rotate`（目前金鑰）或 `POST /api/v1/api-keys/{id}/rotate` 輪替金鑰。`GET /api/v1/version` 回傳 `api_version` 與 `capabilities`，用戶端無需解析版本字串。
+
 ## 雙向同步 API
 
-MionMobile 等同步用戶端可使用 `GET /api/v1/listening-events`、支援 `client_event_id` 去重的 `POST /api/v1/listening-events` 以及包含 `server_time_ms`（用於時鐘偏差補償）的 `GET /api/v1/progress`。
+MionMobile 等同步用戶端可使用 `GET /api/v1/listening-events`、支援 `client_event_id` 去重的 `POST /api/v1/listening-events` 以及包含 `server_time_ms`（用於時鐘偏差補償）的 `GET /api/v1/progress`。進度更新透過 `update_id`（別名 `id`、`client_event_id`）接受冪等鍵，重試時回傳已儲存結果並附 `duplicate: true`。`GET /api/v1/sync/events` 推送含事件 ID 的 SSE 事件，以 `Last-Event-ID` 或 `?last_event_id=` 重連時從記憶體緩衝區重播遺漏事件。舊版行動用戶端以秒傳送的播放進度時間戳會被正規化為毫秒。
+
+已下載的 RSS 摘要除權杖端點外還支援 `?podcast_id=` 與 `?tag_id=` 篩選。
+
+## 媒體代理、轉碼與處理
+
+`/media/episodes/{id}` 以 `Range` / `HEAD` / `If-Range` 透傳、SSRF/DNS 篩選、重新導向驗證、逾時及選用 `MEDIA_PROXY_REFERER` 代理未下載單集；`MEDIA_PROXY_ENABLED=false` 恢復原有的 302 重新導向。啟用 `AUDIO_TRANSCODE_ENABLED=true` 時，`?quality=smooth|standard|high` 與 `?pos=` 會觸發快取的 ffmpeg 轉碼（`transcode/<episode_id>/...`），`GET /api/v1/media/capabilities` 回報可用性。網頁播放器將所有串流單集路由至 `/media/episodes/{id}`，使代理投遞與 Voice Boost 不受跨來源限制。
+
+依 Podcast 處理透過 `PATCH /api/v1/podcasts/{id}/processing` 設定（`processing_mode`、`processed_feed_only`、`skip_segments_enabled` 以及 `include_title_regex` / `include_description_regex` / `min_age_days` / `max_age_days` 篩選）。學習型略過片段透過 `POST /api/v1/episodes/{id}/skip-segments/detect`、`POST /api/v1/episodes/{id}/skip-segments/{segment_id}/report`（由兩名不同使用者或一名管理員停用）以及合併章節、SponsorBlock 與學習結果的 `GET /api/v1/episodes/{id}/skip-segments` 管理。`GET` / `POST /api/v1/episodes/{id}/summary` 回傳抽取式或 LLM 單集摘要。`POST /api/v1/episodes/{id}/cut` 依有效略過片段產生快取的無廣告 MP3。
+
+## yt-dlp 來源、Apple Podcasts 與 stash
+
+啟用 `YTDLP_ENABLED=true` 後，YouTube 單集以音訊下載，單一影片 YouTube URL 建立單集訂閱，`POST /api/v1/podcasts/{id}/youtube/backfill?limit=` 加入頻道或播放清單的舊影片，Twitch 與 Dailymotion 頻道 URL 會正規化為 `/videos` yt-dlp 來源。Apple Podcasts 節目 URL（`podcasts.apple.com/.../id...`）透過 `ITUNES_API_URL` 的 iTunes 查詢解析。Stash（「稍後收聽」）使用 `stash_items` 與 `/api/v1/stash` CRUD/重試端點，支援直接音訊 URL 或 yt-dlp 頁面，並顯示於個人下載摘要中。
+
+## 下載工作與分析
+
+`POST /api/v1/jobs/{id}/cancel` 取消執行中的下載工作，`DELETE /api/v1/jobs` 清理已完成工作，工作更新透過 SSE 同步串流的 `jobs` 事件發佈。`download_events` 記錄完成與失敗的下載，`GET /api/v1/stats/downloads` 依日、Podcast、用戶端與摘要彙整；統計頁面提供下載歷史區塊。
 
 ## Webhook
 

@@ -50,7 +50,7 @@ const ja = {
       {
         title: "端末単体で使え、Mion とは任意で同期",
         description:
-          "購読・再生位置・キュー・プレイリスト・ブックマークは端末内の SQLite に保存します。Mion サーバーの REST API と gPodder API v2 のどちらにも対応し、Web やほかの端末と状態を揃えられます。",
+          "購読・再生位置・キュー・プレイリスト・ブックマークは端末内の SQLite に保存します。Mion サーバーの REST API と gPodder API v2 のどちらにも対応し、Web やほかの端末と状態を揃えられます。オフライン中の操作は SQLite の送信待ちキューに保存し、接続復帰時に順序どおり送信。SSE で他の端末からの更新もリアルタイムに受け取ります。",
       },
       {
         title: "番組を探して購読する",
@@ -75,7 +75,7 @@ const ja = {
       {
         title: "Mion サーバーと組み合わせる",
         description:
-          "QR コードでのペアリングと LAN 内のサーバー検出、Mion サーバーが生成したトランスクリプトの表示、ライブラリ検索と質問応答、生体認証ロック、ホーム画面ウィジェットとクイック設定タイル、SQLite／OPML バックアップに対応します。",
+          "ワンタイムコード付き QR ペアリングと LAN 内のサーバー検出、Mion サーバーが生成したトランスクリプトの表示、ライブラリ検索と質問応答、Mion サーバーの SQLite バックアップ復元、生体認証ロック、ホーム画面ウィジェットとクイック設定タイル、SQLite／OPML バックアップに対応します。",
       },
     ],
   },
@@ -88,7 +88,7 @@ const ja = {
   get: {
     heading: "オープンソースで公開中",
     description:
-      "ソースコード、リリースビルド、Issue は GitHub で公開しています。ライセンスは MPL-2.0 です。",
+      "バージョン 0.2.0 を公開中。ソースコード、リリースビルド、Issue は GitHub で公開しています。ライセンスは MPL-2.0 です。",
     github: "GitHub リポジトリ",
     releases: "リリースをダウンロード",
   },
@@ -138,7 +138,7 @@ const en: MobileCopy = {
       {
         title: "Standalone first, optional Mion sync",
         description:
-          "Subscriptions, playback progress, queue, playlists, and bookmarks are stored in on-device SQLite. Connect a Mion server over its REST API, or any gPodder API v2 server, to keep state in sync with the web app and other devices.",
+          "Subscriptions, playback progress, queue, playlists, and bookmarks are stored in on-device SQLite. Connect a Mion server over its REST API, or any gPodder API v2 server, to keep state in sync with the web app and other devices. Offline changes queue in on-device SQLite and replay in order once connected; SSE picks up changes from other devices in real time.",
       },
       {
         title: "Discover and subscribe",
@@ -163,7 +163,7 @@ const en: MobileCopy = {
       {
         title: "Better with a Mion server",
         description:
-          "QR pairing and LAN server discovery, server-generated transcripts, library search and Q&A, a biometric app lock, a home screen widget and quick settings tile, and SQLite and OPML backups.",
+          "QR pairing with one-time pairing codes and LAN server discovery, server-generated transcripts, library search and Q&A, Mion server SQLite backup restore, a biometric app lock, a home screen widget and quick settings tile, and SQLite and OPML backups.",
       },
     ],
   },
@@ -176,7 +176,7 @@ const en: MobileCopy = {
   get: {
     heading: "Open source on GitHub",
     description:
-      "Source code, release builds, and issues live on GitHub. Licensed under MPL-2.0.",
+      "Version 0.2.0 is available. Source code, release builds, and issues live on GitHub. Licensed under MPL-2.0.",
     github: "GitHub repository",
     releases: "Download releases",
   },

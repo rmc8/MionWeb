@@ -9,7 +9,7 @@ A maior parte do comportamento do Mion é controlada por variáveis de ambiente 
 
 ## Variáveis de ambiente principais
 
-- `APP_KEY`: Chave aleatória de 32 bytes no formato `base64:...` (obrigatória em produção). Também criptografa segredos armazenados (chaves API, chave privada VAPID, segredo de webhook e senha SMTP) com `enc:v1:` Encrypt-then-MAC; valores legados em texto simples continuam legíveis.
+- `APP_KEY`: Chave aleatória de 32 bytes no formato `base64:...`. É gerada automaticamente e salva em `<DATA_DIR>/db/app_key` quando não definida. Também criptografa segredos armazenados (chaves API, chave privada VAPID, segredo de webhook e senha SMTP) com `enc:v1:` Encrypt-then-MAC; valores legados em texto simples continuam legíveis.
 - `TZ`: Identificador de fuso horário (por exemplo `UTC` ou `Asia/Tokyo`).
 - `SERVER_HOST`: Endereço de bind (padrão `0.0.0.0` nas imagens Docker).
 - `SERVER_PORT`: Porta de escuta (padrão `8000` nas imagens Docker).
@@ -17,6 +17,12 @@ A maior parte do comportamento do Mion é controlada por variáveis de ambiente 
 - `DATABASE_URL`: String de conexão SQLite (por padrão, dentro do Docker, aponta para `/app/data/db/mion.sqlite`).
 - `POLL_INTERVAL_SECONDS`: Intervalo de fallback do agendador de manutenção integrado (mínimo `60`). Normalmente `refresh_interval_minutes` (15–1440 min) em Configurações é aplicado sem reinicialização; esta variável é usada quando é `0`.
 - `MAX_PARALLEL_DOWNLOADS`: Número máximo de downloads simultâneos de episódios (padrão `2`). Downloads adicionais aguardam uma vaga e são rejeitados com `507 INSUFFICIENT_STORAGE` quando o espaço livre em disco é insuficiente.
+- `MEDIA_PROXY_ENABLED` / `MEDIA_PROXY_REFERER` / `MEDIA_PROXY_TIMEOUT_SECONDS`: Proxy do áudio de episódios não baixados pelo Mion (padrão `true` / vazio / `30`). `/media/episodes/{id}` retransmite o áudio de origem com repasse de `Range` / `HEAD` / `If-Range`, filtragem SSRF/DNS, validação de redirecionamentos e timeouts; `MEDIA_PROXY_ENABLED=false` restaura o redirecionamento 302 anterior.
+- `AUDIO_TRANSCODE_ENABLED` / `FFMPEG_BINARY` / `AUDIO_TRANSCODE_CACHE_ENABLED`: Transcodificação opcional de áudio via ffmpeg (padrão `false` / `ffmpeg` / `true`) com presets MP3 `smooth` (32 kHz/48 kbps mono), `standard` (44,1 kHz/96 kbps) e `high` (44,1 kHz/128 kbps). O ffmpeg não é incluído; instale-o no host antes de ativar.
+- `AUDIO_CUT_ENABLED`: Tarefa opcional de corte de anúncios com `FFMPEG_BINARY` (padrão `false`). `POST /api/v1/episodes/{id}/cut` cria um MP3 sem anúncios em cache servido para podcasts com `processing_mode=cut`.
+- `YTDLP_ENABLED` / `YTDLP_BINARY` / `YTDLP_COOKIES_FILE` / `YTDLP_AUDIO_QUALITY` / `YTDLP_EXTRA_ARGS`: Integração opcional yt-dlp para YouTube, Twitch, Dailymotion e downloads de stash (padrão `false` / `yt-dlp` / vazio / `5` / vazio). O yt-dlp não é incluído; quando desativada, episódios do YouTube e URLs de stash não diretas não podem ser baixados.
+- `YTDLP_REDOWNLOAD_DAYS` / `YTDLP_RETRY_MAX`: Baixa novamente mídias do YouTube com mais de N dias para atualizar qualidade e segmentos do SponsorBlock (`0` desativa, padrão `0`), e repete downloads yt-dlp com falha até N vezes (padrão `2`) com um webhook resumo de falhas por ciclo.
+- `ITUNES_API_URL`: URL base da API de consulta do iTunes usada para resolver URLs de programas do Apple Podcasts (padrão `https://itunes.apple.com`).
 
 ## Segurança e busca de URLs
 
@@ -36,6 +42,14 @@ A maior parte do comportamento do Mion é controlada por variáveis de ambiente 
 Por padrão, o Mion armazena localmente o áudio baixado e oferece suporte a armazenamento de objetos compatível com S3 (via `object_store`) para desafogar os arquivos de mídia. Os downloads exigem pelo menos 16 MB de espaço livre no volume de mídia e verificam o tamanho informado do arquivo antes de gravar. Configure as políticas de limpeza de armazenamento nas Configurações para limitar o uso de disco.
 
 Se um feed não tiver imagem de capa, o Mion procura no site do podcast (`apple-touch-icon`, logo JSON-LD, `og:image`, maior ícone e depois `/favicon.ico`) no máximo uma vez por dia por podcast, limitado ao mesmo host ou a hosts públicos; a capa existente é mantida se nada for encontrado.
+
+O áudio de episódios não baixados é encaminhado por proxy pelo Mion por padrão (`/media/episodes/{id}`) com repasse de `Range` / `HEAD` / `If-Range` e proteção SSRF; `MEDIA_PROXY_ENABLED=false` restaura o redirecionamento 302 anterior. A transcodificação opcional com ffmpeg (`AUDIO_TRANSCODE_ENABLED=true`) expõe `?quality=smooth|standard|high` e `?pos=`, e `AUDIO_CUT_ENABLED=true` ativa cortes sem anúncios em cache para podcasts com `processing_mode=cut`.
+
+## Processamento de feeds e yt-dlp
+
+O processamento por podcast (`PATCH /api/v1/podcasts/{id}/processing`) controla `processing_mode` (`pass_through` / `mark_as_ad_chapters` / `cut`), `processed_feed_only`, `skip_segments_enabled` e filtros de ingestão (`include_title_regex`, `include_description_regex`, `min_age_days`, `max_age_days`). Resumos de episódios, segmentos de pulo aprendidos e stash ("ouvir depois") ficam disponíveis na página do episódio e na barra lateral.
+
+`YTDLP_ENABLED=true` ativa o yt-dlp para fontes do YouTube, Twitch e Dailymotion e downloads de stash. URLs de um único vídeo do YouTube criam inscrições de um episódio, `POST /api/v1/podcasts/{id}/youtube/backfill?limit=` adiciona vídeos mais antigos do canal ou playlist, e `YTDLP_REDOWNLOAD_DAYS` / `YTDLP_RETRY_MAX` gerenciam mídias antigas e novas tentativas.
 
 ## Notificações push no navegador
 

@@ -9,7 +9,7 @@ Mion exposes several standard interfaces so you can listen, automate, and query 
 
 ## gPodder API v2
 
-Sync subscriptions, playback positions, and devices with gPodder-compatible podcast clients. Basic auth endpoints are rate-limited with timing equalization for unknown accounts.
+Sync subscriptions, playback positions, devices, settings, favorites, chapters, lists, and combined device updates with gPodder-compatible podcast clients, including AntennaPod and Kasts. Basic auth endpoints are rate-limited with timing equalization for unknown accounts. Favorites support idempotent removal via `DELETE /api/2/favorites/{username}`, devices report `last_sync_at`, and Nextcloud gPodder Sync clients can use the aliases under `/index.php/apps/gpoddersync/...`.
 
 ## Built-in MCP server
 
@@ -57,9 +57,27 @@ With Podcast Index credentials configured, `GET /api/v1/podcasts/podcastindex/tr
 
 Creating an API key in Settings shows the server URL and a QR code encoding `mion://pair?url=...&api_key=...` for MionMobile to scan. The server URL uses the current origin and `BASE_PATH`.
 
+Mion 0.2.0 adds one-time pairing codes: `POST /api/v1/pairing/codes` issues a 10-minute single-use code (shown alongside the direct key for older MionMobile builds), and unauthenticated, rate-limited `POST /api/v1/pairing/exchange` trades it for a `mobile`-scoped API key. `POST /api/v1/api-keys` accepts an explicit `scope` (`full` or `mobile`); mobile-scoped keys act as regular users even when the account is admin or manager and cannot manage API keys. Rotate keys with `POST /api/v1/auth/api-key/rotate` (current key) or `POST /api/v1/api-keys/{id}/rotate`. `GET /api/v1/version` returns `api_version` and a `capabilities` object so clients do not need to parse version strings.
+
 ## Bidirectional sync API
 
-MionMobile and other sync clients can use `GET /api/v1/listening-events`, `POST /api/v1/listening-events` (with `client_event_id` deduplication), and `GET /api/v1/progress` (including `server_time_ms` for clock-skew compensation).
+MionMobile and other sync clients can use `GET /api/v1/listening-events`, `POST /api/v1/listening-events` (with `client_event_id` deduplication), and `GET /api/v1/progress` (including `server_time_ms` for clock-skew compensation). Progress updates accept an idempotency key via `update_id` (aliases `id`, `client_event_id`) and return the stored result with `duplicate: true` on retries. `GET /api/v1/sync/events` streams SSE events with event IDs and replays missed events from an in-memory buffer when reconnecting with `Last-Event-ID` or `?last_event_id=`. Playback progress timestamps sent in seconds by older mobile builds are normalized to milliseconds.
+
+Downloaded RSS feeds support `?podcast_id=` and `?tag_id=` filters in addition to the token endpoint.
+
+## Media proxy, transcoding, and processing
+
+`/media/episodes/{id}` proxies un-downloaded episode audio with `Range` / `HEAD` / `If-Range` passthrough, SSRF/DNS filtering, redirect validation, timeouts, and an optional `MEDIA_PROXY_REFERER`; `MEDIA_PROXY_ENABLED=false` restores the legacy 302 redirect. With `AUDIO_TRANSCODE_ENABLED=true`, `?quality=smooth|standard|high` and `?pos=` trigger cached ffmpeg transcodes (`transcode/<episode_id>/...`), and `GET /api/v1/media/capabilities` reports availability. The web player routes all streamed episodes through `/media/episodes/{id}` so proxy delivery and Voice Boost work without cross-origin restrictions.
+
+Per-podcast processing is configured with `PATCH /api/v1/podcasts/{id}/processing` (`processing_mode`, `processed_feed_only`, `skip_segments_enabled`, and `include_title_regex` / `include_description_regex` / `min_age_days` / `max_age_days` filters). Learned skip segments are managed through `POST /api/v1/episodes/{id}/skip-segments/detect`, `POST /api/v1/episodes/{id}/skip-segments/{segment_id}/report` (disabled by two distinct users or one admin), and `GET /api/v1/episodes/{id}/skip-segments`, which merges chapters, SponsorBlock, and learned segments. `GET` / `POST /api/v1/episodes/{id}/summary` returns extractive or LLM episode summaries. `POST /api/v1/episodes/{id}/cut` generates a cached ad-free MP3 from active skip segments.
+
+## yt-dlp sources, Apple Podcasts, and stash
+
+With `YTDLP_ENABLED=true`, YouTube episodes download as audio, single-video YouTube URLs create one-episode subscriptions, `POST /api/v1/podcasts/{id}/youtube/backfill?limit=` adds older channel or playlist videos, and Twitch and Dailymotion channel URLs normalize to `/videos` yt-dlp sources. Apple Podcasts show URLs (`podcasts.apple.com/.../id...`) resolve through the iTunes lookup via `ITUNES_API_URL`. Stash ("listen later") uses `stash_items` and `/api/v1/stash` CRUD/retry endpoints, supports direct audio URLs or yt-dlp pages, and appears in personal downloaded feeds.
+
+## Download jobs & analytics
+
+`POST /api/v1/jobs/{id}/cancel` cancels a running download job, `DELETE /api/v1/jobs` clears finished jobs, and job updates are published over the SSE sync stream as `jobs` events. `download_events` records completed and failed downloads, and `GET /api/v1/stats/downloads` aggregates by day, podcast, client, and feed; the Stats page shows download history.
 
 ## Webhooks
 

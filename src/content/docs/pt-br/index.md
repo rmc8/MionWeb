@@ -10,7 +10,7 @@ Mion é um servidor de podcast e player web auto-hospedado construído com Rust,
 ## Por onde começar
 
 - **Primeiros passos**: Suba o Mion com Docker Compose, configure `APP_KEY` e `TZ` e verifique a primeira inicialização.
-- **Notas da versão**: Veja as mudanças de `v0.1.13` até `v0.1.0`.
+- **Notas da versão**: Veja as mudanças de `v0.2.0` até `v0.1.0`.
 
 ## Arquitetura
 

@@ -9,7 +9,7 @@ Mion предоставляет несколько стандартных инт
 
 ## gPodder API v2
 
-Синхронизируйте подписки, позиции воспроизведения и устройства с gPodder-совместимыми клиентами подкастов. Эндпоинты Basic auth ограничены по частоте с выравниванием времени ответа для неизвестных учётных записей.
+Синхронизируйте подписки, позиции воспроизведения, устройства, настройки, избранное, главы, списки и объединённые обновления устройств с gPodder-совместимыми клиентами подкастов (например, AntennaPod и Kasts). Эндпоинты Basic auth ограничены по частоте с выравниванием времени ответа для неизвестных учётных записей. Избранное удаляется идемпотентно через `DELETE /api/2/favorites/{username}`, устройства сообщают `last_sync_at`, а клиенты Nextcloud gPodder Sync могут использовать алиасы по `/index.php/apps/gpoddersync/...`.
 
 ## Встроенный MCP-сервер
 
@@ -57,9 +57,27 @@ Mion включает встроенный эндпоинт сервера Model
 
 При создании API-ключа в настройках показываются URL сервера и QR-код с `mion://pair?url=...&api_key=...` для сканирования в MionMobile. URL сервера использует текущий источник и `BASE_PATH`.
 
+В версии 0.2.0 появились одноразовые коды сопряжения: `POST /api/v1/pairing/codes` выдаёт одноразовый код на 10 минут (показывается рядом с прямым ключом для старых сборок MionMobile), а неаутентифицированный `POST /api/v1/pairing/exchange` с ограничением частоты меняет его на API-ключ со scope `mobile`. `POST /api/v1/api-keys` принимает явный `scope` (`full` или `mobile`); ключи со scope `mobile` действуют как обычные пользователи даже для учётных записей администратора или менеджера и не могут управлять API-ключами. Ротация ключей: `POST /api/v1/auth/api-key/rotate` (текущий ключ) или `POST /api/v1/api-keys/{id}/rotate`. `GET /api/v1/version` возвращает `api_version` и `capabilities`, чтобы клиентам не требовалось разбирать строки версий.
+
 ## API двусторонней синхронизации
 
-MionMobile и другие клиенты могут использовать `GET /api/v1/listening-events`, `POST /api/v1/listening-events` (дедупликация по `client_event_id`) и `GET /api/v1/progress` (с `server_time_ms` для компенсации расхождения часов).
+MionMobile и другие клиенты могут использовать `GET /api/v1/listening-events`, `POST /api/v1/listening-events` (дедупликация по `client_event_id`) и `GET /api/v1/progress` (с `server_time_ms` для компенсации расхождения часов). Обновления прогресса принимают ключ идемпотентности `update_id` (алиасы `id`, `client_event_id`) и при повторе возвращают сохранённый результат с `duplicate: true`. `GET /api/v1/sync/events` передаёт SSE-события с идентификаторами и воспроизводит пропущенные из буфера в памяти при переподключении с `Last-Event-ID` или `?last_event_id=`. Метки времени прогресса в секундах от старых мобильных сборок нормализуются до миллисекунд.
+
+Загруженные RSS-ленты поддерживают фильтры `?podcast_id=` и `?tag_id=` в дополнение к endpoint с токеном.
+
+## Медиапрокси, транскодирование и обработка
+
+`/media/episodes/{id}` проксирует незагруженные эпизоды с поддержкой `Range` / `HEAD` / `If-Range`, фильтрацией SSRF/DNS, проверкой редиректов, таймаутами и необязательным `MEDIA_PROXY_REFERER`; `MEDIA_PROXY_ENABLED=false` возвращает прежний 302-редирект. При `AUDIO_TRANSCODE_ENABLED=true` параметры `?quality=smooth|standard|high` и `?pos=` запускают кешируемые транскоды ffmpeg (`transcode/<episode_id>/...`), а `GET /api/v1/media/capabilities` сообщает доступность. Веб-плеер направляет все потоковые эпизоды через `/media/episodes/{id}`, чтобы проксирование и Voice Boost работали без ограничений кросс-домена.
+
+Обработка для подкаста настраивается через `PATCH /api/v1/podcasts/{id}/processing` (`processing_mode`, `processed_feed_only`, `skip_segments_enabled` и фильтры `include_title_regex` / `include_description_regex` / `min_age_days` / `max_age_days`). Изученные сегменты пропуска управляются через `POST /api/v1/episodes/{id}/skip-segments/detect`, `POST /api/v1/episodes/{id}/skip-segments/{segment_id}/report` (отключается двумя разными пользователями или одним администратором) и `GET /api/v1/episodes/{id}/skip-segments`, объединяющий главы, SponsorBlock и изученные сегменты. `GET` / `POST /api/v1/episodes/{id}/summary` возвращает экстрактивные или LLM-сводки эпизодов. `POST /api/v1/episodes/{id}/cut` создаёт кешированный MP3 без рекламы из активных сегментов пропуска.
+
+## Источники yt-dlp, Apple Podcasts и stash
+
+При `YTDLP_ENABLED=true` эпизоды YouTube скачиваются как аудио, ссылки на отдельные видео YouTube создают подписки из одного эпизода, `POST /api/v1/podcasts/{id}/youtube/backfill?limit=` добавляет старые видео канала или плейлиста, а ссылки каналов Twitch и Dailymotion нормализуются к источникам yt-dlp `/videos`. Ссылки шоу Apple Podcasts (`podcasts.apple.com/.../id...`) разрешаются через поиск iTunes с `ITUNES_API_URL`. Stash («послушать позже») использует `stash_items` и CRUD/повторные endpoint `/api/v1/stash`, поддерживает прямые аудио-URL или страницы yt-dlp и отображается в личных лентах загрузок.
+
+## Задачи загрузки и аналитика
+
+`POST /api/v1/jobs/{id}/cancel` отменяет активную задачу загрузки, `DELETE /api/v1/jobs` очищает завершённые, а обновления публикуются как события `jobs` в SSE-потоке. `download_events` записывает завершённые и неудачные загрузки, а `GET /api/v1/stats/downloads` агрегирует по дням, подкастам, клиентам и лентам; на странице статистики есть раздел истории загрузок.
 
 ## Вебхуки
 

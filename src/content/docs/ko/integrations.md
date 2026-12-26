@@ -9,7 +9,7 @@ Mion은 여러 표준 인터페이스를 제공하므로 웹 UI 바깥에서도 
 
 ## gPodder API v2
 
-gPodder 호환 팟캐스트 클라이언트와 구독, 재생 위치, 기기를 동기화합니다. Basic 인증 엔드포인트는 알 수 없는 계정에 대해 타이밍 균등화가 적용된 속도 제한이 걸립니다.
+gPodder 호환 팟캐스트 클라이언트(AntennaPod, Kasts 등)와 구독, 재생 위치, 기기, 설정, 즐겨찾기, 챕터, 목록, 결합 기기 업데이트를 동기화합니다. Basic 인증 엔드포인트는 알 수 없는 계정에 대해 타이밍 균등화가 적용된 속도 제한이 걸립니다. 즐겨찾기는 `DELETE /api/2/favorites/{username}`으로 멱등 삭제할 수 있고, 기기는 `last_sync_at`을 반환하며, Nextcloud gPodder Sync 클라이언트는 `/index.php/apps/gpoddersync/...`의 별칭을 사용할 수 있습니다.
 
 ## 내장 MCP 서버
 
@@ -57,9 +57,27 @@ Podcast Index 자격 증명이 설정되면 `GET /api/v1/podcasts/podcastindex/t
 
 Settings에서 API 키를 만들면 서버 URL과 MionMobile이 스캔할 `mion://pair?url=...&api_key=...` QR 코드가 표시됩니다. 서버 URL에는 현재 오리진과 `BASE_PATH`가 사용됩니다.
 
+v0.2.0은 일회용 페어링 코드를 추가했습니다. `POST /api/v1/pairing/codes`가 10분간 유효한 단일 사용 코드를 발급하고(구버전 MionMobile용 직접 키와 함께 표시), 인증 없이 속도 제한이 적용되는 `POST /api/v1/pairing/exchange`가 이를 `mobile` 스코프 API 키로 교환합니다. `POST /api/v1/api-keys`는 명시적 `scope`(`full` 또는 `mobile`)를 받으며, `mobile` 스코프 키는 관리자·매니저 계정에서도 일반 사용자로 동작하고 API 키를 관리할 수 없습니다. 키는 `POST /api/v1/auth/api-key/rotate`(현재 키) 또는 `POST /api/v1/api-keys/{id}/rotate`로 교체할 수 있습니다. `GET /api/v1/version`은 `api_version`과 `capabilities`를 반환하므로 클라이언트가 버전 문자열을 파싱할 필요가 없습니다.
+
 ## 양방향 동기화 API
 
-MionMobile 및 다른 동기화 클라이언트는 `GET /api/v1/listening-events`, `client_event_id` 중복 제거가 포함된 `POST /api/v1/listening-events`, 시계 오차 보정용 `server_time_ms`를 담은 `GET /api/v1/progress`를 사용할 수 있습니다.
+MionMobile 및 다른 동기화 클라이언트는 `GET /api/v1/listening-events`, `client_event_id` 중복 제거가 포함된 `POST /api/v1/listening-events`, 시계 오차 보정용 `server_time_ms`를 담은 `GET /api/v1/progress`를 사용할 수 있습니다. 진행률 업데이트는 `update_id`(별칭 `id`, `client_event_id`)로 멱등 키를 받으며 재전송 시 저장된 결과를 `duplicate: true`와 함께 반환합니다. `GET /api/v1/sync/events`는 이벤트 ID가 있는 SSE를 스트리밍하고 `Last-Event-ID` 또는 `?last_event_id=`로 재연결하면 메모리 버퍼에서 놓친 이벤트를 재생합니다. 구버전 모바일 앱이 초 단위로 보내는 재생 진행률 타임스탬프는 밀리초로 정규화됩니다.
+
+다운로드된 RSS 피드는 토큰 엔드포인트 외에 `?podcast_id=`와 `?tag_id=` 필터를 지원합니다.
+
+## 미디어 프록시, 트랜스코딩 및 처리
+
+`/media/episodes/{id}`는 다운로드하지 않은 에피소드를 `Range` / `HEAD` / `If-Range` 패스스루, SSRF·DNS 필터링, 리디렉션 검증, 타임아웃 및 선택적 `MEDIA_PROXY_REFERER`로 프록시합니다. `MEDIA_PROXY_ENABLED=false`로 기존 302 리디렉션으로 되돌립니다. `AUDIO_TRANSCODE_ENABLED=true`일 때 `?quality=smooth|standard|high`와 `?pos=`로 캐시된 ffmpeg 트랜스코드(`transcode/<episode_id>/...`)를 실행하며, `GET /api/v1/media/capabilities`로 사용 가능 여부를 확인합니다. 웹 플레이어는 모든 스트리밍 에피소드를 `/media/episodes/{id}` 경유로 보내 프록시 전달과 Voice Boost가 교차 출처 제한 없이 동작하도록 합니다.
+
+팟캐스트별 처리는 `PATCH /api/v1/podcasts/{id}/processing`(`processing_mode`, `processed_feed_only`, `skip_segments_enabled`, `include_title_regex` / `include_description_regex` / `min_age_days` / `max_age_days` 필터)으로 설정합니다. 학습된 스킵 구간은 `POST /api/v1/episodes/{id}/skip-segments/detect`, `POST /api/v1/episodes/{id}/skip-segments/{segment_id}/report`(서로 다른 사용자 2명 또는 관리자 1명으로 비활성화), 챕터·SponsorBlock·학습 결과를 병합하는 `GET /api/v1/episodes/{id}/skip-segments`로 관리합니다. `GET` / `POST /api/v1/episodes/{id}/summary`는 추출 또는 LLM 에피소드 요약을 반환합니다. `POST /api/v1/episodes/{id}/cut`은 활성 스킵 구간으로 캐시된 광고 없는 MP3를 생성합니다.
+
+## yt-dlp 소스, Apple Podcasts 및 스태시
+
+`YTDLP_ENABLED=true`이면 YouTube 에피소드를 오디오로 다운로드하고, 단일 영상 YouTube URL로 1개 에피소드 구독을 만들며, `POST /api/v1/podcasts/{id}/youtube/backfill?limit=`로 채널·재생목록의 이전 영상을 추가합니다. Twitch와 Dailymotion 채널 URL은 `/videos` yt-dlp 소스로 정규화됩니다. Apple Podcasts 쇼 URL(`podcasts.apple.com/.../id...`)은 `ITUNES_API_URL`의 iTunes lookup으로 확인합니다. 스태시(“나중에 듣기”)는 `stash_items`와 `/api/v1/stash` CRUD·재시도 엔드포인트를 사용하며, 직접 오디오 URL과 yt-dlp 지원 페이지를 지원하고 개인 다운로드 피드에도 표시됩니다.
+
+## 다운로드 작업 및 분석
+
+`POST /api/v1/jobs/{id}/cancel`로 실행 중인 다운로드 작업을 취소하고 `DELETE /api/v1/jobs`로 완료된 작업을 지웁니다. 작업 업데이트는 SSE 동기화 스트림의 `jobs` 이벤트로 게시됩니다. `download_events`가 완료·실패 다운로드를 기록하고, `GET /api/v1/stats/downloads`가 일별·팟캐스트별·클라이언트별·피드별로 집계합니다. 통계 페이지에는 다운로드 기록 섹션이 있습니다.
 
 ## 웹훅
 
