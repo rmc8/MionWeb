@@ -32,7 +32,7 @@ Most Mion behavior is controlled via environment variables and in-app server set
 
 - OIDC SSO (Authorization Code + PKCE S256), verifying ID token signatures via JWKS with `iss` / `aud` / `exp` / `nonce` checks and binding accounts by `users.oidc_sub` (email-only matching to existing accounts is not used)
 - TOTP two-factor authentication (with replay protection)
-- Passkeys (WebAuthn ES256) for passwordless sign-in, managed in Settings → Security
+- Passkeys (WebAuthn ES256) for passwordless sign-in, managed in Settings → Account
 - SMTP email password reset flow (`POST /api/v1/auth/password/forgot`, `POST /api/v1/auth/password/reset`) with a pure-Rust async client (`AUTH PLAIN`) and `POST /api/v1/settings/smtp/test`
 - One-time API keys (scoped to user accounts, used by MCP / external tools)
 - Optional reverse-proxy header authentication (`PROXY_AUTH_ENABLED=true`; header name via `PROXY_AUTH_HEADER`, default `x-forwarded-user`). Enable only behind a trusted proxy that removes client-supplied identity headers.

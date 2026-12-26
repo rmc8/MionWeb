@@ -27,6 +27,7 @@ Non è richiesto alcun cron job esterno.
 - Backend predefinito: SQLite in modalità WAL (`/app/data/db/mion.sqlite`).
 - Feature flag facoltativo: `postgres` per distribuzioni PostgreSQL.
 - Gli entrypoint Docker eseguono automaticamente le migrazioni in sospeso prima di avviare il server.
+- v0.2.1 aggiunge `api_keys.expires_at` (`0001_01_01_000047`).
 - v0.2.0 aggiunge `download_events`, `episode_skip_segments` e `skip_segment_reports` (`0001_01_01_000040`), `episode_summaries` (`0001_01_01_000041`), colonne filtri feed sui podcast (`0001_01_01_000042`), `stash_items` (`0001_01_01_000043`), `podcasts.youtube_single_video_id` (`0001_01_01_000044`), tabelle di sync gPodder e `progress_update_receipts` (`0001_01_01_000045`), e `pairing_codes` con scope delle chiavi API (`0001_01_01_000046`).
 - v0.1.14 aggiunge `push_preferences` e `push_notifications` (`0001_01_01_000039`).
 - v0.1.13 aggiunge `listening_events.client_event_id` (`0001_01_01_000037`) e le tabelle `password_reset_tokens` e `passkey_credentials` (`0001_01_01_000038`).
@@ -41,7 +42,7 @@ Non è richiesto alcun cron job esterno.
 
 Mion scrive uno snapshot SQLite coerente al giorno con `VACUUM INTO` e conserva i 7 più recenti in `<DB directory>/backups/mion-YYYYMMDD.sqlite`. Puoi anche scaricare uno snapshot dall’API di amministrazione (`GET /api/v1/system/backup`) o copiare il database con il container fermo. Salva separatamente la directory dei media e `server_settings.json`.
 
-Ripristina un backup su un server in esecuzione con l’endpoint solo per amministratori `POST /api/v1/system/backup/restore`, inviando il file SQLite grezzo come corpo della richiesta. Mion valida l’intestazione SQLite, esegue `PRAGMA integrity_check`, verifica le tabelle richieste inclusa la migrazione attuale di sync mobile, salva uno snapshot del database corrente in `<DB directory>/backups/pre-restore-*.sqlite`, sposta i file WAL/SHM con il database vecchio, inserisce l’upload e riapre le connessioni. Resta supportato anche il ripristino offline sostituendo `mion.sqlite` con il container fermo.
+Ripristina un backup su un server in esecuzione con l’endpoint solo per amministratori `POST /api/v1/system/backup/restore`, inviando il file SQLite grezzo come corpo della richiesta. Mion valida l’intestazione SQLite, esegue `PRAGMA integrity_check`, verifica le tabelle richieste inclusa la migrazione attuale di sync mobile, salva uno snapshot del database corrente in `<DB directory>/backups/pre-restore-*.sqlite`, sposta i file WAL/SHM con il database vecchio, inserisce l’upload e riapre le connessioni. Resta supportato anche il ripristino offline sostituendo `mion.sqlite` con il container fermo. L’endpoint di ripristino accetta file fino al limite documentato di 512 MB, applica le migrazioni in sospeso al database inserito dopo lo scambio e ripristina lo stato precedente se una migrazione fallisce.
 
 ## Reverse proxy e header Host
 

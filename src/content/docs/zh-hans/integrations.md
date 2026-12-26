@@ -57,7 +57,7 @@ Mion 内置一个 Model Context Protocol（MCP）服务器端点。使用个人 
 
 在设置中创建 API 密钥时，会显示服务器 URL 以及供 MionMobile 扫描的 `mion://pair?url=...&api_key=...` 二维码。服务器 URL 使用当前源站和 `BASE_PATH`。
 
-0.2.0 新增一次性配对码：`POST /api/v1/pairing/codes` 签发 10 分钟有效的一次性代码（与旧版 MionMobile 使用的直接密钥一并显示），无需认证且限流的 `POST /api/v1/pairing/exchange` 可将其兑换为 `mobile` 范围的 API 密钥。`POST /api/v1/api-keys` 接受显式 `scope`（`full` 或 `mobile`）；`mobile` 范围的密钥即使用户是管理员或经理也按普通用户处理，且不能管理 API 密钥。可通过 `POST /api/v1/auth/api-key/rotate`（当前密钥）或 `POST /api/v1/api-keys/{id}/rotate` 轮换密钥。`GET /api/v1/version` 返回 `api_version` 与 `capabilities`，客户端无需解析版本字符串。
+0.2.0 新增一次性配对码：`POST /api/v1/pairing/codes` 签发 10 分钟有效的一次性代码（与旧版 MionMobile 使用的直接密钥一并显示），无需认证且限流的 `POST /api/v1/pairing/exchange` 可将其兑换为 `mobile` 范围的 API 密钥。`POST /api/v1/api-keys` 接受显式 `scope`（`full` 或 `mobile`）；`mobile` 范围的密钥即使用户是管理员或经理也按普通用户处理，且不能管理 API 密钥。可通过 `POST /api/v1/auth/api-key/rotate`（当前密钥）或 `POST /api/v1/api-keys/{id}/rotate` 轮换密钥。`GET /api/v1/version` 返回 `api_version` 与 `capabilities`，客户端无需解析版本字符串。API 密钥可通过 `expires_in_days`（1–3650；`0` 或省略表示永久）设置有效期，列表会返回 `expires_at`，过期密钥在 API、下载订阅源与 gPodder 认证中均被拒绝，轮换时保留剩余有效期，已撤销的密钥在 24 小时后从 `GET /api/v1/api-keys` 中隐藏。OIDC 登录会轮换已有的 `SSO: <provider>` 密钥，而不是每次都新建。
 
 ## 双向同步 API
 

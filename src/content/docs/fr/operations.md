@@ -27,6 +27,7 @@ Aucune tâche cron externe n’est nécessaire.
 - Backend par défaut : SQLite en mode WAL (`/app/data/db/mion.sqlite`).
 - Option facultative : `postgres` pour les déploiements PostgreSQL.
 - Les points d’entrée Docker exécutent automatiquement les migrations en attente avant de démarrer le serveur.
+- v0.2.1 ajoute `api_keys.expires_at` (`0001_01_01_000047`).
 - v0.2.0 ajoute `download_events`, `episode_skip_segments` et `skip_segment_reports` (`0001_01_01_000040`), `episode_summaries` (`0001_01_01_000041`), des colonnes de filtres de flux sur les podcasts (`0001_01_01_000042`), `stash_items` (`0001_01_01_000043`), `podcasts.youtube_single_video_id` (`0001_01_01_000044`), des tables de synchronisation gPodder et `progress_update_receipts` (`0001_01_01_000045`), ainsi que `pairing_codes` et les portées de clés API (`0001_01_01_000046`).
 - v0.1.14 ajoute `push_preferences` et `push_notifications` (`0001_01_01_000039`).
 - v0.1.13 ajoute `listening_events.client_event_id` (`0001_01_01_000037`) ainsi que les tables `password_reset_tokens` et `passkey_credentials` (`0001_01_01_000038`).
@@ -41,7 +42,7 @@ Aucune tâche cron externe n’est nécessaire.
 
 Mion écrit un instantané SQLite cohérent par jour avec `VACUUM INTO` et conserve les 7 plus récents sous `<DB directory>/backups/mion-YYYYMMDD.sqlite`. Vous pouvez aussi télécharger un instantané depuis l’API d’administration (`GET /api/v1/system/backup`) ou copier la base de données lorsque le conteneur est arrêté. Enregistrez le répertoire des médias et `server_settings.json` séparément.
 
-Restaurez une sauvegarde sur un serveur en cours via le point de terminaison réservé aux admins `POST /api/v1/system/backup/restore`, en envoyant le fichier SQLite brut comme corps de requête. Mion valide l’en-tête SQLite, exécute `PRAGMA integrity_check`, vérifie les tables requises dont la migration actuelle de synchronisation mobile, crée un instantané de la base actuelle sous `<DB directory>/backups/pre-restore-*.sqlite`, déplace les fichiers WAL/SHM avec l’ancienne base, installe le fichier envoyé et rouvre les connexions. La restauration hors ligne en remplaçant `mion.sqlite` conteneur arrêté reste prise en charge.
+Restaurez une sauvegarde sur un serveur en cours via le point de terminaison réservé aux admins `POST /api/v1/system/backup/restore`, en envoyant le fichier SQLite brut comme corps de requête. Mion valide l’en-tête SQLite, exécute `PRAGMA integrity_check`, vérifie les tables requises dont la migration actuelle de synchronisation mobile, crée un instantané de la base actuelle sous `<DB directory>/backups/pre-restore-*.sqlite`, déplace les fichiers WAL/SHM avec l’ancienne base, installe le fichier envoyé et rouvre les connexions. La restauration hors ligne en remplaçant `mion.sqlite` conteneur arrêté reste prise en charge. Le point de terminaison de restauration accepte les fichiers jusqu’à la limite documentée de 512 Mo, applique les migrations en attente à la base installée après l’échange et revient à l’état précédent si une migration échoue.
 
 ## Proxy inverse et en-tête Host
 

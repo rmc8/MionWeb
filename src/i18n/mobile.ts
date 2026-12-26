@@ -88,7 +88,7 @@ const ja = {
   get: {
     heading: "オープンソースで公開中",
     description:
-      "バージョン 0.2.0 を公開中。ソースコード、リリースビルド、Issue は GitHub で公開しています。ライセンスは MPL-2.0 です。",
+      "バージョン 0.2.1 を公開中。ソースコード、リリースビルド、Issue は GitHub で公開しています。ライセンスは MPL-2.0 です。",
     github: "GitHub リポジトリ",
     releases: "リリースをダウンロード",
   },
@@ -176,7 +176,7 @@ const en: MobileCopy = {
   get: {
     heading: "Open source on GitHub",
     description:
-      "Version 0.2.0 is available. Source code, release builds, and issues live on GitHub. Licensed under MPL-2.0.",
+      "Version 0.2.1 is available. Source code, release builds, and issues live on GitHub. Licensed under MPL-2.0.",
     github: "GitHub repository",
     releases: "Download releases",
   },

@@ -32,7 +32,7 @@ Das meiste Verhalten von Mion wird über Umgebungsvariablen und Servereinstellun
 
 - OIDC-SSO (Authorization Code + PKCE S256) mit Signaturprüfung der ID-Tokens per JWKS, Prüfung von `iss` / `aud` / `exp` / `nonce` und Bindung der Konten an `users.oidc_sub` (eine Zuordnung bestehender Konten nur per E-Mail findet nicht statt)
 - TOTP-Zwei-Faktor-Authentifizierung (mit Replay-Schutz)
-- Passkeys (WebAuthn ES256) für passwortlose Anmeldung, verwaltet unter Einstellungen → Sicherheit
+- Passkeys (WebAuthn ES256) für passwortlose Anmeldung, verwaltet unter Einstellungen → Konto
 - SMTP-Passwort-Reset (`AUTH PLAIN`, reiner Rust-Client, `POST /api/v1/settings/smtp/test`, `POST /api/v1/auth/password/forgot`, `POST /api/v1/auth/password/reset`)
 - Einmalige API-Schlüssel (kontogebunden, genutzt von MCP / externen Tools)
 - Optionale Authentifizierung per Reverse-Proxy-Header (`PROXY_AUTH_ENABLED=true`; Headername über `PROXY_AUTH_HEADER`, Standard `x-forwarded-user`). Nur hinter einem vertrauenswürdigen Proxy aktivieren, der clientseitige Identitätsheader entfernt.

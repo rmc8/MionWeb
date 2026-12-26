@@ -57,7 +57,7 @@ Podcast Indexの認証情報を設定すると、`GET /api/v1/podcasts/podcastin
 
 設定画面でAPIキーを作成すると、サーバーURLと、MionMobileが読み取る`mion://pair?url=...&api_key=...`のQRコードが表示されます。サーバーURLには現在のオリジンと`BASE_PATH`が使われます。
 
-v0.2.0では使い捨てペアリングコードを追加しました。`POST /api/v1/pairing/codes`が10分間有効な単回利用コードを発行し（旧MionMobile向けの直接キーと併記）、認証不要・レート制限付きの`POST /api/v1/pairing/exchange`で`mobile`スコープのAPIキーへ交換します。`POST /api/v1/api-keys`は明示的な`scope`（`full`／`mobile`）を受け付け、`mobile`スコープのキーは管理者・マネージャーのアカウントでも通常ユーザーとして動作しAPIキーを管理できません。キーは`POST /api/v1/auth/api-key/rotate`（現在のキー）または`POST /api/v1/api-keys/{id}/rotate`で交換できます。`GET /api/v1/version`は`api_version`と`capabilities`を返すため、クライアントはバージョン文字列を解析する必要がありません。
+v0.2.0では使い捨てペアリングコードを追加しました。`POST /api/v1/pairing/codes`が10分間有効な単回利用コードを発行し（旧MionMobile向けの直接キーと併記）、認証不要・レート制限付きの`POST /api/v1/pairing/exchange`で`mobile`スコープのAPIキーへ交換します。`POST /api/v1/api-keys`は明示的な`scope`（`full`／`mobile`）を受け付け、`mobile`スコープのキーは管理者・マネージャーのアカウントでも通常ユーザーとして動作しAPIキーを管理できません。キーは`POST /api/v1/auth/api-key/rotate`（現在のキー）または`POST /api/v1/api-keys/{id}/rotate`で交換できます。`GET /api/v1/version`は`api_version`と`capabilities`を返すため、クライアントはバージョン文字列を解析する必要がありません。APIキーには`expires_in_days`（1〜3650、`0`または省略で無期限）で有効期限を設定でき、一覧には`expires_at`が含まれます。期限切れのキーはAPI・ダウンロード済みフィード・gPodder認証で拒否されます。ローテーションしても残りの有効期限は引き継がれ、失効したキーは失効から24時間後に`GET /api/v1/api-keys`とWebの一覧に表示されなくなります。OIDCサインインは毎回新しいキーを作らず、既存の`SSO: <provider>`キーをローテーションします。
 
 ## 双方向同期API
 

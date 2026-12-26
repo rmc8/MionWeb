@@ -32,7 +32,7 @@ Mion 的大多數行為透過環境變數與應用程式內的伺服器設定控
 
 - OIDC SSO（Authorization Code + PKCE S256）：透過 JWKS 驗證 ID 權杖簽章，檢查 `iss` / `aud` / `exp` / `nonce`，並依 `users.oidc_sub` 綁定帳號（不再僅憑電子郵件比對現有帳號）
 - TOTP 雙因素驗證（具重播防護）
-- Passkeys（WebAuthn ES256）無密碼登入，於「設定 → 安全性」中管理
+- Passkeys（WebAuthn ES256）無密碼登入，於「設定 → 帳戶」中管理
 - SMTP 郵件密碼重設（純 Rust 非同步用戶端、`AUTH PLAIN`、`POST /api/v1/settings/smtp/test`、`POST /api/v1/auth/password/forgot`、`POST /api/v1/auth/password/reset`）
 - 一次性 API 金鑰（範圍限於使用者帳號，供 MCP／外部工具使用）
 - 選用的反向代理標頭驗證（`PROXY_AUTH_ENABLED=true`；標頭名稱透過 `PROXY_AUTH_HEADER` 設定，預設 `x-forwarded-user`）。僅在會移除用戶端身分標頭的可信代理後方啟用。

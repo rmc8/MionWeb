@@ -32,7 +32,7 @@ La plupart des comportements de Mion se contrôlent via des variables d’enviro
 
 - SSO OIDC (Authorization Code + PKCE S256), avec vérification des signatures des jetons d’identité via JWKS, contrôle de `iss` / `aud` / `exp` / `nonce` et liaison des comptes par `users.oidc_sub` (aucune association des comptes existants par e-mail seul)
 - Authentification à deux facteurs TOTP (avec protection contre les rejeux)
-- Passkeys (WebAuthn ES256) pour la connexion sans mot de passe, gérés dans Paramètres → Sécurité
+- Passkeys (WebAuthn ES256) pour la connexion sans mot de passe, gérés dans Paramètres → Compte
 - Réinitialisation du mot de passe par SMTP (`AUTH PLAIN`, client pur Rust, `POST /api/v1/settings/smtp/test`, `POST /api/v1/auth/password/forgot`, `POST /api/v1/auth/password/reset`)
 - Clés API à usage unique (limitées aux comptes utilisateurs, utilisées par MCP et les outils externes)
 - Authentification optionnelle par en-tête de proxy inverse (`PROXY_AUTH_ENABLED=true` ; nom d’en-tête via `PROXY_AUTH_HEADER`, par défaut `x-forwarded-user`). À activer uniquement derrière un proxy de confiance qui supprime les en-têtes d’identité fournis par le client.

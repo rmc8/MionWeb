@@ -10,7 +10,7 @@ Mion è un server podcast e player web self-hosted realizzato con Rust, SvelteKi
 ## Da dove iniziare
 
 - **Guida introduttiva**: Avvia Mion con Docker Compose, imposta `APP_KEY` e `TZ` e verifica il primo avvio.
-- **Note di rilascio**: Consulta le modifiche da `v0.2.0` a `v0.1.0`.
+- **Note di rilascio**: Consulta le modifiche da `v0.2.1` a `v0.1.0`.
 
 ## Architettura
 

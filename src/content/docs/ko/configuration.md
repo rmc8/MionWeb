@@ -32,7 +32,7 @@ Mion의 대부분 동작은 환경 변수와 앱 내 서버 설정으로 제어�
 
 - OIDC SSO(Authorization Code + PKCE S256): JWKS로 ID 토큰 서명을 검증하고 `iss` / `aud` / `exp` / `nonce`를 확인하며, 계정을 `users.oidc_sub`로 연결합니다(기존 계정과 이메일만으로 일치시키지 않음)
 - TOTP 2단계 인증(재전송 공격 방지 포함)
-- Passkeys(WebAuthn ES256) 비밀번호 없는 로그인(Settings → Security에서 관리)
+- Passkeys(WebAuthn ES256) 비밀번호 없는 로그인(Settings → Account에서 관리)
 - SMTP 이메일 비밀번호 재설정(`AUTH PLAIN` 순수 Rust 클라이언트, `POST /api/v1/settings/smtp/test`, `POST /api/v1/auth/password/forgot`, `POST /api/v1/auth/password/reset`)
 - 일회용 API 키(사용자 계정에 범위 지정, MCP / 외부 도구에서 사용)
 - 선택적 리버스 프록시 헤더 인증(`PROXY_AUTH_ENABLED=true`, 헤더 이름은 `PROXY_AUTH_HEADER`, 기본값 `x-forwarded-user`). 클라이언트가 보낸 신원 헤더를 제거하는 신뢰할 수 있는 프록시 뒤에서만 활성화하세요.

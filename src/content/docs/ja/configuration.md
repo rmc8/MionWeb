@@ -32,7 +32,7 @@ order: 3
 
 - OIDC SSO（Authorization Code + PKCE S256）。IDトークンの署名をJWKSで検証し、`iss`／`aud`／`exp`／`nonce`を確認したうえで、アカウントを`users.oidc_sub`へ紐付けます（既存アカウントとのメールアドレスのみによる照合は行いません）。
 - TOTP二要素認証（再利用防止付き）
-- Passkeys（WebAuthn ES256）によるパスワードレスサインイン（設定画面の「セキュリティ」で管理）
+- Passkeys（WebAuthn ES256）によるパスワードレスサインイン（設定画面の「アカウント」で管理）
 - SMTPメールによるパスワードリセット（`AUTH PLAIN`対応の純Rust非同期クライアント、`POST /api/v1/settings/smtp/test`、`POST /api/v1/auth/password/forgot`、`POST /api/v1/auth/password/reset`）
 - ワンタイムAPIキー（MCP・外部ツール連携用）
 - 任意のリバースプロキシヘッダー認証（`PROXY_AUTH_ENABLED=true`、ヘッダー名は`PROXY_AUTH_HEADER`で変更でき既定は`x-forwarded-user`）。クライアントのIDヘッダーを除去する信頼できるプロキシの背後でのみ有効にします。

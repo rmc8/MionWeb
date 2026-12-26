@@ -17,6 +17,8 @@ RSSフィード更新の間隔は番組ごとに自動調整します（`podcast
 
 デフォルトはSQLiteのWALモード（`/app/data/db/mion.sqlite`）です。オプションの`postgres`機能フラグでPostgreSQLにも対応しています。Docker起動時には未適用マイグレーションが自動で実行されます。
 
+v0.2.1のマイグレーション`0001_01_01_000047`は`api_keys.expires_at`を追加します。
+
 v0.2.0のマイグレーション`0001_01_01_000040`は`download_events`・`episode_skip_segments`・`skip_segment_reports`、`0001_01_01_000041`は`episode_summaries`、`0001_01_01_000042`は番組フィードフィルタ列、`0001_01_01_000043`は`stash_items`、`0001_01_01_000044`は`podcasts.youtube_single_video_id`、`0001_01_01_000045`はgPodder同期テーブルと`progress_update_receipts`、`0001_01_01_000046`は`pairing_codes`とAPIキースコープを追加します。
 
 v0.1.14のマイグレーション`0001_01_01_000039`は`push_preferences`と`push_notifications`テーブルを追加します。
@@ -35,7 +37,7 @@ v0.1.11のマイグレーション`0001_01_01_000035`は一意な`users.oidc_sub
 
 `VACUUM INTO`による一貫したSQLiteスナップショットを1日1回作成し、最新7世代を`<DBディレクトリ>/backups/mion-YYYYMMDD.sqlite`へ保存します。管理APIの`GET /api/v1/system/backup`から取得するか、コンテナ停止中にDBファイルをコピーすることもできます。メディアディレクトリと`server_settings.json`は別途バックアップしてください。
 
-稼働中のサーバーへは管理者専用の`POST /api/v1/system/backup/restore`で復元できます。SQLiteファイルをリクエストボディとしてそのまま送信します。MionはSQLiteヘッダ、`PRAGMA integrity_check`、現在のモバイル同期マイグレーションを含む必須テーブルを検証し、現在のDBを`<DBディレクトリ>/backups/pre-restore-*.sqlite`へスナップショットします。WAL/SHMサイドカーを旧DBと一緒に退避してからアップロードを配置し、接続を開き直します。コンテナ停止中に`mion.sqlite`を差し替えるオフライン復元も引き続き利用できます。
+稼働中のサーバーへは管理者専用の`POST /api/v1/system/backup/restore`で復元できます。SQLiteファイルをリクエストボディとしてそのまま送信します。MionはSQLiteヘッダ、`PRAGMA integrity_check`、現在のモバイル同期マイグレーションを含む必須テーブルを検証し、現在のDBを`<DBディレクトリ>/backups/pre-restore-*.sqlite`へスナップショットします。WAL/SHMサイドカーを旧DBと一緒に退避してからアップロードを配置し、接続を開き直します。コンテナ停止中に`mion.sqlite`を差し替えるオフライン復元も引き続き利用できます。復元エンドポイントはドキュメントどおり最大512MBのファイルを受け付け、差し替え後のDBに未適用のマイグレーションを実行します。失敗した場合は復元前のスナップショットへ戻します。
 
 ## リバースプロキシとHostヘッダ
 

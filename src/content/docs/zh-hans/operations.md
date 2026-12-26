@@ -27,6 +27,7 @@ RSS 刷新使用按播客自适应的间隔（`podcasts.fetch_interval_seconds`�
 - 默认后端：WAL 模式的 SQLite（`/app/data/db/mion.sqlite`）。
 - 可选特性开关：`postgres`，用于 PostgreSQL 部署。
 - Docker 入口点会在启动服务器之前自动运行未完成的迁移。
+- v0.2.1 新增 `api_keys.expires_at`（`0001_01_01_000047`）。
 - v0.2.0 新增 `download_events`、`episode_skip_segments`、`skip_segment_reports`（`0001_01_01_000040`）、`episode_summaries`（`0001_01_01_000041`）、播客订阅源过滤列（`0001_01_01_000042`）、`stash_items`（`0001_01_01_000043`）、`podcasts.youtube_single_video_id`（`0001_01_01_000044`）、gPodder 同步表与 `progress_update_receipts`（`0001_01_01_000045`），以及 `pairing_codes` 和 API 密钥范围（`0001_01_01_000046`）。
 - v0.1.14 新增 `push_preferences` 与 `push_notifications`（`0001_01_01_000039`）。
 - v0.1.13 新增 `listening_events.client_event_id`（`0001_01_01_000037`）以及 `password_reset_tokens`、`passkey_credentials` 表（`0001_01_01_000038`）。
@@ -41,7 +42,7 @@ RSS 刷新使用按播客自适应的间隔（`podcasts.fetch_interval_seconds`�
 
 Mion 每天使用 `VACUUM INTO` 写入一份一致的 SQLite 快照，并在 `<DB directory>/backups/mion-YYYYMMDD.sqlite` 下保留最新的 7 份。你也可以通过管理 API（`GET /api/v1/system/backup`）下载快照，或在停止容器时复制数据库。请单独保存媒体目录与 `server_settings.json`。
 
-可在运行中的服务器上通过仅限管理员的 `POST /api/v1/system/backup/restore` 恢复备份，将 SQLite 文件原样作为请求体发送。Mion 会校验 SQLite 头、运行 `PRAGMA integrity_check`、检查包含当前移动同步迁移在内的必需表，将当前数据库快照到 `<DB directory>/backups/pre-restore-*.sqlite`，将 WAL/SHM 边车文件随旧数据库一起移动，替换上传文件并重新打开连接。停止容器后替换 `mion.sqlite` 的离线恢复仍然受支持。
+可在运行中的服务器上通过仅限管理员的 `POST /api/v1/system/backup/restore` 恢复备份，将 SQLite 文件原样作为请求体发送。Mion 会校验 SQLite 头、运行 `PRAGMA integrity_check`、检查包含当前移动同步迁移在内的必需表，将当前数据库快照到 `<DB directory>/backups/pre-restore-*.sqlite`，将 WAL/SHM 边车文件随旧数据库一起移动，替换上传文件并重新打开连接。停止容器后替换 `mion.sqlite` 的离线恢复仍然受支持。恢复端点按文档接受最大 512 MB 的文件，交换后会向恢复的数据库应用待执行的迁移，迁移失败时回滚到之前的状态。
 
 ## 反向代理与 Host 头
 

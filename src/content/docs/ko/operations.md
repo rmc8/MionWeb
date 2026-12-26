@@ -27,6 +27,7 @@ RSS 갱신은 팟캐스트별 적응형 간격(`podcasts.fetch_interval_seconds`
 - 기본 백엔드: WAL 모드의 SQLite(`/app/data/db/mion.sqlite`).
 - 선택적 기능 플래그: PostgreSQL 배포용 `postgres`.
 - Docker 엔트리포인트가 서버 시작 전에 대기 중인 마이그레이션을 자동으로 실행합니다.
+- v0.2.1은 `api_keys.expires_at`(`0001_01_01_000047`)을 추가합니다.
 - v0.2.0은 `download_events`, `episode_skip_segments`, `skip_segment_reports`(`0001_01_01_000040`), `episode_summaries`(`0001_01_01_000041`), 팟캐스트 피드 필터 열(`0001_01_01_000042`), `stash_items`(`0001_01_01_000043`), `podcasts.youtube_single_video_id`(`0001_01_01_000044`), gPodder 동기화 테이블과 `progress_update_receipts`(`0001_01_01_000045`), `pairing_codes`와 API 키 스코프(`0001_01_01_000046`)를 추가합니다.
 - v0.1.14는 `push_preferences`와 `push_notifications`(`0001_01_01_000039`)를 추가합니다.
 - v0.1.13은 `listening_events.client_event_id`(`0001_01_01_000037`)와 `password_reset_tokens`, `passkey_credentials` 테이블(`0001_01_01_000038`)을 추가합니다.
@@ -41,7 +42,7 @@ RSS 갱신은 팟캐스트별 적응형 간격(`podcasts.fetch_interval_seconds`
 
 Mion은 매일 `VACUUM INTO`로 일관된 SQLite 스냅샷을 하나 생성하고 최신 7개를 `<DB directory>/backups/mion-YYYYMMDD.sqlite` 아래에 보관합니다. 관리 API(`GET /api/v1/system/backup`)에서 스냅샷을 다운로드하거나 컨테이너가 중지된 상태에서 데이터베이스를 복사할 수도 있습니다. 미디어 디렉터리와 `server_settings.json`은 별도로 저장하세요.
 
-실행 중인 서버에는 관리자 전용 `POST /api/v1/system/backup/restore`로 SQLite 파일을 요청 본문으로 그대로 보내 복원합니다. Mion은 SQLite 헤더, `PRAGMA integrity_check`, 현재 모바일 동기화 마이그레이션을 포함한 필수 테이블을 검증하고, 현재 DB를 `<DB directory>/backups/pre-restore-*.sqlite`에 스냅샷한 뒤 WAL/SHM 사이드카를 기존 DB와 함께 이동하고 업로드를 배치한 후 연결을 다시 엽니다. 컨테이너 중지 상태에서 `mion.sqlite`를 교체하는 오프라인 복원도 계속 지원됩니다.
+실행 중인 서버에는 관리자 전용 `POST /api/v1/system/backup/restore`로 SQLite 파일을 요청 본문으로 그대로 보내 복원합니다. Mion은 SQLite 헤더, `PRAGMA integrity_check`, 현재 모바일 동기화 마이그레이션을 포함한 필수 테이블을 검증하고, 현재 DB를 `<DB directory>/backups/pre-restore-*.sqlite`에 스냅샷한 뒤 WAL/SHM 사이드카를 기존 DB와 함께 이동하고 업로드를 배치한 후 연결을 다시 엽니다. 컨테이너 중지 상태에서 `mion.sqlite`를 교체하는 오프라인 복원도 계속 지원됩니다. 복원 엔드포인트는 문서화된 512MB 제한까지 파일을 받고, 교체 후 복원된 DB에 대기 중인 마이그레이션을 적용하며, 마이그레이션이 실패하면 이전 상태로 롤백합니다.
 
 ## 리버스 프록시 및 Host 헤더
 

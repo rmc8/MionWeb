@@ -57,7 +57,7 @@ Podcast Index 자격 증명이 설정되면 `GET /api/v1/podcasts/podcastindex/t
 
 Settings에서 API 키를 만들면 서버 URL과 MionMobile이 스캔할 `mion://pair?url=...&api_key=...` QR 코드가 표시됩니다. 서버 URL에는 현재 오리진과 `BASE_PATH`가 사용됩니다.
 
-v0.2.0은 일회용 페어링 코드를 추가했습니다. `POST /api/v1/pairing/codes`가 10분간 유효한 단일 사용 코드를 발급하고(구버전 MionMobile용 직접 키와 함께 표시), 인증 없이 속도 제한이 적용되는 `POST /api/v1/pairing/exchange`가 이를 `mobile` 스코프 API 키로 교환합니다. `POST /api/v1/api-keys`는 명시적 `scope`(`full` 또는 `mobile`)를 받으며, `mobile` 스코프 키는 관리자·매니저 계정에서도 일반 사용자로 동작하고 API 키를 관리할 수 없습니다. 키는 `POST /api/v1/auth/api-key/rotate`(현재 키) 또는 `POST /api/v1/api-keys/{id}/rotate`로 교체할 수 있습니다. `GET /api/v1/version`은 `api_version`과 `capabilities`를 반환하므로 클라이언트가 버전 문자열을 파싱할 필요가 없습니다.
+v0.2.0은 일회용 페어링 코드를 추가했습니다. `POST /api/v1/pairing/codes`가 10분간 유효한 단일 사용 코드를 발급하고(구버전 MionMobile용 직접 키와 함께 표시), 인증 없이 속도 제한이 적용되는 `POST /api/v1/pairing/exchange`가 이를 `mobile` 스코프 API 키로 교환합니다. `POST /api/v1/api-keys`는 명시적 `scope`(`full` 또는 `mobile`)를 받으며, `mobile` 스코프 키는 관리자·매니저 계정에서도 일반 사용자로 동작하고 API 키를 관리할 수 없습니다. 키는 `POST /api/v1/auth/api-key/rotate`(현재 키) 또는 `POST /api/v1/api-keys/{id}/rotate`로 교체할 수 있습니다. `GET /api/v1/version`은 `api_version`과 `capabilities`를 반환하므로 클라이언트가 버전 문자열을 파싱할 필요가 없습니다. API 키는 `expires_in_days`(1–3650; `0` 또는 생략 시 무제한)로 유효 기간을 설정할 수 있으며, 목록에 `expires_at`이 포함됩니다. 만료된 키는 API·다운로드 피드·gPodder 인증에서 거부되고, 교체 시 남은 기간이 유지되며, 취소된 키는 24시간 후 `GET /api/v1/api-keys`에서 사라집니다. OIDC 로그인은 매번 새 키를 만들지 않고 기존 `SSO: <provider>` 키를 교체합니다.
 
 ## 양방향 동기화 API
 
